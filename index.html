@@ -17,7 +17,7 @@ main>.knobs{grid-template-columns:1fr;align-content:space-evenly;grid-column:3;g
 main>.knobs .knob i{width:68px;height:68px}.knob.tempo{padding-top:14px;border-top:1.5px solid var(--ink)}main>.knobs .knob i::after{height:20px;margin-top:6px}
 main>.panel{grid-column:1;grid-row:1}main>.keys{grid-column:1;grid-row:2}main>.screens{grid-column:2;grid-row:1/3} /* keys under the buttons, screens beside both */
 .panel{display:grid;gap:12px;align-content:start}
-.screens{display:grid;grid-template-rows:minmax(260px,1fr) auto;gap:12px}
+.screens{display:grid;grid-template-rows:minmax(260px,1fr) auto auto;gap:12px}
 .screen{position:relative;border-radius:4px;border:1.5px solid var(--ink);overflow:hidden}
 .lanes{height:196px}
 canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -65,6 +65,19 @@ button:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
 .sharp[aria-pressed=true]{background:color-mix(in srgb,var(--c4) 45%,var(--body));box-shadow:0 0 0 3px var(--body),0 0 8px #f0501e88}
 .keys .sharp span{font-size:12px;letter-spacing:-.6px}
 .keys span{display:none}.drums .keys span{display:block}
+
+/* the master: tools, the stored sequences A to P, and 64 places in four lines of 16 */
+.master{display:grid;gap:8px}
+.master div{display:grid;gap:4px}
+#masterTools{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#bank,#song{grid-template-columns:repeat(16,minmax(0,1fr))}
+.master button{height:30px;border-radius:3px;background:transparent;border:1.5px solid var(--ink);transition:border-color .08s,box-shadow .08s,background .08s}
+#masterTools button{height:36px}
+#song button{height:26px}
+#song button:nth-child(4n+1){border-left-width:4px}
+.master .empty{color:#0007;border-color:#0005}
+.master button[aria-pressed=true],.master .live{border-color:var(--c4);background:#f0501e73;color:#000;box-shadow:0 0 8px #f0501e88}
+.master button:disabled{opacity:.45;cursor:default}
 
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.screens{order:-2;grid-template-rows:320px auto}main>.knobs{order:-1;grid-template-columns:repeat(4,minmax(0,1fr));grid-column:auto;grid-row:auto}main>.keys,main>.panel,main>.screens{grid-column:auto;grid-row:auto}}
 @media(max-width:600px){
@@ -117,6 +130,15 @@ button:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
   <div class="screens">
     <div class="screen"><canvas id="stage" aria-hidden="true"></canvas><p id="status" role="status"></p><button id="desk" class="corner" aria-pressed="false">Desk</button></div>
     <div class="screen lanes"><canvas id="view" aria-hidden="true"></canvas></div>
+    <div class="master">
+      <div id="masterTools" role="group" aria-label="Master">
+        <button id="seqStore">Store loop</button>
+        <button id="seqOpen">Open</button>
+        <button id="songPlay">Play master</button>
+        <button id="songClear">Clear master</button></div>
+      <div id="bank" role="group" aria-label="Stored sequences"></div>
+      <div id="song" role="group" aria-label="Master line, 64 places"></div>
+    </div>
   </div>
   <div class="knobs" id="knobs"></div>
   <div class="keys" id="keys"></div>
@@ -432,6 +454,7 @@ const span = (events, e) => Math.min(1, ...events.filter(x => !x.on && x.note ==
 
 // Drums are handed to the audio clock 80 ms early, so the beat does not wobble with the timer.
 function cueDrums() {
+  if (draft) return cueSong();
   const next = (pos + .08 / loop.seconds) % 1;
   if (ahead(cue, next) > .5) return; // a longer loop moved the target back; wait for it
   const [a, b] = bounds(DRUM), L = b - a, now = local(DRUM, pos);
@@ -445,15 +468,19 @@ function cueDrums() {
 function tick() {
   if (!playing) return;
   const now = engine.ctx.currentTime, from = pos;
+  if (draft && pos + (now - clock) / loop.seconds >= 1) return turnSong(now);
   pos = (pos + (now - clock) / loop.seconds) % 1;
   clock = now;
   if (pos === from) return;
   cueDrums();
+  if (fireNotes(from, pos)) refresh();
+}
+function fireNotes(from, to) {
   let changed = false;
   loop.tracks.forEach((events, n) => {
-    if (n !== DRUM && !silent(n)) for (const e of stretch(n, events, from, pos)) { fire(n, e); changed = true; }
+    if (n !== DRUM && !silent(n)) for (const e of stretch(n, events, from, to)) { fire(n, e); changed = true; }
   });
-  if (changed) refresh();
+  return changed;
 }
 const fire = (n, e) => e.on ? engine.on(`${n}:${e.note}`, e.note, n, e.velocity) : engine.off(`${n}:${e.note}`);
 setInterval(tick, 25);
@@ -475,7 +502,139 @@ function stop() {
   record(false);
   playing = false; pos = 0;
   loop.tracks.forEach((_, n) => fade(n + ':'));
+  if (draft) { const back = draft; draft = null; songAt = playingSeq = null; bring(back); drawKnobs(); } // the loop you were working on
   refresh(); drawKeys();
+}
+
+// ---------- master: whole loops stored as sequences, played one after the other ----------
+// A sequence is { loop, sounds }: the notes, the tempo and how every track sounded.
+const SEQS = 16, PLACES = 64, letter = i => String.fromCharCode(65 + i);
+let bank = Array(SEQS).fill(null), song = Array(PLACES).fill(null); // each place holds the number of a sequence, or null
+let picked = null, storing = false; // the sequence a press on the line puts there; storing: the next one pressed takes the loop
+let opened = null, songCleared = null; // for undo
+let draft = null, songAt = null, playingSeq = null, nextCue = 0; // draft: your own loop, put aside while the master plays
+const current = () => ({ loop, sounds: [...sounds] });
+function bring(seq) { // new sound objects, so notes still fading out keep the sound they had
+  loop = seq.loop; seq.sounds.forEach((s, n) => sounds[n] = s);
+  cleared.length = 0;
+  engine?.update();
+}
+const following = (line, at) => { // the next filled place, round the end; empty places are skipped
+  for (let k = 1; k <= line.length; k++) { const i = (at + k) % line.length; if (line[i] !== null) return i; }
+  return null;
+};
+// the drum hits of a loop from `from` up to `to`, both 0..1, as [loop time, event], with a looping part laid out over the loop
+function drumHits(l, from, to) {
+  const p = l.parts[DRUM], size = p.looping ? p.size / STEPS : 1, a = p.looping ? p.index * size : 0, out = [];
+  for (let k = 0; k < 1 / size; k++) for (const e of l.tracks[DRUM]) {
+    const t = k * size + e.t - a;
+    if (e.t >= a && e.t < a + size && t >= from && t < to) out.push([t, e]);
+  }
+  return out;
+}
+function cueSong(late = 0) { // like cueDrums, but past the end come the first drums of the next sequence
+  const now = engine.ctx.currentTime, end = pos + .08 / loop.seconds;
+  const hits = (seq, from, to, start) => {
+    if (solo !== null ? solo !== DRUM || seq.sounds[DRUM].muted : seq.sounds[DRUM].muted) return;
+    for (const [t, e] of drumHits(seq.loop, from, to)) engine.hit(e.note, e.velocity, Math.max(now, start + t * seq.loop.seconds));
+  };
+  const start = now - late - pos * loop.seconds; // when this sequence began
+  if (end > cue) { hits(current(), cue, Math.min(1, end), start); cue = Math.min(1, end); }
+  const next = end > 1 ? following(song, songAt) : null;
+  if (next === null) return;
+  const seq = song[next] === playingSeq ? current() : bank[song[next]], to = Math.min(1, (end - 1) * loop.seconds / seq.loop.seconds);
+  if (to > nextCue) { hits(seq, nextCue, to, start + loop.seconds); nextCue = to; }
+}
+function enter(place) {
+  songAt = place;
+  if (song[place] !== playingSeq) { // the same sequence again just goes round, so its drones hold
+    TRACKS.forEach((_, n) => fade(n + ':'));
+    playingSeq = song[place];
+    bring(structuredClone(bank[playingSeq]));
+    drawKnobs();
+  }
+  say(`Master ${place + 1} of ${PLACES}: sequence ${letter(playingSeq)}`);
+}
+function turnSong(now) { // over the end of a sequence into the next one
+  const late = (pos + (now - clock) / loop.seconds - 1) * loop.seconds, from = pos;
+  pos = 1; clock = now;
+  cueSong(late);
+  fireNotes(from, 1);
+  const next = following(song, songAt);
+  if (next === null) { stop(); return say('The master is empty'); }
+  enter(next);
+  cue = nextCue; nextCue = 0;
+  pos = Math.min(.999, late / loop.seconds);
+  cueSong();
+  fireNotes(0, pos);
+  refresh(); drawKeys();
+}
+function playSong() {
+  const first = following(song, PLACES - 1);
+  if (first === null) return say('Store a loop, then press places on the master line');
+  start(); stop(); fade('S');
+  stepping = false; chord.clear();
+  draft = current(); nextCue = 0;
+  enter(first);
+  pos = cue = 0; clock = engine.ctx.currentTime; playing = true;
+  cueSong();
+  refresh(); drawKeys();
+}
+const busy = () => draft && (say('Stop the master first'), true); // what the master plays is a copy; edits belong in your own loop
+function pressSeq(i) {
+  if (storing || !bank[i]) { // an empty one always stores
+    if (busy()) return;
+    if (!loop.tracks.some(t => t.length)) return say('Record something first, then store it');
+    bank[i] = structuredClone(current());
+    storing = false; opened = null;
+    say(`Loop stored as ${letter(i)}. Press places on the master line to put it there`);
+  } else say(`Sequence ${letter(i)} chosen. Press places on the master line, or Open to edit it`);
+  if (picked !== i) opened = null;
+  picked = i;
+  save(); drawKeys();
+}
+function pressPlace(i) { // puts the chosen sequence there; pressing it again empties the place
+  if (picked === null && song[i] === null) return say('Choose a stored sequence first');
+  song[i] = picked === null || song[i] === picked ? null : picked;
+  songCleared = null;
+  say(song[i] === null ? `Place ${i + 1} empty` : `${letter(song[i])} in place ${i + 1}`);
+  save(); drawKeys();
+}
+function openSeq() { // the chosen sequence back on the tracks; press again to go back to the loop from before
+  if (busy() || picked === null) return;
+  const before = current(), next = opened ?? structuredClone(bank[picked]), undo = !!opened;
+  stop(); fade(); stepping = false; chord.clear();
+  bring(next);
+  opened = before; stepAt = home();
+  say(undo ? 'Back to the other loop' : `Sequence ${letter(picked)} opened. Store it again when you have changed it`);
+  save(); refresh(); drawKeys(); drawKnobs();
+}
+function clearSong() {
+  if (song.some(x => x !== null)) { songCleared = song; song = Array(PLACES).fill(null); say('Master cleared'); }
+  else if (songCleared) { song = songCleared; songCleared = null; say('Master is back'); }
+  save(); drawKeys();
+}
+function drawMaster() {
+  const filled = song.some(x => x !== null);
+  seqEls.forEach((el, i) => {
+    el.classList.toggle('empty', !bank[i]);
+    el.setAttribute('aria-pressed', i === picked);
+    el.setAttribute('aria-label', !bank[i] ? `Store the loop as ${letter(i)}` : `${storing ? 'Store over' : 'Choose'} sequence ${letter(i)}`);
+  });
+  placeEls.forEach((el, i) => {
+    const x = song[i];
+    el.textContent = x === null ? '' : letter(x);
+    el.classList.toggle('empty', x === null);
+    el.classList.toggle('live', i === songAt);
+    el.setAttribute('aria-label', `Place ${i + 1}: ${x === null ? 'empty' : letter(x)}`);
+  });
+  $('seqStore').setAttribute('aria-pressed', storing);
+  $('songPlay').setAttribute('aria-pressed', !!draft);
+  label('songPlay', draft ? 'Stop master' : 'Play master');
+  label('seqOpen', opened ? 'Undo open' : 'Open');
+  $('seqOpen').disabled = picked === null;
+  label('songClear', !filled && songCleared ? 'Undo clear' : 'Clear master');
+  $('songClear').disabled = !filled && !songCleared;
 }
 function record(on) {
   if (recording) [...held.keys()].forEach(release); // keys still down end with the recording
@@ -631,7 +790,7 @@ function useSlot(i) {
   }
   save(); drawKnobs(); refresh(); drawKeys();
 }
-const snapshot = () => ({ app: 'halde', version: 2, track, master, sounds, loop, library });
+const snapshot = () => ({ app: 'halde', version: 2, track, master, ...(draft ?? current()), library, bank, song });
 let saving;
 const store = () => { clearTimeout(saving); try { localStorage.haldeSettings = JSON.stringify(snapshot()); } catch {} }; // storage may be blocked
 const save = () => { clearTimeout(saving); saving = setTimeout(store, 300); };
@@ -658,12 +817,27 @@ function readSound(s, n) { // one track's sound, from a file that can hold anyth
     ...Object.fromEntries(Object.entries(numbers).map(([k, v]) => [k, unit(s?.[k]) ? s[k] : v])),
   };
 }
+function readLoop(l) {
+  const unit = x => typeof x === 'number' && x >= 0 && x <= 1;
+  const event = e => unit(e?.t) && e.t < 1 && Number.isInteger(e.note) && e.note >= 0 && e.note < 128 && typeof e.on === 'boolean';
+  return {
+    seconds: typeof l.seconds === 'number' && l.seconds >= 2 && l.seconds <= 64 ? l.seconds : 16, // any tempo
+    tracks: TRACKS.map((_, n) => (Array.isArray(l.tracks[n]) ? l.tracks[n] : []).filter(event)
+      .map(({ t, note, on, velocity }) => ({ t, note, on, velocity: unit(velocity) ? velocity : .8 }))),
+    parts: TRACKS.map((_, n) => {
+      const p = l.parts?.[n], size = SIZES.includes(p?.size) ? p.size : 4;
+      return { size, index: Number.isInteger(p?.index) && p.index >= 0 && p.index < STEPS / size ? p.index : 0, looping: p?.looping === true };
+    }),
+    chords: TRACKS.map((_, n) => Object.hasOwn(CHORDS, l.chords?.[n]) ? l.chords[n] : 'Off'),
+  };
+}
 function readSettings(d) { // a file can hold anything: take only what fits
   if (d?.app !== 'halde' || !Array.isArray(d.loop?.tracks)) throw new Error('not a settings file for this synth');
   if (d.version !== 2) d = upgrade(d);
   const unit = x => typeof x === 'number' && x >= 0 && x <= 1;
   const values = (from, defaults) => Object.fromEntries(Object.entries(defaults).map(([k, v]) => [k, unit(from?.[k]) ? from[k] : v]));
-  const event = e => unit(e?.t) && e.t < 1 && Number.isInteger(e.note) && e.note >= 0 && e.note < 128 && typeof e.on === 'boolean';
+  const bank = Array.isArray(d.bank) ? Array.from({ length: SEQS }, (_, i) => Array.isArray(d.bank[i]?.loop?.tracks)
+    ? { loop: readLoop(d.bank[i].loop), sounds: TRACKS.map((_, n) => readSound(d.bank[i].sounds?.[n], n)) } : null) : null;
   return {
     track: Number.isInteger(d.track) && TRACKS[d.track] ? d.track : 5,
     master: values(d.master, MASTER),
@@ -674,16 +848,8 @@ function readSettings(d) { // a file can hold anything: take only what fits
       const from = Number.isInteger(x.from) && TRACKS[x.from] ? x.from : 5, { muted, ...sound } = readSound(x.sound, from);
       return { name: typeof x.name === 'string' && x.name ? x.name.slice(0, 10) : 'Sound', from, sound };
     }) : null,
-    loop: {
-      seconds: typeof d.loop.seconds === 'number' && d.loop.seconds >= 2 && d.loop.seconds <= 64 ? d.loop.seconds : 16, // any tempo
-      tracks: TRACKS.map((_, n) => (Array.isArray(d.loop.tracks[n]) ? d.loop.tracks[n] : []).filter(event)
-        .map(({ t, note, on, velocity }) => ({ t, note, on, velocity: unit(velocity) ? velocity : .8 }))),
-      parts: TRACKS.map((_, n) => {
-        const p = d.loop.parts?.[n], size = SIZES.includes(p?.size) ? p.size : 4;
-        return { size, index: Number.isInteger(p?.index) && p.index >= 0 && p.index < STEPS / size ? p.index : 0, looping: p?.looping === true };
-      }),
-      chords: TRACKS.map((_, n) => Object.hasOwn(CHORDS, d.loop.chords?.[n]) ? d.loop.chords[n] : 'Off'),
-    },
+    loop: readLoop(d.loop), bank, // files from before the master keep the stored sequences as they are
+    song: bank && Array.from({ length: PLACES }, (_, i) => Number.isInteger(d.song?.[i]) && bank[d.song[i]] ? d.song[i] : null),
   };
 }
 function apply(d) {
@@ -692,6 +858,8 @@ function apply(d) {
   sounds.forEach((s, n) => Object.assign(s, d.sounds[n]));
   loop = d.loop; track = d.track;
   if (d.library) library = d.library;
+  if (d.bank) { bank = d.bank; song = d.song; picked = null; }
+  storing = false; opened = songCleared = null;
   stepAt = 0; stepping = false; cleared.length = 0;
   engine?.update(); drawKnobs(); refresh(); drawKeys();
 }
@@ -740,6 +908,17 @@ $('keep').onclick = () => {
   say(keeping ? `Choose a slot for the ${TRACKS[track][0]} sound` : 'Store off');
   drawKeys();
 };
+const seqEls = addKeys($('bank'), Array.from({ length: SEQS }, (_, i) => letter(i)), pressSeq);
+const placeEls = addKeys($('song'), Array(PLACES).fill(''), pressPlace);
+$('seqStore').onclick = () => {
+  if (busy()) return;
+  storing = !storing;
+  say(storing ? 'Choose a letter for this loop' : 'Store off');
+  drawKeys();
+};
+$('seqOpen').onclick = openSeq;
+$('songPlay').onclick = () => { if (draft) { stop(); say('Master stopped'); } else playSong(); };
+$('songClear').onclick = clearSong;
 const label = (id, text) => $(id).lastChild.textContent = text;
 function drawKeys() {
   const press = (el, on) => el.setAttribute('aria-pressed', on), full = loop.tracks[track].length > 0;
@@ -771,20 +950,21 @@ function drawKeys() {
   const u = undoRepeat;
   label('repeat', u && u.n === track && loop.tracks[track] === u.after && u.after.length === u.count ? 'Undo' : 'Repeat');
   $('repeat').disabled = !full;
-  drawTempo();
+  drawTempo(); drawMaster();
   document.body.classList.toggle('drums', track === DRUM);
 }
 
 const shift = d => { const s = sounds[track]; s.octave = Math.min(6, Math.max(0, s.octave + d)); refresh(); save(); say(`Octave ${s.octave}`); };
 $('down').onclick = () => shift(-1);
 $('up').onclick = () => shift(1);
-$('rec').onclick = () => { record(!recording); if (!recording) say('Recording off'); };
+$('rec').onclick = () => { if (busy()) return; record(!recording); if (!recording) say('Recording off'); };
 $('play').onclick = () => {
   if (playing) { stop(); say('Stopped'); }
   else if (loop.tracks.some(t => t.length)) { play(); say('Loop playing'); }
   else say('Press Rec or Step first');
 };
 $('step').onclick = () => {
+  if (busy()) return;
   if (!stepping) { record(false); sounds[track].muted = false; if (solo !== null && solo !== track) setSolo(null); }
   stepping = !stepping; stepAt = home(); chord.clear();
   if (!stepping) fade('S');
@@ -872,8 +1052,8 @@ function repeatPart(n) {
   say(`${TRACKS[n][0]}: ${part.size} ${part.size === 1 ? 'step' : 'steps'} repeated ${STEPS / part.size} times. Press again to undo`);
   save(); drawKeys();
 }
-$('repeat').onclick = () => repeatPart(track);
-$('clear').onclick = () => clear(track);
+$('repeat').onclick = () => busy() || repeatPart(track);
+$('clear').onclick = () => busy() || clear(track);
 $('length').onclick = () => {
   tick();
   loop.seconds = LENGTHS.find(s => s > loop.seconds + .001) ?? LENGTHS[0]; // the next longer loop
@@ -1047,14 +1227,6 @@ const corners = (count, x, y, r, turn, inner = 1) => {
 };
 
 // ---------- wireframe solids, about one unit across ----------
-const unit = v => v.map(p => { const l = Math.hypot(...p); return p.map(c => c / l); });
-const nearest = v => { // edges between the closest corners
-  const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), e = [];
-  let min = Infinity;
-  v.forEach((a, i) => v.forEach((b, j) => { if (j > i) min = Math.min(min, d(a, b)); }));
-  v.forEach((a, i) => v.forEach((b, j) => { if (j > i && d(a, b) < min * 1.01) e.push([i, j]); }));
-  return { v, e };
-};
 const shape = (loops, lines = []) => { // closed loops and open lines become one solid
   const v = [], e = [];
   for (const [list, closed] of [[loops, true], [lines, false]]) for (const line of list) {
@@ -1067,10 +1239,7 @@ const around = (n, f) => Array.from({ length: n }, (_, i) => f(i / n * 2 * Math.
 const along = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
 const latitude = (y, n = 18) => around(n, a => [Math.cos(a) * Math.sqrt(1 - y * y), y, Math.sin(a) * Math.sqrt(1 - y * y)]);
 const meridians = (n, from, to) => around(n, a => along(8, t => { const b = from + (to - from) * t; return [Math.cos(b) * Math.cos(a), Math.sin(b), Math.cos(b) * Math.sin(a)]; }));
-const CUBE = nearest(unit([-1, 1].flatMap(x => [-1, 1].flatMap(y => [-1, 1].map(z => [x, y, z])))));
-const OCTA = nearest([[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]);
 const SPHERE = shape([-.82, -.45, 0, .45, .82].map(y => latitude(y)), meridians(6, -Math.PI / 2, Math.PI / 2));
-const DOME = (s => ({ ...s, v: s.v.map(([x, y, z]) => [x, y - .45, z]) }))(shape([0, .5, .87].map(y => latitude(y)), meridians(8, 0, Math.PI / 2)));
 // every track has its own flat shape, in the order of TRACKS
 const SHAPES = [
   (x, y, r, a) => { corners(3, x, y, r * 1.15, a); g.fill(); },                                          // triangle
@@ -1103,89 +1272,239 @@ function solid(m, x, y, r, a, b, ink, alpha = 1) { // a solid turned by a around
   for (const [px, py, z] of p) if (z < -.4) g.fillRect(px - 1, py - 1, 2, 2);
 }
 
-// ---------- the stage above the tracks: a small 3D scene per page ----------
 function camera(w, h) { // isometric, without a vanishing point; the box the scenes stand in is fitted to the window
   const W = 1.6, c = Math.cos(Math.PI / 6), s = Math.sin(Math.PI / 6), iso = (x, y, z) => [(x - z) * c, (x + z) * s - y];
   const box = [-W, W].flatMap(x => [0, 1].flatMap(y => [-1, 1].map(z => iso(x, y, z))));
   const xs = box.map(b => b[0]), ys = box.map(b => b[1]), x0 = Math.min(...xs), y0 = Math.min(...ys);
   const f = Math.min(w / (Math.max(...xs) - x0), h / (Math.max(...ys) - y0));
   const ox = (w - (Math.max(...xs) - x0) * f) / 2 - x0 * f, oy = (h - (Math.max(...ys) - y0) * f) / 2 - y0 * f;
-  return Object.assign((x, y, z) => { const [a, b] = iso(x, y, z); return [ox + a * f, oy + b * f, f]; }, { wide: W });
+  return (x, y, z) => { const [a, b] = iso(x, y, z); return [ox + a * f, oy + b * f, f]; };
 }
 const TURN = Math.PI / 4, TIP = Math.asin(Math.tan(Math.PI / 6)); // solids seen from the same isometric angle
 const path3 = (P, points, closed) => {
   g.beginPath(); points.forEach(([x, y, z], i) => { const [px, py] = P(x, y, z); i ? g.lineTo(px, py) : g.moveTo(px, py); });
   if (closed) g.closePath();
 };
-const pad = (P, x, z, r, ink = LINE, alpha = .4) => { path3(P, around(40, a => [x + Math.cos(a) * r, 0, z + Math.sin(a) * r]), true); shine(ink, alpha, 1); };
-const post = (P, x, y) => { path3(P, [[x, 0, 0], [x, y, 0]]); shine(LINE, .25, 1); }; // a thin stem from the floor to what stands on it
-
-function drawPage(w, h, now) { // what the four encoders do, as line drawings in space
-  const p = target(), P = camera(w, h), W = P.wide;
-  if (page !== 0 && page !== 2) for (let i = -6; i <= 6; i++) { path3(P, [[i / 6 * W, 0, -1], [i / 6 * W, 0, 1]]); shine(LINE, .1, 1); } // the floor
-  if (page !== 0 && page !== 2) for (let i = 0; i <= 6; i++) { path3(P, [[-W, 0, i / 3 - 1], [W, 0, i / 3 - 1]]); shine(LINE, .1, 1); }
-  const X = x => (x * 2 - 1) * W, slices = 6, depth = k => -.9 + k / (slices - 1) * 1.8, past = (k, x) => history[k * 4][Math.min(47, Math.floor(x * 48))];
-  const slice = (k, points) => { path3(P, points); shine(LINE, k ? .45 - k * .07 : 1, k ? 1 : 1.6); }; // the front line bright, older ones fading back
-  if (page === 0) { // the envelope, with the sound of the last moments behind it
-    const a = .02 + p.attack * .25, d = a + .02 + p.decay * .25, s = d + .2, r = s + .02 + p.release * .25;
-    const curve = (x0, y0, x1, y1) => Array.from({ length: 21 }, (_, i) => [x0 + (x1 - x0) * i / 20, y1 + (y0 - y1) * (Math.exp(-i / 5) - Math.exp(-4)) / (1 - Math.exp(-4))]);
-    const line = [curve(0, 0, a, 1), curve(a, 1, d, p.sustain), [[d, p.sustain], [s, p.sustain]], curve(s, p.sustain, r, 0)].flat().map(([x, y]) => [x / r, y]);
-    const at = (x, y) => [x * w, h - y * h * .82]; // flat, seen straight from the front
-    const flat = points => { g.beginPath(); points.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](...at(x, y))); };
-    for (let k = slices - 1; k >= 0; k--) { // the newest bright, the last moments of sound fading behind it
-      flat(line.map(([x, y]) => [x, y * (1 + .18 * past(k, x) * Math.min(1, k / 2))]));
-      shine(LINE, k ? .45 - k * .07 : 1, k ? 1 : 1.6);
-    }
-    for (const [x, y] of [[a, 1], [d, p.sustain], [s, p.sustain]]) { // where decay, sustain and release begin
-      g.beginPath(); g.arc(...at(x / r, y), 4, 0, 7); shine(HOT, 1, 1.4);
-    }
-  } else if (page === 1) { // the filter: in front the cutoff, behind it where the envelope opens it to
-    const q = 10 ** (p.resonance * 24 / 20), low = Math.log2(40), range = Math.log2(16000) - low, where = f => (Math.log2(f) - low) / range;
-    const response = fc => x => { const r = 2 ** (low + x * range) / fc; return Math.max(0, Math.min(1, .5 + Math.log10(1 / Math.hypot(1 - r * r, r / q)) / 2.6)); };
-    const fc = cutoffHz(p.cutoff), open = Math.min(16000, fc * 2 ** (p.bend * 4.5)), xs = Array.from({ length: 61 }, (_, i) => i / 60);
-    const rows = Array.from({ length: slices }, (_, k) => { const f = response(fc * (open / fc) ** (k / (slices - 1))); return xs.map(x => [X(x), f(x) * .82 * (1 + .12 * past(k, x)), depth(k)]); });
-    for (let i = 0; i < xs.length; i += 10) { path3(P, rows.map(row => row[i])); shine(LINE, .18, 1); }
-    for (let k = slices - 1; k >= 0; k--) slice(k, rows[k]);
-    const peak = where(fc), [px, py, s] = P(X(peak), response(fc)(peak) * .82, depth(0));
-    solid(SPHERE, px, py, s * (.05 + p.resonance * .14), TURN, TIP, HOT);
-    if (p.noise > .005) { // noise as a ragged line between the front curve and the next, rougher the more noise there is
-      const t = calm.matches ? 0 : now * 12, step = Math.floor(t), ease = (t - step) ** 2 * (3 - 2 * (t - step)); // each point glides to its next random height, every frame
-      const hash = (i, k) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5; return v - Math.floor(v) - .5; };
-      const rnd = i => hash(i, step) + (hash(i, step + 1) - hash(i, step)) * ease;
-      path3(P, rows[0].map(([x, y], i) => [x, (y + rows[1][i][1]) / 2 + rnd(i) * p.noise * .22, (depth(0) + depth(1)) / 2]));
-      shine(HOT, .5 + p.noise * .5, 1);
-    }
-  } else if (page === 2) { // a saucer whose three rings are the LFO: the rim is the filter, above it the pitch, below it the pan
-    // each ring ripples as deep as its amount, the ripples running round as fast as the rate; the dots in front are now
-    const turn = calm.matches ? 0 : now * rateHz(p.rate) * 2 * Math.PI, S = .95, hover = .45, n = 120, waves = 4, near = Math.PI / 4;
-    const pt = (r, y, a) => [Math.cos(a) * r * S, hover + y * S, Math.sin(a) * r * S];
-    const facing = a => Math.cos(a - near) > -.1; // the half of the saucer nearer to us
-    const lfo = [[1, 0, p.lfoFilter], [.72, .16, p.lfoPitch], [.6, -.14, p.lfoPan]];
-    const level = ([r, y, amount], a) => pt(r, y + Math.sin(waves * a - turn) * amount * .14, a);
-    const ring = (f, alpha, width) => { // the far half dimmer, as if seen through
-      for (const front of [false, true]) {
-        g.beginPath();
-        for (let k = 0; k < n; k++) {
-          const a0 = k / n * 2 * Math.PI, a1 = (k + 1) / n * 2 * Math.PI;
-          if (facing((a0 + a1) / 2) !== front) continue;
-          const [x0, y0] = P(...f(a0)), [x1, y1] = P(...f(a1)); g.moveTo(x0, y0); g.lineTo(x1, y1);
-        }
-        shine(LINE, alpha * (front ? 1 : .3), width);
-      }
-    };
-    path3(P, around(48, a => [Math.cos(a) * S * .8, 0, Math.sin(a) * S * .8]), true); shine(LINE, .14, 1); // its shadow on the floor
-    ring(a => pt(.34, .2, a), .6, 1); ring(a => pt(.27, .38, a), .6, 1); ring(a => pt(.24, -.2, a), .6, 1); // dome and hatch
-    for (const a of around(4, a => a)) { path3(P, along(8, t => pt(.34 * Math.cos(t * Math.PI / 2), .2 + .32 * Math.sin(t * Math.PI / 2), a))); shine(LINE, facing(a) ? .6 : .2, 1); }
-    for (const a of around(12, a => a)) { path3(P, [pt(.24, -.2, a), level(lfo[2], a), level(lfo[0], a), level(lfo[1], a), pt(.34, .2, a)]); shine(LINE, facing(a) ? .45 : .15, 1); } // ribs
-    lfo.forEach(l => ring(a => level(l, a), l[2] > .005 ? 1 : .35, 1.6));
-    lfo.forEach(l => { const [x, y] = P(...level(l, near)); g.beginPath(); g.arc(x, y, 4, 0, 7); shine(HOT, 1, 1.4); });
-  } else { // four solids that grow with their value
-    [SPHERE, CUBE, OCTA, DOME].forEach((m, i) => {
-      const value = p[spec(i)[0]], pan = spec(i)[0] === 'pan', top = .44, home = (i - 1.5) * W * .55;
-      const x = pan ? home + (value - .5) * 2 * top : home, r = pan ? top * .45 : top * (.12 + .88 * value), [cx, cy, s] = P(x, top + .1, 0);
-      pad(P, home, 0, top, LINE, .18); pad(P, x, 0, r * .8, HOT, .8); post(P, x, top + .1 - r);
-      solid(m, cx, cy, r * s, TURN, TIP, LINE);
+// ---------- the stage above the tracks: one thing from the desk per page, moved by its four encoders ----------
+const drawingTools = P => { // what the desk and the pages draw their things with
+  const ring = (x, y, z, r, from = 0, to = 2 * Math.PI, n = 32) => path3(P, along(n, t => { const a = from + (to - from) * t; return [x + Math.cos(a) * r, y, z + Math.sin(a) * r]; }));
+  const line = (pts, c, a, wd = 1) => { path3(P, pts); shine(c, a, wd); };
+  const cyl = (x, z, r, y0, y1, c, a) => { // seen from the front: the near half of the bottom, the outline, the whole top
+    ring(x, y1, z, r); shine(c, a, 1.2);
+    ring(x, y0, z, r, -Math.PI / 4, Math.PI * 3 / 4); shine(c, a, 1.2);
+    for (const s of [-Math.PI / 4, Math.PI * 3 / 4]) line([[x + Math.cos(s) * r, y0, z + Math.sin(s) * r], [x + Math.cos(s) * r, y1, z + Math.sin(s) * r]], c, a, 1.2);
+  };
+  const BG = getComputedStyle(document.body).backgroundColor;
+  const outline = pts => { // the outline around points on the screen, to fill so a thing hides what is behind it
+    const s = pts.map(q => P(...q)).sort((p, q) => p[0] - q[0] || p[1] - q[1]), cross = (o, p, q) => (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]);
+    const half = list => list.reduce((out, q) => { while (out.length > 1 && cross(out[out.length - 2], out[out.length - 1], q) <= 0) out.pop(); out.push(q); return out; }, []);
+    const lo = half(s), hi = half([...s].reverse());
+    g.beginPath(); [...lo.slice(0, -1), ...hi.slice(0, -1)].forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x, y)); g.closePath();
+  };
+  const hull = pts => { outline(pts); g.globalAlpha = 1; g.fillStyle = BG; g.fill(); };
+  const dashed = (pts, c, a) => { g.setLineDash([3, 4]); line(pts, c, a * .45, 1); g.setLineDash([]); };
+  const box = (cx, y0, cz, bw, bh, bd, ang, c, a) => { // solid: the three edges at the back corner are hidden lines
+    const co = Math.cos(ang), si = Math.sin(ang), pt = (i, j, k) => [cx + i * bw / 2 * co - k * bd / 2 * si, y0 + j * bh, cz + i * bw / 2 * si + k * bd / 2 * co];
+    const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]], all = corners.flatMap(([i, k]) => [pt(i, 0, k), pt(i, 1, k)]);
+    const back = corners.map(([i, k]) => { const q = pt(i, 0, k); return q[0] + q[2]; }).reduce((b, d, q, ds) => d < ds[b] ? q : b, 0);
+    hull(all);
+    corners.forEach(([i, k], q) => {
+      const [i2, k2] = corners[(q + 1) % 4], bottom = [pt(i, 0, k), pt(i2, 0, k2)], up = [pt(i, 0, k), pt(i, 1, k)];
+      (q === back || (q + 1) % 4 === back ? dashed : line)(bottom, c, a, 1.1);
+      (q === back ? dashed : line)(up, c, a, 1.1);
+      line([pt(i, 1, k), pt(i2, 1, k2)], c, a, 1.2);
     });
+  };
+  const shadow = (x, z, r, a) => { ring(x, 0, z, r); g.fillStyle = LINE; g.globalAlpha = a; g.fill(); };
+  // a soft round tube through points in space: a wide line in ink with a slightly narrower one in the panel's colour on it
+  const tube = (pts, r, c, a = 1) => {
+    const f = P(0, 0, 0)[2]; path3(P, pts); g.lineCap = g.lineJoin = 'round';
+    g.globalAlpha = 1; g.strokeStyle = BG; g.lineWidth = r * 2 * f + 1.5; g.stroke();
+    g.globalAlpha = a; g.strokeStyle = c; g.stroke();
+    g.globalAlpha = 1; g.strokeStyle = BG; g.lineWidth = Math.max(0, r * 2 * f - 1.5); g.stroke();
+  };
+  return { BG, ring, line, cyl, outline, hull, dashed, box, shadow, tube };
+};
+const scene = { last: 0, loud: 0, lfo: 0, drip: 0, env: 0, note: null, tip: null, u: .5, side: 1, amp: 1, rest: 0, click: -9, ball: { u: 0, high: 1, rest: 0, ago: 9, note: null } }; // where the things are in their movement
+function drawPage(w, h, now) {
+  const p = target(), f = Math.min(w / 2.7, h / 2.2), ox = w / 2, oy = h / 2 + f * .4, c = Math.cos(Math.PI / 6);
+  const P = (x, y, z) => [ox + (x - z) * c * f, oy + ((x + z) / 2 - y) * f, f];
+  const tools = drawingTools(P), still = calm.matches, dt = still ? 0 : Math.min(.1, Math.max(0, now - scene.last));
+  scene.last = now;
+  const peak = history[0].reduce((m, x) => Math.max(m, Math.abs(x)), 0);
+  scene.loud += (Math.min(1, peak * 2) - scene.loud) * (peak * 2 > scene.loud ? .5 : .12); // how loud it is now, falling slowly
+  const T = engine ? engine.ctx.currentTime : 0, note = kicks[track].findLast(k => k.at <= T) ?? null;
+  const X = .95, Z = .45, D = -.05; // the piece of desk it stands on
+  tools.line([[-X, 0, -Z], [X, 0, -Z], [X, 0, Z], [-X, 0, Z], [-X, 0, -Z]], LINE, .4, 1);
+  tools.line([[X, 0, -Z], [X, D, -Z], [X, D, Z], [-X, D, Z], [-X, 0, Z]], LINE, .3, 1);
+  tools.line([[X, 0, Z], [X, D, Z]], LINE, .3, 1);
+  const beat = note && !still ? Math.exp(-(T - note.at) / .18) * (note.v ?? .8) : 0;
+  [drawNotepad, drawDripper, drawLavaLamp, drawSpeaker, drawCradle][page]({ ...tools, P, p, f, now: still ? 0 : now, dt, still, T, note, beat, loud: scene.loud });
+}
+
+// Env: a pad standing on the desk with the envelope on its page. A pencil traces it in real time, again with every note.
+function drawNotepad({ P, p, f, dt, still, note, line, hull, tube }) {
+  const drum = track === DRUM, { attack, decay, sustain, release } = drum ? { attack: 0, decay: p.decay, sustain: 0, release: 0 } : p;
+  const W = .85, H = 1.02, on = (x, y, out = 0) => [x, y, .22 - y * .22 + out]; // the page leans back
+  line([on(-W, H), [-W, 0, -.36], [W, 0, -.36], on(W, H)], LINE, .35, 1); // the back of the stand
+  const sheet = [on(-W, 0), on(W, 0), on(W, H), on(-W, H)];
+  hull(sheet); path3(P, sheet, true); shine(LINE, 1, 1.4);
+  for (let i = 1; i < 6; i++) line([on(-W, i * .15), on(W, i * .15)], LINE, .1, 1); // ruled
+  for (let i = 0; i < 13; i++) { const x = -W + .07 + i * (W * 2 - .14) / 12; line([on(x, H - .05), on(x + .015, H + .03, .03), on(x + .02, H + .03, -.04)], LINE, .8, 1.4); } // the spiral
+  const a = .02 + attack * .25, d = a + .02 + decay * .25, s = d + .2, r = s + .02 + release * .25;
+  const stage = [[0, 0, a, 1], [a, 1, d, sustain], [d, sustain, s, sustain], [s, sustain, r, 0]];
+  const at = (k, u) => { const [x0, y0, x1, y1] = stage[k]; // u 0..1 through one of the four stages
+    return [-.74 + (x0 + (x1 - x0) * u) / r * 1.48, .1 + (y1 + (y0 - y1) * (Math.exp(-4 * u) - Math.exp(-4)) / (1 - Math.exp(-4))) * .72]; };
+  const part = (k, to) => along(20, t => on(...at(k, t * to)));
+  for (let k = 0; k < 4; k++) line(part(k, 1), LINE, .55, 1.6);
+
+  const long = [time(attack), time(decay), .6, time(release)], all = long[0] + long[1] + long[2] + long[3], letGo = all - long[3];
+  const holding = !!engine && !drum && [...engine.voices.keys()].some(k => k.replace(/^[LS]/, '').startsWith(track + ':'));
+  if (note !== scene.note) { scene.note = note; scene.heard = !!note; if (note) scene.env = 0; }
+  const playing = holding || scene.heard;
+  scene.env += playing ? dt : dt * Math.max(1, all / 6); // left alone it keeps drawing, one round in six seconds at most
+  if (holding) scene.env = Math.min(scene.env, letGo - .001); // waits at sustain until the note ends
+  else if (scene.held && !drum) scene.env = Math.max(scene.env, letGo);
+  scene.held = holding;
+  if (scene.env >= all) { scene.env = 0; scene.heard = false; }
+  let k = 0, t = still ? letGo - .01 : scene.env;
+  while (k < 3 && t >= long[k]) t -= long[k++];
+  const u = Math.min(1, t / long[k]);
+  for (let i = 0; i < k; i++) line(part(i, 1), HOT, 1, 2);
+  line(part(k, u), HOT, 1, 2);
+  for (let i = 0; i < 3; i++) { const [x, y] = P(...on(...at(i, 1))); g.beginPath(); g.arc(x, y, 3.5, 0, 7); shine(HOT, 1, 1.4); } // where decay, sustain and release begin
+  const goal = at(k, u), tip = scene.tip ??= goal, ease = still ? 1 : Math.min(1, dt * 30);
+  scene.tip = [tip[0] + (goal[0] - tip[0]) * ease, tip[1] + (goal[1] - tip[1]) * ease];
+  const q = on(...scene.tip), go = l => [q[0] + l * .75, q[1] + l * .62, q[2] + l * .25];
+  tube([go(.13), go(.6)], .028, LINE); line([go(.52), go(.6)], HOT, 1, .03 * f);
+  line([go(.1), q], LINE, 1, 2.4);
+}
+
+// Filter: a coffee dripper. Cutoff is how freely it runs, resonance the rings in the coffee, envelope the water in the cone, noise the loose grounds hopping on it.
+function drawDripper({ p, now, dt, still, beat, loud, P, f, ring, line, cyl, hull, shadow }) {
+  shadow(0, 0, .36, .06);
+  cyl(0, 0, .3, 0, .42, LINE, 1); // the glass
+  const level = .2, run = p.cutoff;
+  ring(0, level, 0, .29); g.fillStyle = LINE; g.globalAlpha = .16; g.fill(); shine(LINE, .7, 1);
+  scene.drip += dt * (.5 + run * 4);
+  for (let i = 0; i < 3; i++) { const u = ((still ? .4 : scene.drip * .5) + i / 3) % 1; ring(0, level, 0, .03 + .25 * u); shine(HOT, (1 - u) * p.resonance, 1 + p.resonance * 1.6); }
+  const from = .56, fall = from - level, size = .02 + run ** 2 * .34; // single drops, running together into a stream as it opens
+  for (let i = 0; i < 2; i++) {
+    const y = from - (((still ? .3 : scene.drip) + i / 2) % 1) * (fall + size);
+    const top = Math.min(from, y + size), low = Math.max(level, y); if (top > low) line([[0, top, 0], [0, low, 0]], HOT, 1, 2 + run * 3);
+  }
+  const mouth = 1.1, foot = .56, radius = y => .07 + (y - foot) / (mouth - foot) * .34, circle = y => around(36, a => [Math.cos(a) * radius(y), y, Math.sin(a) * radius(y)]);
+  cyl(0, 0, .33, .44, .48, LINE, .8); // the plate it sits on
+  hull([...circle(foot), ...circle(mouth)]); shine(LINE, 1, 1.4);
+  for (const a of around(16, a => a)) if (Math.cos(a - Math.PI / 4) > 0) line([foot, mouth].map(y => [Math.cos(a) * radius(y), y, Math.sin(a) * radius(y)]), LINE, .25, 1);
+  ring(0, mouth, 0, radius(mouth)); shine(LINE, 1, 1.4);
+  const water = foot + (mouth - foot) * Math.min(.96, .15 + p.bend * (.7 + beat * .12)); // swells with every note
+  ring(0, water, 0, radius(water)); g.fillStyle = HOT; g.globalAlpha = .18 + p.bend * .2; g.fill(); shine(HOT, .8, 1.3);
+  const grains = Math.round(p.noise * 90), rnd = (i, k) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5; return v - Math.floor(v); };
+  g.fillStyle = LINE; g.globalAlpha = .85;
+  for (let i = 0; i < grains; i++) { // coffee grounds on the water: the more noise, the more of them and the higher they hop
+    const a = rnd(i, 1) * 2 * Math.PI, d = Math.sqrt(rnd(i, 2)) * radius(water) * .88, hop = Math.abs(Math.sin(now * (3 + rnd(i, 3) * 5) + i));
+    const [x, y] = P(Math.cos(a) * d, water + hop * rnd(i, 4) * p.noise * (.16 + loud * .2 + beat * .12), Math.sin(a) * d);
+    g.beginPath(); g.arc(x, y, f * (.007 + rnd(i, 5) * .008), 0, 7); g.fill();
+  }
+}
+
+// LFO: a lava lamp, its wax moving at the rate. Pitch sends the blobs up and down, pan from side to side, filter makes them swell and shrink.
+function drawLavaLamp({ P, p, dt, still, beat, loud, f, BG, ring, line, outline, hull, shadow }) {
+  scene.lfo = (scene.lfo + dt * rateHz(p.rate) * 2 * Math.PI) % (2 * Math.PI);
+  const circle = (y, r) => around(36, a => [Math.cos(a) * r, y, Math.sin(a) * r]);
+  const wide = Math.sqrt(1.5), [mx, my] = P(0, 0, 0); // a circle on the desk is this much wider on the screen than its radius
+  shadow(0, 0, .36, .07);
+  ring(0, 0, 0, .36 + loud * .12); g.fillStyle = HOT; g.globalAlpha = .06 + loud * .2; g.fill(); // its light on the desk
+  hull([...circle(0, .25), ...circle(.2, .15)]); shine(LINE, 1, 1.4); // the foot
+  hull([...circle(.2, .15), ...circle(.4, .23)]); shine(LINE, 1, 1.4); // the cup that holds the glass
+  hull([...circle(.4, .23), ...circle(1.2, .12)]); // the glass
+  g.fillStyle = HOT; g.globalAlpha = .05 + loud * .12; g.fill();
+  g.save(); g.clip();
+  const blobs = [[.42, 0, .2], [.62, -.05, .085], [.76, .05, .1], [.93, -.02, .07], [1.07, .02, .055]].map(([y, x, r], i) => {
+    const a = (still ? 1 : scene.lfo) + i * 2.1, free = i ? 1 : .15; // each a little later than the one below; the pool at the bottom hardly moves
+    const size = r * (1 + p.lfoFilter * .5 * Math.sin(a) * (i ? 1 : .2) + beat * .15);
+    const reach = Math.max(0, (.23 - (y - .4) * .1375) * wide - size); // as far as the glass
+    return [x + Math.sin(a) * p.lfoPan * reach * free, y + Math.cos(a) * p.lfoPitch * .17 * free, size];
+  });
+  g.beginPath();
+  for (const [x, y, r] of blobs) { g.moveTo(mx + (x + r) * f, my - y * f); g.arc(mx + x * f, my - y * f, r * f, 0, 2 * Math.PI); }
+  shine(HOT, 1, 3); // outlines first, then the filling over them, so blobs that touch melt into one
+  g.fillStyle = BG; g.globalAlpha = 1; g.fill();
+  g.fillStyle = HOT; g.globalAlpha = .4 + loud * .4; g.fill();
+  g.restore();
+  outline([...circle(.4, .23), ...circle(1.2, .12)]); shine(LINE, 1, 1.4);
+  ring(0, .4, 0, .23, -Math.PI / 4, Math.PI * 3 / 4); shine(LINE, 1, 1.4); // the rim of the cup
+  hull([...circle(1.2, .125), ...circle(1.36, .085)]); shine(LINE, 1, 1.4); // the cap
+  ring(0, 1.36, 0, .085); shine(LINE, 1, 1.2);
+  const shineAt = y => { const r = (.23 - (y - .4) * .1375) * .72; return [-r * Math.SQRT1_2, y, r * Math.SQRT1_2]; };
+  line([shineAt(.62), shineAt(1.02)], LINE, .3, 1.4); // a reflection on the glass
+}
+
+// Mix: a speaker. Level is the size of its cone, pan where it stands, reverb the waves leaving it.
+// Echo is the ball on top: it leaves with the note and lands on every echo, each bounce as much lower as the echo is quieter.
+function drawSpeaker({ P, p, f, now, dt, still, T, note, beat, loud, BG, ring, box, shadow }) {
+  const x = (p.pan - .5) * 1.15, bw = .5, bh = .86, bd = .36, z = .02, face = z + bd / 2;
+  const disc = (y, r, out = 0) => { path3(P, around(40, a => [x + Math.cos(a) * r, y + Math.sin(a) * r, face + out]), true); };
+  shadow(x, z, .4, .06);
+  box(x, 0, z, bw, bh, bd, 0, LINE, 1);
+  const push = still ? 0 : (loud * .05 + beat * .03) * p.level, cone = .05 + p.level * .13;
+  disc(.3, .2); shine(LINE, 1, 1.4);
+  disc(.3, cone + push, push); g.fillStyle = HOT; g.globalAlpha = .12 + loud * .5; g.fill(); shine(HOT, 1, 1.6);
+  disc(.3, cone * .35, push * 1.5); shine(LINE, .9, 1.2);
+  disc(.68, .09); shine(LINE, 1, 1.3); disc(.68, .035 + push * .3); shine(LINE, .8, 1.2);
+  if (p.reverb > .005) for (let i = 0; i < 4; i++) { // further out and wider the more reverb there is
+    const u = ((still ? 0 : now * .35) + i / 4) % 1;
+    disc(.3, cone + u * (.1 + p.reverb * .4), .04 + u * p.reverb * .8); shine(HOT, Math.sin(Math.PI * u) * p.reverb * (.4 + loud * .6), 1.2);
+  }
+  const b = scene.ball, gap = echoSeconds(master.echoTime);
+  if (note !== b.note) { b.note = note; if (note) Object.assign(b, { u: (T - note.at) / gap, high: 1, rest: 0 }); } // every note throws it up again
+  else if (b.rest > 0) { b.rest -= dt; if (b.rest <= 0) Object.assign(b, { u: 0, high: 1 }); }
+  else b.u += dt / gap;
+  b.ago += dt;
+  while (b.u >= 1) { b.u -= 1; b.high *= master.repeats * .9; b.ago = 0; }
+  if (b.high < .05 && b.rest <= 0) b.rest = .8; // the echoes have died away: it lies still, then shows them again
+  const up = still ? 1 : b.rest > 0 ? 0 : 4 * b.u * (1 - b.u) * b.high, size = .075, lift = p.echo * .36 * up;
+  const ago = still ? 9 : b.ago, flat = Math.max(0, 1 - ago / .09) * .3 * p.echo; // squashed where it lands
+  if (ago < .35) { ring(x, bh, z, size + ago * .45); shine(HOT, (1 - ago / .35) * p.echo, 1.4); }
+  ring(x, bh, z, size * (1 - lift)); g.fillStyle = LINE; g.globalAlpha = .16; g.fill();
+  const [bx, by] = P(x, bh + lift, z), R = size * Math.sqrt(1.5) * f, tall = R * (1 - flat);
+  g.beginPath(); g.ellipse(bx, by - tall, R * (1 + flat * .6), tall, 0, 0, 2 * Math.PI);
+  g.globalAlpha = 1; g.fillStyle = BG; g.fill(); g.fillStyle = HOT; g.globalAlpha = .15 + p.echo * .5; g.fill(); shine(LINE, 1, 1.4);
+}
+
+// Master: a Newton's cradle. It clicks once every echo time, repeats is how much swing each click keeps,
+// volume how far the balls swing, and drive heats them until they spark.
+function drawCradle({ P, p, now, dt, still, loud, f, line, box }) {
+  if (scene.rest > 0) { scene.rest -= dt; if (scene.rest <= 0) Object.assign(scene, { u: 0, side: 1, amp: 1, rest: 0 }); }
+  else {
+    scene.u += dt / echoSeconds(p.echoTime);
+    while (scene.u >= 1) { scene.u -= 1; scene.side *= -1; scene.amp *= p.repeats * .9; scene.click = now; }
+    if (scene.amp < .06) scene.rest = .7; // almost still: a moment's rest, then it is set going again
+  }
+  const n = 5, r = .115, L = .72, top = 1.08, half = .27, end = .66;
+  const angle = scene.rest > 0 ? 0 : (still ? .7 : scene.amp * Math.sin(Math.PI * scene.u)) * p.volume * 1.05;
+  box(0, 0, 0, 1.5, .07, .72, 0, LINE, .9);
+  const frame = z => { line([[-end, .07, z], [-end, top, z], [end, top, z], [end, .07, z]], LINE, z < 0 ? .5 : 1, 2); };
+  frame(-half);
+  const balls = Array.from({ length: n }, (_, i) => {
+    const a = i === n - 1 && scene.side > 0 ? angle : i === 0 && scene.side < 0 ? -angle : 0, home = (i - (n - 1) / 2) * r * 2;
+    return { home, x: home + Math.sin(a) * L, y: top - Math.cos(a) * L };
+  });
+  for (const b of balls) {
+    line([[b.home, top, -half], [b.x, b.y, 0], [b.home, top, half]], LINE, .45, 1);
+    const [x, y] = P(b.x, b.y, 0), R = r * Math.sqrt(1.5) * f * (1 + loud * .06);
+    g.beginPath(); g.arc(x, y, R, 0, 7); g.globalAlpha = 1; g.fillStyle = getComputedStyle(document.body).backgroundColor; g.fill();
+    g.fillStyle = HOT; g.globalAlpha = p.drive * (.55 + loud * .35); g.fill(); shine(LINE, 1, 1.5);
+    g.beginPath(); g.arc(x, y, R * .62, -2.6, -1.7); shine(LINE, .5, 1.2); // a glint
+  }
+  frame(half);
+  const s = still ? 9 : now - scene.click;
+  if (s < .22) { // the click, sparking with drive
+    const b = balls[scene.side > 0 ? n - 1 : 0], [x, y] = P(b.home, top - L, 0), far = r * f * (1.15 + s * 5 * (.3 + p.drive));
+    g.beginPath();
+    for (let i = 0; i < 10; i++) { const a = i / 10 * 2 * Math.PI + .3, l = f * (.03 + p.drive * .16); g.moveTo(x + Math.cos(a) * far, y + Math.sin(a) * far); g.lineTo(x + Math.cos(a) * (far + l), y + Math.sin(a) * (far + l)); }
+    shine(HOT, (1 - s / .22) * (.35 + p.drive * .65), 1.4);
   }
 }
 
@@ -1211,35 +1530,7 @@ function drawDesk(w, h, now) {
   const since = n => { const k = last(n); return k ? T - k.at : 99; };
   const pulse = n => { const k = last(n); return k ? Math.exp(-(T - k.at) / .18) * (k.v ?? .8) : 0; };
   const ink = n => n === track ? LINE : GREY, dim = n => silent(n) ? .35 : 1;
-  const ring = (x, y, z, r, from = 0, to = 2 * Math.PI, n = 32) => path3(P, along(n, t => { const a = from + (to - from) * t; return [x + Math.cos(a) * r, y, z + Math.sin(a) * r]; }));
-  const line = (pts, c, a, wd = 1) => { path3(P, pts); shine(c, a, wd); };
-  const cyl = (x, z, r, y0, y1, c, a) => { // seen from the front: the near half of the bottom, the outline, the whole top
-    ring(x, y1, z, r); shine(c, a, 1.2);
-    ring(x, y0, z, r, -Math.PI / 4, Math.PI * 3 / 4); shine(c, a, 1.2);
-    for (const s of [-Math.PI / 4, Math.PI * 3 / 4]) line([[x + Math.cos(s) * r, y0, z + Math.sin(s) * r], [x + Math.cos(s) * r, y1, z + Math.sin(s) * r]], c, a, 1.2);
-  };
-  const BG = getComputedStyle(document.body).backgroundColor;
-  const hull = pts => { // the outline around points on the screen, to fill so a thing hides what is behind it
-    const s = pts.map(q => P(...q)).sort((p, q) => p[0] - q[0] || p[1] - q[1]), cross = (o, p, q) => (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]);
-    const half = list => list.reduce((out, q) => { while (out.length > 1 && cross(out[out.length - 2], out[out.length - 1], q) <= 0) out.pop(); out.push(q); return out; }, []);
-    const lo = half(s), hi = half([...s].reverse());
-    g.beginPath(); [...lo.slice(0, -1), ...hi.slice(0, -1)].forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x, y)); g.closePath();
-    g.globalAlpha = 1; g.fillStyle = BG; g.fill();
-  };
-  const dashed = (pts, c, a) => { g.setLineDash([3, 4]); line(pts, c, a * .45, 1); g.setLineDash([]); };
-  const box = (cx, y0, cz, bw, bh, bd, ang, c, a) => { // solid: the three edges at the back corner are hidden lines
-    const co = Math.cos(ang), si = Math.sin(ang), pt = (i, j, k) => [cx + i * bw / 2 * co - k * bd / 2 * si, y0 + j * bh, cz + i * bw / 2 * si + k * bd / 2 * co];
-    const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]], all = corners.flatMap(([i, k]) => [pt(i, 0, k), pt(i, 1, k)]);
-    const back = corners.map(([i, k]) => { const q = pt(i, 0, k); return q[0] + q[2]; }).reduce((b, d, q, ds) => d < ds[b] ? q : b, 0);
-    hull(all);
-    corners.forEach(([i, k], q) => {
-      const [i2, k2] = corners[(q + 1) % 4], bottom = [pt(i, 0, k), pt(i2, 0, k2)], up = [pt(i, 0, k), pt(i, 1, k)];
-      (q === back || (q + 1) % 4 === back ? dashed : line)(bottom, c, a, 1.1);
-      (q === back ? dashed : line)(up, c, a, 1.1);
-      line([pt(i, 1, k), pt(i2, 1, k2)], c, a, 1.2);
-    });
-  };
-  const shadow = (x, z, r, a) => { ring(x, 0, z, r); g.fillStyle = LINE; g.globalAlpha = a; g.fill(); };
+  const { ring, line, cyl, hull, dashed, box, shadow } = drawingTools(P);
 
   // the room: a carpet on the floor, the table standing on it; what the table top hides is dashed
   const FLOOR = -.62, rug = (x, z, s = 1) => { const t = .52, co = Math.cos(t), si = Math.sin(t); return [(x * co - z * si) * s + .35, FLOOR, (x * si + z * co) * s + .2]; }; // laid down crooked, off to one side
@@ -1484,6 +1775,10 @@ async function test() {
     && read.track === 5 && read.master.volume === MASTER.volume && read.master.drive === .3 && read.sounds[DRUM].tone === 'Drums'
     && read.sounds[1].tone === 'Round' && read.sounds[1].attack === .3 && read.sounds[1].cutoff === firstSound(1).cutoff && [null, 1, {}, { app: 'halde' }].every(refuses);
 
+  const beat = { tracks: [[ev(.25, 36, true), ev(.8, 38, true)]], parts: [{ size: 4, index: 1, looping: true }] };
+  const songOk = following([null, 2, null, 0], 3) === 1 && following([null, 2, null, 0], 1) === 3 && following([null], 0) === null
+    && drumHits(beat, 0, 1).map(x => x[0]).join() === '0,0.25,0.5,0.75' && drumHits(beat, .25, .5).length === 1;
+
   const rate = 44100, off = Object.fromEntries(Object.keys(SOUND).map(k => [k, 0]));
   const peakOf = (d, a, b) => d.slice(a * rate, b * rate).reduce((m, x) => Number.isNaN(x) ? NaN : Math.max(m, Math.abs(x)), 0);
   const render = async (length, m, p, run) => {
@@ -1506,7 +1801,7 @@ async function test() {
   const [early, top, rest] = [peakOf(adsr, 0, .02), peakOf(adsr, .2, .35), peakOf(adsr, 1.5, 2)];
   const envelopeOk = early < top * .4 && rest < top * .4 && rest > .005;
   const loud = peakOf(full, 0, 3), tail = peakOf(full, 5, 6), soundOk = count === MAX_VOICES && left === 0 && loud > .1 && loud <= 1 && tail < .001;
-  say(`${loopOk && fileOk && drumsOk && envelopeOk && soundOk ? 'PASS' : 'FAIL'} loop ${loopOk}, file ${fileOk}, drums ${drumsOk}, envelope ${[early, top, rest].map(x => x.toFixed(3))}, peak ${loud.toFixed(3)}, tail ${tail.toFixed(5)}`);
+  say(`${loopOk && songOk && fileOk && drumsOk && envelopeOk && soundOk ? 'PASS' : 'FAIL'} loop ${loopOk}, master ${songOk}, file ${fileOk}, drums ${drumsOk}, envelope ${[early, top, rest].map(x => x.toFixed(3))}, peak ${loud.toFixed(3)}, tail ${tail.toFixed(5)}`);
 }
 
 say('Press A');
