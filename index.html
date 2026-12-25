@@ -605,6 +605,16 @@ function refresh() {
 // ---------- my sounds: a track's sound kept in a slot, to load onto any track ----------
 const SLOTS = 7;
 let library = Array(SLOTS).fill(null), keeping = false; // keeping: the next slot pressed stores the sound
+// ready-made sounds, put in their slot whenever it is empty
+const PRESETS = [
+  { name: 'Dusk Pad', from: 4, sound: { // warm glass that swells in slowly, breathes through the filter and drifts across the stereo field
+    ...(({ muted, ...s }) => s)(firstSound(4)), tone: 'Glass', octave: 3, hold: true,
+    attack: .78, decay: .62, sustain: .85, release: .86, cutoff: .42, resonance: .3, bend: .15, noise: .12,
+    rate: .22, lfoFilter: .38, lfoPitch: .06, lfoPan: .5, level: .7, pan: .5, echo: .45, reverb: .88,
+  } },
+];
+const presets = () => PRESETS.forEach((p, i) => { library[i] ??= structuredClone(p); });
+presets();
 function useSlot(i) {
   const slot = library[i];
   if (keeping || !slot) { // an empty slot always stores
@@ -1506,6 +1516,7 @@ try {
   apply(readSettings(saved));
   if (loop.tracks.some(t => t.length)) say('Loop loaded. Press Play');
 } catch {} // nothing saved, or storage blocked
+presets(); // a saved library may have its first slot still empty
 drawKnobs(); refresh(); drawKeys();
 requestAnimationFrame(draw);
 if (location.hash === '#test') test();
