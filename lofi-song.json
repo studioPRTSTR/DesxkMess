@@ -1,0 +1,6513 @@
+{
+ "app": "halde",
+ "version": 2,
+ "track": 2,
+ "master": {
+  "drive": 0.1,
+  "echoTime": 0.6056,
+  "repeats": 0.45,
+  "volume": 0.7
+ },
+ "loop": {
+  "seconds": 13.3333,
+  "tracks": [
+   [
+    {
+     "t": 0.323185,
+     "note": 75,
+     "on": true,
+     "velocity": 0.069
+    },
+    {
+     "t": 0.04819,
+     "note": 75,
+     "on": true,
+     "velocity": 0.067
+    },
+    {
+     "t": 0.057883,
+     "note": 75,
+     "on": true,
+     "velocity": 0.034
+    },
+    {
+     "t": 0.432778,
+     "note": 75,
+     "on": true,
+     "velocity": 0.054
+    },
+    {
+     "t": 0.549945,
+     "note": 75,
+     "on": true,
+     "velocity": 0.113
+    },
+    {
+     "t": 0.123554,
+     "note": 75,
+     "on": true,
+     "velocity": 0.093
+    },
+    {
+     "t": 0.581831,
+     "note": 75,
+     "on": true,
+     "velocity": 0.088
+    },
+    {
+     "t": 0.395887,
+     "note": 75,
+     "on": true,
+     "velocity": 0.035
+    },
+    {
+     "t": 0.856752,
+     "note": 87,
+     "on": true,
+     "velocity": 0.072
+    },
+    {
+     "t": 0.539605,
+     "note": 87,
+     "on": true,
+     "velocity": 0.086
+    },
+    {
+     "t": 0.680639,
+     "note": 75,
+     "on": true,
+     "velocity": 0.088
+    },
+    {
+     "t": 0.637636,
+     "note": 87,
+     "on": true,
+     "velocity": 0.04
+    },
+    {
+     "t": 0.710687,
+     "note": 75,
+     "on": true,
+     "velocity": 0.092
+    },
+    {
+     "t": 0.495422,
+     "note": 87,
+     "on": true,
+     "velocity": 0.108
+    },
+    {
+     "t": 0.464671,
+     "note": 87,
+     "on": true,
+     "velocity": 0.066
+    },
+    {
+     "t": 0.24793,
+     "note": 75,
+     "on": true,
+     "velocity": 0.1
+    },
+    {
+     "t": 0.243608,
+     "note": 87,
+     "on": true,
+     "velocity": 0.083
+    },
+    {
+     "t": 0.873387,
+     "note": 87,
+     "on": true,
+     "velocity": 0.059
+    },
+    {
+     "t": 0.978214,
+     "note": 75,
+     "on": true,
+     "velocity": 0.081
+    },
+    {
+     "t": 0.164632,
+     "note": 87,
+     "on": true,
+     "velocity": 0.045
+    },
+    {
+     "t": 0.487985,
+     "note": 75,
+     "on": true,
+     "velocity": 0.126
+    },
+    {
+     "t": 0.077465,
+     "note": 87,
+     "on": true,
+     "velocity": 0.064
+    },
+    {
+     "t": 0.349478,
+     "note": 87,
+     "on": true,
+     "velocity": 0.088
+    },
+    {
+     "t": 0.455293,
+     "note": 75,
+     "on": true,
+     "velocity": 0.124
+    },
+    {
+     "t": 0.47315,
+     "note": 75,
+     "on": true,
+     "velocity": 0.036
+    },
+    {
+     "t": 0.700089,
+     "note": 87,
+     "on": true,
+     "velocity": 0.058
+    }
+   ],
+   [],
+   [
+    {
+     "t": 0.063464,
+     "note": 72,
+     "on": true,
+     "velocity": 0.71
+    },
+    {
+     "t": 0.122839,
+     "note": 72,
+     "on": false,
+     "velocity": 0.71
+    },
+    {
+     "t": 0.125056,
+     "note": 74,
+     "on": true,
+     "velocity": 0.68
+    },
+    {
+     "t": 0.184431,
+     "note": 74,
+     "on": false,
+     "velocity": 0.68
+    },
+    {
+     "t": 0.18792,
+     "note": 69,
+     "on": true,
+     "velocity": 0.633
+    },
+    {
+     "t": 0.35042,
+     "note": 69,
+     "on": false,
+     "velocity": 0.633
+    },
+    {
+     "t": 0.562647,
+     "note": 72,
+     "on": true,
+     "velocity": 0.724
+    },
+    {
+     "t": 0.622022,
+     "note": 72,
+     "on": false,
+     "velocity": 0.724
+    },
+    {
+     "t": 0.625323,
+     "note": 74,
+     "on": true,
+     "velocity": 0.651
+    },
+    {
+     "t": 0.684698,
+     "note": 74,
+     "on": false,
+     "velocity": 0.651
+    },
+    {
+     "t": 0.688477,
+     "note": 77,
+     "on": true,
+     "velocity": 0.738
+    },
+    {
+     "t": 0.907227,
+     "note": 77,
+     "on": false,
+     "velocity": 0.738
+    }
+   ],
+   [
+    {
+     "t": 0.000201,
+     "note": 57,
+     "on": true,
+     "velocity": 0.582
+    },
+    {
+     "t": 0.231451,
+     "note": 57,
+     "on": false,
+     "velocity": 0.582
+    },
+    {
+     "t": 0.001576,
+     "note": 60,
+     "on": true,
+     "velocity": 0.594
+    },
+    {
+     "t": 0.232826,
+     "note": 60,
+     "on": false,
+     "velocity": 0.594
+    },
+    {
+     "t": 0.002951,
+     "note": 64,
+     "on": true,
+     "velocity": 0.634
+    },
+    {
+     "t": 0.234201,
+     "note": 64,
+     "on": false,
+     "velocity": 0.634
+    },
+    {
+     "t": 0.004326,
+     "note": 67,
+     "on": true,
+     "velocity": 0.626
+    },
+    {
+     "t": 0.235576,
+     "note": 67,
+     "on": false,
+     "velocity": 0.626
+    },
+    {
+     "t": 0.25216,
+     "note": 57,
+     "on": true,
+     "velocity": 0.561
+    },
+    {
+     "t": 0.48341,
+     "note": 57,
+     "on": false,
+     "velocity": 0.561
+    },
+    {
+     "t": 0.253535,
+     "note": 60,
+     "on": true,
+     "velocity": 0.578
+    },
+    {
+     "t": 0.484785,
+     "note": 60,
+     "on": false,
+     "velocity": 0.578
+    },
+    {
+     "t": 0.25491,
+     "note": 64,
+     "on": true,
+     "velocity": 0.571
+    },
+    {
+     "t": 0.48616,
+     "note": 64,
+     "on": false,
+     "velocity": 0.571
+    },
+    {
+     "t": 0.256285,
+     "note": 65,
+     "on": true,
+     "velocity": 0.634
+    },
+    {
+     "t": 0.487535,
+     "note": 65,
+     "on": false,
+     "velocity": 0.634
+    },
+    {
+     "t": 0.502394,
+     "note": 57,
+     "on": true,
+     "velocity": 0.546
+    },
+    {
+     "t": 0.733644,
+     "note": 57,
+     "on": false,
+     "velocity": 0.546
+    },
+    {
+     "t": 0.503769,
+     "note": 60,
+     "on": true,
+     "velocity": 0.549
+    },
+    {
+     "t": 0.735019,
+     "note": 60,
+     "on": false,
+     "velocity": 0.549
+    },
+    {
+     "t": 0.505144,
+     "note": 62,
+     "on": true,
+     "velocity": 0.556
+    },
+    {
+     "t": 0.736394,
+     "note": 62,
+     "on": false,
+     "velocity": 0.556
+    },
+    {
+     "t": 0.506519,
+     "note": 65,
+     "on": true,
+     "velocity": 0.556
+    },
+    {
+     "t": 0.737769,
+     "note": 65,
+     "on": false,
+     "velocity": 0.556
+    },
+    {
+     "t": 0.751212,
+     "note": 58,
+     "on": true,
+     "velocity": 0.599
+    },
+    {
+     "t": 0.982462,
+     "note": 58,
+     "on": false,
+     "velocity": 0.599
+    },
+    {
+     "t": 0.752587,
+     "note": 62,
+     "on": true,
+     "velocity": 0.56
+    },
+    {
+     "t": 0.983837,
+     "note": 62,
+     "on": false,
+     "velocity": 0.56
+    },
+    {
+     "t": 0.753962,
+     "note": 65,
+     "on": true,
+     "velocity": 0.528
+    },
+    {
+     "t": 0.985212,
+     "note": 65,
+     "on": false,
+     "velocity": 0.528
+    },
+    {
+     "t": 0.755337,
+     "note": 67,
+     "on": true,
+     "velocity": 0.578
+    },
+    {
+     "t": 0.986587,
+     "note": 67,
+     "on": false,
+     "velocity": 0.578
+    }
+   ],
+   [
+    {
+     "t": 0.0,
+     "note": 79,
+     "on": true,
+     "velocity": 0.596
+    },
+    {
+     "t": 0.24375,
+     "note": 79,
+     "on": false,
+     "velocity": 0.596
+    },
+    {
+     "t": 0.25,
+     "note": 77,
+     "on": true,
+     "velocity": 0.611
+    },
+    {
+     "t": 0.49375,
+     "note": 77,
+     "on": false,
+     "velocity": 0.611
+    },
+    {
+     "t": 0.5,
+     "note": 77,
+     "on": true,
+     "velocity": 0.602
+    },
+    {
+     "t": 0.74375,
+     "note": 77,
+     "on": false,
+     "velocity": 0.602
+    },
+    {
+     "t": 0.75,
+     "note": 79,
+     "on": true,
+     "velocity": 0.534
+    },
+    {
+     "t": 0.99375,
+     "note": 79,
+     "on": false,
+     "velocity": 0.534
+    }
+   ],
+   [],
+   [],
+   [
+    {
+     "t": 0.0,
+     "note": 53,
+     "on": true,
+     "velocity": 0.829
+    },
+    {
+     "t": 0.246875,
+     "note": 53,
+     "on": false,
+     "velocity": 0.829
+    },
+    {
+     "t": 0.25,
+     "note": 62,
+     "on": true,
+     "velocity": 0.832
+    },
+    {
+     "t": 0.496875,
+     "note": 62,
+     "on": false,
+     "velocity": 0.832
+    },
+    {
+     "t": 0.5,
+     "note": 58,
+     "on": true,
+     "velocity": 0.768
+    },
+    {
+     "t": 0.746875,
+     "note": 58,
+     "on": false,
+     "velocity": 0.768
+    },
+    {
+     "t": 0.75,
+     "note": 60,
+     "on": true,
+     "velocity": 0.805
+    },
+    {
+     "t": 0.996875,
+     "note": 60,
+     "on": false,
+     "velocity": 0.805
+    }
+   ]
+  ]
+ },
+ "sounds": [
+  {
+   "tone": "Drums",
+   "octave": 2,
+   "hold": false,
+   "decay": 0.42,
+   "cutoff": 0.42,
+   "resonance": 0,
+   "level": 0.62,
+   "pan": 0.5,
+   "echo": 0,
+   "reverb": 0.15
+  },
+  {
+   "resonance": 0.05,
+   "bend": 0,
+   "noise": 0,
+   "lfoFilter": 0,
+   "lfoPan": 0,
+   "pan": 0.5,
+   "muted": false,
+   "tone": "Round",
+   "octave": 2,
+   "hold": false,
+   "attack": 0.12,
+   "decay": 0.7,
+   "sustain": 0.55,
+   "release": 0.4,
+   "cutoff": 0.24,
+   "lfoPitch": 0,
+   "level": 0.86,
+   "echo": 0,
+   "reverb": 0.05
+  },
+  {
+   "resonance": 0.05,
+   "bend": 0,
+   "noise": 0,
+   "lfoFilter": 0,
+   "lfoPan": 0,
+   "pan": 0.46,
+   "muted": false,
+   "rate": 0.45,
+   "lfoPitch": 0.38,
+   "tone": "Piano",
+   "octave": 4,
+   "hold": false,
+   "attack": 0,
+   "decay": 0.92,
+   "sustain": 0,
+   "release": 0.62,
+   "cutoff": 0.55,
+   "level": 1.0,
+   "echo": 0.3,
+   "reverb": 0.5
+  },
+  {
+   "resonance": 0.05,
+   "bend": 0.12,
+   "noise": 0,
+   "lfoFilter": 0,
+   "lfoPan": 0.25,
+   "pan": 0.54,
+   "muted": false,
+   "tone": "Glass",
+   "octave": 3,
+   "hold": false,
+   "attack": 0.12,
+   "decay": 0.82,
+   "sustain": 0.3,
+   "release": 0.55,
+   "cutoff": 0.4,
+   "rate": 0.45,
+   "lfoPitch": 0.42,
+   "level": 0.58,
+   "echo": 0.1,
+   "reverb": 0.4
+  },
+  {
+   "resonance": 0.05,
+   "bend": 0,
+   "noise": 0.15,
+   "lfoFilter": 0.25,
+   "lfoPan": 0.3,
+   "pan": 0.5,
+   "muted": false,
+   "tone": "Reed",
+   "octave": 4,
+   "hold": false,
+   "attack": 0.75,
+   "decay": 0.6,
+   "sustain": 0.8,
+   "release": 0.72,
+   "cutoff": 0.34,
+   "rate": 0.3,
+   "lfoPitch": 0.3,
+   "level": 0.46,
+   "echo": 0.2,
+   "reverb": 0.8
+  },
+  {
+   "resonance": 0.05,
+   "bend": 0,
+   "noise": 0,
+   "lfoFilter": 0,
+   "lfoPan": 0,
+   "pan": 0.64,
+   "muted": false,
+   "rate": 0.45,
+   "lfoPitch": 0.38,
+   "tone": "Glass",
+   "octave": 5,
+   "hold": false,
+   "attack": 0.02,
+   "decay": 0.68,
+   "sustain": 0,
+   "release": 0.55,
+   "cutoff": 0.62,
+   "level": 0.78,
+   "echo": 0.55,
+   "reverb": 0.7
+  },
+  {
+   "tone": "Pipe",
+   "hold": false
+  },
+  {
+   "tone": "Fifth",
+   "octave": 3,
+   "hold": true,
+   "attack": 0.85,
+   "release": 0.85,
+   "cutoff": 0.45,
+   "bend": 0.56,
+   "noise": 0.7,
+   "rate": 0.52,
+   "lfoFilter": 1,
+   "lfoPitch": 0.41,
+   "lfoPan": 0.3,
+   "level": 0.43,
+   "echo": 0.6,
+   "reverb": 0.9
+  }
+ ],
+ "bank": [
+  {
+   "loop": {
+    "seconds": 13.3333,
+    "tracks": [
+     [
+      {
+       "t": 0.323185,
+       "note": 75,
+       "on": true,
+       "velocity": 0.069
+      },
+      {
+       "t": 0.04819,
+       "note": 75,
+       "on": true,
+       "velocity": 0.067
+      },
+      {
+       "t": 0.057883,
+       "note": 75,
+       "on": true,
+       "velocity": 0.034
+      },
+      {
+       "t": 0.432778,
+       "note": 75,
+       "on": true,
+       "velocity": 0.054
+      },
+      {
+       "t": 0.549945,
+       "note": 75,
+       "on": true,
+       "velocity": 0.113
+      },
+      {
+       "t": 0.123554,
+       "note": 75,
+       "on": true,
+       "velocity": 0.093
+      },
+      {
+       "t": 0.581831,
+       "note": 75,
+       "on": true,
+       "velocity": 0.088
+      },
+      {
+       "t": 0.395887,
+       "note": 75,
+       "on": true,
+       "velocity": 0.035
+      },
+      {
+       "t": 0.856752,
+       "note": 87,
+       "on": true,
+       "velocity": 0.072
+      },
+      {
+       "t": 0.539605,
+       "note": 87,
+       "on": true,
+       "velocity": 0.086
+      },
+      {
+       "t": 0.680639,
+       "note": 75,
+       "on": true,
+       "velocity": 0.088
+      },
+      {
+       "t": 0.637636,
+       "note": 87,
+       "on": true,
+       "velocity": 0.04
+      },
+      {
+       "t": 0.710687,
+       "note": 75,
+       "on": true,
+       "velocity": 0.092
+      },
+      {
+       "t": 0.495422,
+       "note": 87,
+       "on": true,
+       "velocity": 0.108
+      },
+      {
+       "t": 0.464671,
+       "note": 87,
+       "on": true,
+       "velocity": 0.066
+      },
+      {
+       "t": 0.24793,
+       "note": 75,
+       "on": true,
+       "velocity": 0.1
+      },
+      {
+       "t": 0.243608,
+       "note": 87,
+       "on": true,
+       "velocity": 0.083
+      },
+      {
+       "t": 0.873387,
+       "note": 87,
+       "on": true,
+       "velocity": 0.059
+      },
+      {
+       "t": 0.978214,
+       "note": 75,
+       "on": true,
+       "velocity": 0.081
+      },
+      {
+       "t": 0.164632,
+       "note": 87,
+       "on": true,
+       "velocity": 0.045
+      },
+      {
+       "t": 0.487985,
+       "note": 75,
+       "on": true,
+       "velocity": 0.126
+      },
+      {
+       "t": 0.077465,
+       "note": 87,
+       "on": true,
+       "velocity": 0.064
+      },
+      {
+       "t": 0.349478,
+       "note": 87,
+       "on": true,
+       "velocity": 0.088
+      },
+      {
+       "t": 0.455293,
+       "note": 75,
+       "on": true,
+       "velocity": 0.124
+      },
+      {
+       "t": 0.47315,
+       "note": 75,
+       "on": true,
+       "velocity": 0.036
+      },
+      {
+       "t": 0.700089,
+       "note": 87,
+       "on": true,
+       "velocity": 0.058
+      }
+     ],
+     [],
+     [
+      {
+       "t": 0.063464,
+       "note": 72,
+       "on": true,
+       "velocity": 0.71
+      },
+      {
+       "t": 0.122839,
+       "note": 72,
+       "on": false,
+       "velocity": 0.71
+      },
+      {
+       "t": 0.125056,
+       "note": 74,
+       "on": true,
+       "velocity": 0.68
+      },
+      {
+       "t": 0.184431,
+       "note": 74,
+       "on": false,
+       "velocity": 0.68
+      },
+      {
+       "t": 0.18792,
+       "note": 69,
+       "on": true,
+       "velocity": 0.633
+      },
+      {
+       "t": 0.35042,
+       "note": 69,
+       "on": false,
+       "velocity": 0.633
+      },
+      {
+       "t": 0.562647,
+       "note": 72,
+       "on": true,
+       "velocity": 0.724
+      },
+      {
+       "t": 0.622022,
+       "note": 72,
+       "on": false,
+       "velocity": 0.724
+      },
+      {
+       "t": 0.625323,
+       "note": 74,
+       "on": true,
+       "velocity": 0.651
+      },
+      {
+       "t": 0.684698,
+       "note": 74,
+       "on": false,
+       "velocity": 0.651
+      },
+      {
+       "t": 0.688477,
+       "note": 77,
+       "on": true,
+       "velocity": 0.738
+      },
+      {
+       "t": 0.907227,
+       "note": 77,
+       "on": false,
+       "velocity": 0.738
+      }
+     ],
+     [
+      {
+       "t": 0.000201,
+       "note": 57,
+       "on": true,
+       "velocity": 0.582
+      },
+      {
+       "t": 0.231451,
+       "note": 57,
+       "on": false,
+       "velocity": 0.582
+      },
+      {
+       "t": 0.001576,
+       "note": 60,
+       "on": true,
+       "velocity": 0.594
+      },
+      {
+       "t": 0.232826,
+       "note": 60,
+       "on": false,
+       "velocity": 0.594
+      },
+      {
+       "t": 0.002951,
+       "note": 64,
+       "on": true,
+       "velocity": 0.634
+      },
+      {
+       "t": 0.234201,
+       "note": 64,
+       "on": false,
+       "velocity": 0.634
+      },
+      {
+       "t": 0.004326,
+       "note": 67,
+       "on": true,
+       "velocity": 0.626
+      },
+      {
+       "t": 0.235576,
+       "note": 67,
+       "on": false,
+       "velocity": 0.626
+      },
+      {
+       "t": 0.25216,
+       "note": 57,
+       "on": true,
+       "velocity": 0.561
+      },
+      {
+       "t": 0.48341,
+       "note": 57,
+       "on": false,
+       "velocity": 0.561
+      },
+      {
+       "t": 0.253535,
+       "note": 60,
+       "on": true,
+       "velocity": 0.578
+      },
+      {
+       "t": 0.484785,
+       "note": 60,
+       "on": false,
+       "velocity": 0.578
+      },
+      {
+       "t": 0.25491,
+       "note": 64,
+       "on": true,
+       "velocity": 0.571
+      },
+      {
+       "t": 0.48616,
+       "note": 64,
+       "on": false,
+       "velocity": 0.571
+      },
+      {
+       "t": 0.256285,
+       "note": 65,
+       "on": true,
+       "velocity": 0.634
+      },
+      {
+       "t": 0.487535,
+       "note": 65,
+       "on": false,
+       "velocity": 0.634
+      },
+      {
+       "t": 0.502394,
+       "note": 57,
+       "on": true,
+       "velocity": 0.546
+      },
+      {
+       "t": 0.733644,
+       "note": 57,
+       "on": false,
+       "velocity": 0.546
+      },
+      {
+       "t": 0.503769,
+       "note": 60,
+       "on": true,
+       "velocity": 0.549
+      },
+      {
+       "t": 0.735019,
+       "note": 60,
+       "on": false,
+       "velocity": 0.549
+      },
+      {
+       "t": 0.505144,
+       "note": 62,
+       "on": true,
+       "velocity": 0.556
+      },
+      {
+       "t": 0.736394,
+       "note": 62,
+       "on": false,
+       "velocity": 0.556
+      },
+      {
+       "t": 0.506519,
+       "note": 65,
+       "on": true,
+       "velocity": 0.556
+      },
+      {
+       "t": 0.737769,
+       "note": 65,
+       "on": false,
+       "velocity": 0.556
+      },
+      {
+       "t": 0.751212,
+       "note": 58,
+       "on": true,
+       "velocity": 0.599
+      },
+      {
+       "t": 0.982462,
+       "note": 58,
+       "on": false,
+       "velocity": 0.599
+      },
+      {
+       "t": 0.752587,
+       "note": 62,
+       "on": true,
+       "velocity": 0.56
+      },
+      {
+       "t": 0.983837,
+       "note": 62,
+       "on": false,
+       "velocity": 0.56
+      },
+      {
+       "t": 0.753962,
+       "note": 65,
+       "on": true,
+       "velocity": 0.528
+      },
+      {
+       "t": 0.985212,
+       "note": 65,
+       "on": false,
+       "velocity": 0.528
+      },
+      {
+       "t": 0.755337,
+       "note": 67,
+       "on": true,
+       "velocity": 0.578
+      },
+      {
+       "t": 0.986587,
+       "note": 67,
+       "on": false,
+       "velocity": 0.578
+      }
+     ],
+     [
+      {
+       "t": 0.0,
+       "note": 79,
+       "on": true,
+       "velocity": 0.596
+      },
+      {
+       "t": 0.24375,
+       "note": 79,
+       "on": false,
+       "velocity": 0.596
+      },
+      {
+       "t": 0.25,
+       "note": 77,
+       "on": true,
+       "velocity": 0.611
+      },
+      {
+       "t": 0.49375,
+       "note": 77,
+       "on": false,
+       "velocity": 0.611
+      },
+      {
+       "t": 0.5,
+       "note": 77,
+       "on": true,
+       "velocity": 0.602
+      },
+      {
+       "t": 0.74375,
+       "note": 77,
+       "on": false,
+       "velocity": 0.602
+      },
+      {
+       "t": 0.75,
+       "note": 79,
+       "on": true,
+       "velocity": 0.534
+      },
+      {
+       "t": 0.99375,
+       "note": 79,
+       "on": false,
+       "velocity": 0.534
+      }
+     ],
+     [],
+     [],
+     [
+      {
+       "t": 0.0,
+       "note": 53,
+       "on": true,
+       "velocity": 0.829
+      },
+      {
+       "t": 0.246875,
+       "note": 53,
+       "on": false,
+       "velocity": 0.829
+      },
+      {
+       "t": 0.25,
+       "note": 62,
+       "on": true,
+       "velocity": 0.832
+      },
+      {
+       "t": 0.496875,
+       "note": 62,
+       "on": false,
+       "velocity": 0.832
+      },
+      {
+       "t": 0.5,
+       "note": 58,
+       "on": true,
+       "velocity": 0.768
+      },
+      {
+       "t": 0.746875,
+       "note": 58,
+       "on": false,
+       "velocity": 0.768
+      },
+      {
+       "t": 0.75,
+       "note": 60,
+       "on": true,
+       "velocity": 0.805
+      },
+      {
+       "t": 0.996875,
+       "note": 60,
+       "on": false,
+       "velocity": 0.805
+      }
+     ]
+    ]
+   },
+   "sounds": [
+    {
+     "tone": "Drums",
+     "octave": 2,
+     "hold": false,
+     "decay": 0.42,
+     "cutoff": 0.42,
+     "resonance": 0,
+     "level": 0.62,
+     "pan": 0.5,
+     "echo": 0,
+     "reverb": 0.15
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0,
+     "pan": 0.5,
+     "muted": false,
+     "tone": "Round",
+     "octave": 2,
+     "hold": false,
+     "attack": 0.12,
+     "decay": 0.7,
+     "sustain": 0.55,
+     "release": 0.4,
+     "cutoff": 0.24,
+     "lfoPitch": 0,
+     "level": 0.86,
+     "echo": 0,
+     "reverb": 0.05
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0,
+     "pan": 0.46,
+     "muted": false,
+     "rate": 0.45,
+     "lfoPitch": 0.38,
+     "tone": "Piano",
+     "octave": 4,
+     "hold": false,
+     "attack": 0,
+     "decay": 0.92,
+     "sustain": 0,
+     "release": 0.62,
+     "cutoff": 0.55,
+     "level": 1.0,
+     "echo": 0.3,
+     "reverb": 0.5
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0.12,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0.25,
+     "pan": 0.54,
+     "muted": false,
+     "tone": "Glass",
+     "octave": 3,
+     "hold": false,
+     "attack": 0.12,
+     "decay": 0.82,
+     "sustain": 0.3,
+     "release": 0.55,
+     "cutoff": 0.4,
+     "rate": 0.45,
+     "lfoPitch": 0.42,
+     "level": 0.58,
+     "echo": 0.1,
+     "reverb": 0.4
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0.15,
+     "lfoFilter": 0.25,
+     "lfoPan": 0.3,
+     "pan": 0.5,
+     "muted": false,
+     "tone": "Reed",
+     "octave": 4,
+     "hold": false,
+     "attack": 0.75,
+     "decay": 0.6,
+     "sustain": 0.8,
+     "release": 0.72,
+     "cutoff": 0.34,
+     "rate": 0.3,
+     "lfoPitch": 0.3,
+     "level": 0.46,
+     "echo": 0.2,
+     "reverb": 0.8
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0,
+     "pan": 0.64,
+     "muted": false,
+     "rate": 0.45,
+     "lfoPitch": 0.38,
+     "tone": "Glass",
+     "octave": 5,
+     "hold": false,
+     "attack": 0.02,
+     "decay": 0.68,
+     "sustain": 0,
+     "release": 0.55,
+     "cutoff": 0.62,
+     "level": 0.78,
+     "echo": 0.55,
+     "reverb": 0.7
+    },
+    {
+     "tone": "Pipe",
+     "hold": false
+    },
+    {
+     "tone": "Fifth",
+     "octave": 3,
+     "hold": true,
+     "attack": 0.85,
+     "release": 0.85,
+     "cutoff": 0.45,
+     "bend": 0.56,
+     "noise": 0.7,
+     "rate": 0.52,
+     "lfoFilter": 1,
+     "lfoPitch": 0.41,
+     "lfoPan": 0.3,
+     "level": 0.43,
+     "echo": 0.6,
+     "reverb": 0.9
+    }
+   ]
+  },
+  {
+   "loop": {
+    "seconds": 13.3333,
+    "tracks": [
+     [
+      {
+       "t": 0.062123,
+       "note": 75,
+       "on": true,
+       "velocity": 0.128
+      },
+      {
+       "t": 0.439746,
+       "note": 75,
+       "on": true,
+       "velocity": 0.064
+      },
+      {
+       "t": 0.05247,
+       "note": 75,
+       "on": true,
+       "velocity": 0.087
+      },
+      {
+       "t": 0.535545,
+       "note": 87,
+       "on": true,
+       "velocity": 0.091
+      },
+      {
+       "t": 0.070175,
+       "note": 75,
+       "on": true,
+       "velocity": 0.091
+      },
+      {
+       "t": 0.148253,
+       "note": 87,
+       "on": true,
+       "velocity": 0.126
+      },
+      {
+       "t": 0.601075,
+       "note": 87,
+       "on": true,
+       "velocity": 0.042
+      },
+      {
+       "t": 0.847239,
+       "note": 87,
+       "on": true,
+       "velocity": 0.078
+      },
+      {
+       "t": 0.311229,
+       "note": 75,
+       "on": true,
+       "velocity": 0.04
+      },
+      {
+       "t": 0.341951,
+       "note": 87,
+       "on": true,
+       "velocity": 0.078
+      },
+      {
+       "t": 0.690673,
+       "note": 75,
+       "on": true,
+       "velocity": 0.051
+      },
+      {
+       "t": 0.950117,
+       "note": 87,
+       "on": true,
+       "velocity": 0.045
+      },
+      {
+       "t": 0.542086,
+       "note": 75,
+       "on": true,
+       "velocity": 0.106
+      },
+      {
+       "t": 0.297494,
+       "note": 75,
+       "on": true,
+       "velocity": 0.1
+      },
+      {
+       "t": 0.260593,
+       "note": 87,
+       "on": true,
+       "velocity": 0.121
+      },
+      {
+       "t": 0.354985,
+       "note": 75,
+       "on": true,
+       "velocity": 0.083
+      },
+      {
+       "t": 0.777497,
+       "note": 87,
+       "on": true,
+       "velocity": 0.094
+      },
+      {
+       "t": 0.612002,
+       "note": 75,
+       "on": true,
+       "velocity": 0.111
+      },
+      {
+       "t": 0.816696,
+       "note": 75,
+       "on": true,
+       "velocity": 0.05
+      },
+      {
+       "t": 0.491796,
+       "note": 75,
+       "on": true,
+       "velocity": 0.129
+      },
+      {
+       "t": 0.788534,
+       "note": 87,
+       "on": true,
+       "velocity": 0.056
+      },
+      {
+       "t": 0.691137,
+       "note": 87,
+       "on": true,
+       "velocity": 0.075
+      },
+      {
+       "t": 0.935147,
+       "note": 87,
+       "on": true,
+       "velocity": 0.126
+      },
+      {
+       "t": 0.363907,
+       "note": 75,
+       "on": true,
+       "velocity": 0.04
+      },
+      {
+       "t": 0.46914,
+       "note": 87,
+       "on": true,
+       "velocity": 0.05
+      },
+      {
+       "t": 0.622818,
+       "note": 75,
+       "on": true,
+       "velocity": 0.078
+      },
+      {
+       "t": 0.001224,
+       "note": 36,
+       "on": true,
+       "velocity": 0.624
+      },
+      {
+       "t": 0.156409,
+       "note": 36,
+       "on": true,
+       "velocity": 0.599
+      },
+      {
+       "t": 0.251706,
+       "note": 36,
+       "on": true,
+       "velocity": 0.621
+      },
+      {
+       "t": 0.407657,
+       "note": 36,
+       "on": true,
+       "velocity": 0.566
+      },
+      {
+       "t": 0.500335,
+       "note": 36,
+       "on": true,
+       "velocity": 0.622
+      },
+      {
+       "t": 0.656873,
+       "note": 36,
+       "on": true,
+       "velocity": 0.624
+      },
+      {
+       "t": 0.751822,
+       "note": 36,
+       "on": true,
+       "velocity": 0.551
+      },
+      {
+       "t": 0.907003,
+       "note": 36,
+       "on": true,
+       "velocity": 0.65
+      },
+      {
+       "t": 0.063859,
+       "note": 39,
+       "on": true,
+       "velocity": 0.255
+      },
+      {
+       "t": 0.187738,
+       "note": 39,
+       "on": true,
+       "velocity": 0.254
+      },
+      {
+       "t": 0.314197,
+       "note": 39,
+       "on": true,
+       "velocity": 0.313
+      },
+      {
+       "t": 0.437774,
+       "note": 39,
+       "on": true,
+       "velocity": 0.314
+      },
+      {
+       "t": 0.564338,
+       "note": 39,
+       "on": true,
+       "velocity": 0.299
+      },
+      {
+       "t": 0.688157,
+       "note": 39,
+       "on": true,
+       "velocity": 0.289
+      },
+      {
+       "t": 0.812746,
+       "note": 39,
+       "on": true,
+       "velocity": 0.241
+      },
+      {
+       "t": 0.93932,
+       "note": 39,
+       "on": true,
+       "velocity": 0.298
+      }
+     ],
+     [
+      {
+       "t": 0.000658,
+       "note": 41,
+       "on": true,
+       "velocity": 0.8
+      },
+      {
+       "t": 0.138158,
+       "note": 41,
+       "on": false,
+       "velocity": 0.8
+      },
+      {
+       "t": 0.156792,
+       "note": 41,
+       "on": true,
+       "velocity": 0.791
+      },
+      {
+       "t": 0.206792,
+       "note": 41,
+       "on": false,
+       "velocity": 0.791
+      },
+      {
+       "t": 0.219783,
+       "note": 40,
+       "on": true,
+       "velocity": 0.692
+      },
+      {
+       "t": 0.247908,
+       "note": 40,
+       "on": false,
+       "velocity": 0.692
+      },
+      {
+       "t": 0.250315,
+       "note": 38,
+       "on": true,
+       "velocity": 0.704
+      },
+      {
+       "t": 0.387815,
+       "note": 38,
+       "on": false,
+       "velocity": 0.704
+      },
+      {
+       "t": 0.406551,
+       "note": 45,
+       "on": true,
+       "velocity": 0.748
+      },
+      {
+       "t": 0.456551,
+       "note": 45,
+       "on": false,
+       "velocity": 0.748
+      },
+      {
+       "t": 0.469074,
+       "note": 36,
+       "on": true,
+       "velocity": 0.723
+      },
+      {
+       "t": 0.497199,
+       "note": 36,
+       "on": false,
+       "velocity": 0.723
+      },
+      {
+       "t": 0.500164,
+       "note": 34,
+       "on": true,
+       "velocity": 0.797
+      },
+      {
+       "t": 0.637664,
+       "note": 34,
+       "on": false,
+       "velocity": 0.797
+      },
+      {
+       "t": 0.656692,
+       "note": 41,
+       "on": true,
+       "velocity": 0.729
+      },
+      {
+       "t": 0.706692,
+       "note": 41,
+       "on": false,
+       "velocity": 0.729
+      },
+      {
+       "t": 0.719479,
+       "note": 34,
+       "on": true,
+       "velocity": 0.796
+      },
+      {
+       "t": 0.747604,
+       "note": 34,
+       "on": false,
+       "velocity": 0.796
+      },
+      {
+       "t": 0.750526,
+       "note": 36,
+       "on": true,
+       "velocity": 0.798
+      },
+      {
+       "t": 0.888026,
+       "note": 36,
+       "on": false,
+       "velocity": 0.798
+      },
+      {
+       "t": 0.906877,
+       "note": 43,
+       "on": true,
+       "velocity": 0.74
+      },
+      {
+       "t": 0.956877,
+       "note": 43,
+       "on": false,
+       "velocity": 0.74
+      },
+      {
+       "t": 0.969404,
+       "note": 39,
+       "on": true,
+       "velocity": 0.663
+      },
+      {
+       "t": 0.997529,
+       "note": 39,
+       "on": false,
+       "velocity": 0.663
+      }
+     ],
+     [
+      {
+       "t": 0.8136,
+       "note": 70,
+       "on": true,
+       "velocity": 0.641
+      },
+      {
+       "t": 0.872975,
+       "note": 70,
+       "on": false,
+       "velocity": 0.641
+      },
+      {
+       "t": 0.87501,
+       "note": 72,
+       "on": true,
+       "velocity": 0.728
+      },
+      {
+       "t": 0.934385,
+       "note": 72,
+       "on": false,
+       "velocity": 0.728
+      },
+      {
+       "t": 0.937931,
+       "note": 67,
+       "on": true,
+       "velocity": 0.682
+      },
+      {
+       "t": 0.994181,
+       "note": 67,
+       "on": false,
+       "velocity": 0.682
+      }
+     ],
+     [
+      {
+       "t": 0.001813,
+       "note": 57,
+       "on": true,
+       "velocity": 0.595
+      },
+      {
+       "t": 0.145563,
+       "note": 57,
+       "on": false,
+       "velocity": 0.595
+      },
+      {
+       "t": 0.003188,
+       "note": 60,
+       "on": true,
+       "velocity": 0.567
+      },
+      {
+       "t": 0.146938,
+       "note": 60,
+       "on": false,
+       "velocity": 0.567
+      },
+      {
+       "t": 0.004563,
+       "note": 64,
+       "on": true,
+       "velocity": 0.59
+      },
+      {
+       "t": 0.148313,
+       "note": 64,
+       "on": false,
+       "velocity": 0.59
+      },
+      {
+       "t": 0.005938,
+       "note": 67,
+       "on": true,
+       "velocity": 0.595
+      },
+      {
+       "t": 0.149688,
+       "note": 67,
+       "on": false,
+       "velocity": 0.595
+      },
+      {
+       "t": 0.158211,
+       "note": 60,
+       "on": true,
+       "velocity": 0.541
+      },
+      {
+       "t": 0.239461,
+       "note": 60,
+       "on": false,
+       "velocity": 0.541
+      },
+      {
+       "t": 0.159586,
+       "note": 64,
+       "on": true,
+       "velocity": 0.595
+      },
+      {
+       "t": 0.240836,
+       "note": 64,
+       "on": false,
+       "velocity": 0.595
+      },
+      {
+       "t": 0.160961,
+       "note": 67,
+       "on": true,
+       "velocity": 0.558
+      },
+      {
+       "t": 0.242211,
+       "note": 67,
+       "on": false,
+       "velocity": 0.558
+      },
+      {
+       "t": 0.250692,
+       "note": 57,
+       "on": true,
+       "velocity": 0.621
+      },
+      {
+       "t": 0.394442,
+       "note": 57,
+       "on": false,
+       "velocity": 0.621
+      },
+      {
+       "t": 0.252067,
+       "note": 60,
+       "on": true,
+       "velocity": 0.589
+      },
+      {
+       "t": 0.395817,
+       "note": 60,
+       "on": false,
+       "velocity": 0.589
+      },
+      {
+       "t": 0.253442,
+       "note": 64,
+       "on": true,
+       "velocity": 0.595
+      },
+      {
+       "t": 0.397192,
+       "note": 64,
+       "on": false,
+       "velocity": 0.595
+      },
+      {
+       "t": 0.254817,
+       "note": 65,
+       "on": true,
+       "velocity": 0.619
+      },
+      {
+       "t": 0.398567,
+       "note": 65,
+       "on": false,
+       "velocity": 0.619
+      },
+      {
+       "t": 0.408531,
+       "note": 60,
+       "on": true,
+       "velocity": 0.581
+      },
+      {
+       "t": 0.489781,
+       "note": 60,
+       "on": false,
+       "velocity": 0.581
+      },
+      {
+       "t": 0.409906,
+       "note": 64,
+       "on": true,
+       "velocity": 0.602
+      },
+      {
+       "t": 0.491156,
+       "note": 64,
+       "on": false,
+       "velocity": 0.602
+      },
+      {
+       "t": 0.411281,
+       "note": 65,
+       "on": true,
+       "velocity": 0.589
+      },
+      {
+       "t": 0.492531,
+       "note": 65,
+       "on": false,
+       "velocity": 0.589
+      },
+      {
+       "t": 0.50128,
+       "note": 57,
+       "on": true,
+       "velocity": 0.611
+      },
+      {
+       "t": 0.64503,
+       "note": 57,
+       "on": false,
+       "velocity": 0.611
+      },
+      {
+       "t": 0.502655,
+       "note": 60,
+       "on": true,
+       "velocity": 0.582
+      },
+      {
+       "t": 0.646405,
+       "note": 60,
+       "on": false,
+       "velocity": 0.582
+      },
+      {
+       "t": 0.50403,
+       "note": 62,
+       "on": true,
+       "velocity": 0.592
+      },
+      {
+       "t": 0.64778,
+       "note": 62,
+       "on": false,
+       "velocity": 0.592
+      },
+      {
+       "t": 0.505405,
+       "note": 65,
+       "on": true,
+       "velocity": 0.585
+      },
+      {
+       "t": 0.649155,
+       "note": 65,
+       "on": false,
+       "velocity": 0.585
+      },
+      {
+       "t": 0.658604,
+       "note": 60,
+       "on": true,
+       "velocity": 0.612
+      },
+      {
+       "t": 0.739854,
+       "note": 60,
+       "on": false,
+       "velocity": 0.612
+      },
+      {
+       "t": 0.659979,
+       "note": 62,
+       "on": true,
+       "velocity": 0.633
+      },
+      {
+       "t": 0.741229,
+       "note": 62,
+       "on": false,
+       "velocity": 0.633
+      },
+      {
+       "t": 0.661354,
+       "note": 65,
+       "on": true,
+       "velocity": 0.641
+      },
+      {
+       "t": 0.742604,
+       "note": 65,
+       "on": false,
+       "velocity": 0.641
+      },
+      {
+       "t": 0.750649,
+       "note": 58,
+       "on": true,
+       "velocity": 0.595
+      },
+      {
+       "t": 0.894399,
+       "note": 58,
+       "on": false,
+       "velocity": 0.595
+      },
+      {
+       "t": 0.752024,
+       "note": 62,
+       "on": true,
+       "velocity": 0.641
+      },
+      {
+       "t": 0.895774,
+       "note": 62,
+       "on": false,
+       "velocity": 0.641
+      },
+      {
+       "t": 0.753399,
+       "note": 65,
+       "on": true,
+       "velocity": 0.629
+      },
+      {
+       "t": 0.897149,
+       "note": 65,
+       "on": false,
+       "velocity": 0.629
+      },
+      {
+       "t": 0.754774,
+       "note": 67,
+       "on": true,
+       "velocity": 0.544
+      },
+      {
+       "t": 0.898524,
+       "note": 67,
+       "on": false,
+       "velocity": 0.544
+      },
+      {
+       "t": 0.906554,
+       "note": 62,
+       "on": true,
+       "velocity": 0.581
+      },
+      {
+       "t": 0.987804,
+       "note": 62,
+       "on": false,
+       "velocity": 0.581
+      },
+      {
+       "t": 0.907929,
+       "note": 65,
+       "on": true,
+       "velocity": 0.537
+      },
+      {
+       "t": 0.989179,
+       "note": 65,
+       "on": false,
+       "velocity": 0.537
+      },
+      {
+       "t": 0.909304,
+       "note": 67,
+       "on": true,
+       "velocity": 0.557
+      },
+      {
+       "t": 0.990554,
+       "note": 67,
+       "on": false,
+       "velocity": 0.557
+      }
+     ],
+     [],
+     [
+      {
+       "t": 0.125183,
+       "note": 84,
+       "on": true,
+       "velocity": 0.507
+      },
+      {
+       "t": 0.156433,
+       "note": 84,
+       "on": false,
+       "velocity": 0.507
+      },
+      {
+       "t": 0.16571,
+       "note": 81,
+       "on": true,
+       "velocity": 0.53
+      },
+      {
+       "t": 0.19696,
+       "note": 81,
+       "on": false,
+       "velocity": 0.53
+      },
+      {
+       "t": 0.375386,
+       "note": 84,
+       "on": true,
+       "velocity": 0.512
+      },
+      {
+       "t": 0.406636,
+       "note": 84,
+       "on": false,
+       "velocity": 0.512
+      },
+      {
+       "t": 0.415401,
+       "note": 77,
+       "on": true,
+       "velocity": 0.454
+      },
+      {
+       "t": 0.446651,
+       "note": 77,
+       "on": false,
+       "velocity": 0.454
+      },
+      {
+       "t": 0.627207,
+       "note": 81,
+       "on": true,
+       "velocity": 0.537
+      },
+      {
+       "t": 0.658457,
+       "note": 81,
+       "on": false,
+       "velocity": 0.537
+      },
+      {
+       "t": 0.664299,
+       "note": 77,
+       "on": true,
+       "velocity": 0.535
+      },
+      {
+       "t": 0.695549,
+       "note": 77,
+       "on": false,
+       "velocity": 0.535
+      },
+      {
+       "t": 0.914746,
+       "note": 79,
+       "on": true,
+       "velocity": 0.489
+      },
+      {
+       "t": 0.945996,
+       "note": 79,
+       "on": false,
+       "velocity": 0.489
+      }
+     ],
+     [],
+     [
+      {
+       "t": 0.0,
+       "note": 53,
+       "on": true,
+       "velocity": 0.837
+      },
+      {
+       "t": 0.246875,
+       "note": 53,
+       "on": false,
+       "velocity": 0.837
+      },
+      {
+       "t": 0.25,
+       "note": 62,
+       "on": true,
+       "velocity": 0.773
+      },
+      {
+       "t": 0.496875,
+       "note": 62,
+       "on": false,
+       "velocity": 0.773
+      },
+      {
+       "t": 0.5,
+       "note": 58,
+       "on": true,
+       "velocity": 0.758
+      },
+      {
+       "t": 0.746875,
+       "note": 58,
+       "on": false,
+       "velocity": 0.758
+      },
+      {
+       "t": 0.75,
+       "note": 60,
+       "on": true,
+       "velocity": 0.755
+      },
+      {
+       "t": 0.996875,
+       "note": 60,
+       "on": false,
+       "velocity": 0.755
+      }
+     ]
+    ]
+   },
+   "sounds": [
+    {
+     "tone": "Drums",
+     "octave": 2,
+     "hold": false,
+     "decay": 0.42,
+     "cutoff": 0.42,
+     "resonance": 0,
+     "level": 0.62,
+     "pan": 0.5,
+     "echo": 0,
+     "reverb": 0.15
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0,
+     "pan": 0.5,
+     "muted": false,
+     "tone": "Round",
+     "octave": 2,
+     "hold": false,
+     "attack": 0.12,
+     "decay": 0.7,
+     "sustain": 0.55,
+     "release": 0.4,
+     "cutoff": 0.24,
+     "lfoPitch": 0,
+     "level": 0.86,
+     "echo": 0,
+     "reverb": 0.05
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0,
+     "pan": 0.46,
+     "muted": false,
+     "rate": 0.45,
+     "lfoPitch": 0.38,
+     "tone": "Piano",
+     "octave": 4,
+     "hold": false,
+     "attack": 0,
+     "decay": 0.92,
+     "sustain": 0,
+     "release": 0.62,
+     "cutoff": 0.55,
+     "level": 1.0,
+     "echo": 0.3,
+     "reverb": 0.5
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0.12,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0.25,
+     "pan": 0.54,
+     "muted": false,
+     "tone": "Glass",
+     "octave": 3,
+     "hold": false,
+     "attack": 0.12,
+     "decay": 0.82,
+     "sustain": 0.3,
+     "release": 0.55,
+     "cutoff": 0.4,
+     "rate": 0.45,
+     "lfoPitch": 0.42,
+     "level": 0.58,
+     "echo": 0.1,
+     "reverb": 0.4
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0.15,
+     "lfoFilter": 0.25,
+     "lfoPan": 0.3,
+     "pan": 0.5,
+     "muted": false,
+     "tone": "Reed",
+     "octave": 4,
+     "hold": false,
+     "attack": 0.75,
+     "decay": 0.6,
+     "sustain": 0.8,
+     "release": 0.72,
+     "cutoff": 0.34,
+     "rate": 0.3,
+     "lfoPitch": 0.3,
+     "level": 0.46,
+     "echo": 0.2,
+     "reverb": 0.8
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0,
+     "pan": 0.64,
+     "muted": false,
+     "rate": 0.45,
+     "lfoPitch": 0.38,
+     "tone": "Glass",
+     "octave": 5,
+     "hold": false,
+     "attack": 0.02,
+     "decay": 0.68,
+     "sustain": 0,
+     "release": 0.55,
+     "cutoff": 0.62,
+     "level": 0.78,
+     "echo": 0.55,
+     "reverb": 0.7
+    },
+    {
+     "tone": "Pipe",
+     "hold": false
+    },
+    {
+     "tone": "Fifth",
+     "octave": 3,
+     "hold": true,
+     "attack": 0.85,
+     "release": 0.85,
+     "cutoff": 0.45,
+     "bend": 0.56,
+     "noise": 0.7,
+     "rate": 0.52,
+     "lfoFilter": 1,
+     "lfoPitch": 0.41,
+     "lfoPan": 0.3,
+     "level": 0.43,
+     "echo": 0.6,
+     "reverb": 0.9
+    }
+   ]
+  },
+  {
+   "loop": {
+    "seconds": 13.3333,
+    "tracks": [
+     [
+      {
+       "t": 0.720707,
+       "note": 75,
+       "on": true,
+       "velocity": 0.064
+      },
+      {
+       "t": 0.457753,
+       "note": 75,
+       "on": true,
+       "velocity": 0.068
+      },
+      {
+       "t": 0.516399,
+       "note": 87,
+       "on": true,
+       "velocity": 0.081
+      },
+      {
+       "t": 0.064162,
+       "note": 75,
+       "on": true,
+       "velocity": 0.127
+      },
+      {
+       "t": 0.10457,
+       "note": 87,
+       "on": true,
+       "velocity": 0.057
+      },
+      {
+       "t": 0.904087,
+       "note": 75,
+       "on": true,
+       "velocity": 0.057
+      },
+      {
+       "t": 0.129296,
+       "note": 87,
+       "on": true,
+       "velocity": 0.115
+      },
+      {
+       "t": 0.674622,
+       "note": 87,
+       "on": true,
+       "velocity": 0.071
+      },
+      {
+       "t": 0.535526,
+       "note": 87,
+       "on": true,
+       "velocity": 0.1
+      },
+      {
+       "t": 0.089283,
+       "note": 75,
+       "on": true,
+       "velocity": 0.11
+      },
+      {
+       "t": 0.182977,
+       "note": 75,
+       "on": true,
+       "velocity": 0.057
+      },
+      {
+       "t": 0.016798,
+       "note": 75,
+       "on": true,
+       "velocity": 0.11
+      },
+      {
+       "t": 0.083575,
+       "note": 75,
+       "on": true,
+       "velocity": 0.037
+      },
+      {
+       "t": 0.861049,
+       "note": 87,
+       "on": true,
+       "velocity": 0.031
+      },
+      {
+       "t": 0.992317,
+       "note": 87,
+       "on": true,
+       "velocity": 0.123
+      },
+      {
+       "t": 0.267324,
+       "note": 75,
+       "on": true,
+       "velocity": 0.034
+      },
+      {
+       "t": 0.708118,
+       "note": 75,
+       "on": true,
+       "velocity": 0.127
+      },
+      {
+       "t": 0.261372,
+       "note": 75,
+       "on": true,
+       "velocity": 0.05
+      },
+      {
+       "t": 0.311368,
+       "note": 87,
+       "on": true,
+       "velocity": 0.083
+      },
+      {
+       "t": 0.20546,
+       "note": 87,
+       "on": true,
+       "velocity": 0.08
+      },
+      {
+       "t": 0.177544,
+       "note": 87,
+       "on": true,
+       "velocity": 0.11
+      },
+      {
+       "t": 0.99251,
+       "note": 75,
+       "on": true,
+       "velocity": 0.032
+      },
+      {
+       "t": 0.731614,
+       "note": 75,
+       "on": true,
+       "velocity": 0.081
+      },
+      {
+       "t": 0.245188,
+       "note": 87,
+       "on": true,
+       "velocity": 0.041
+      },
+      {
+       "t": 0.817282,
+       "note": 87,
+       "on": true,
+       "velocity": 0.096
+      },
+      {
+       "t": 0.544814,
+       "note": 87,
+       "on": true,
+       "velocity": 0.127
+      },
+      {
+       "t": 0.000577,
+       "note": 36,
+       "on": true,
+       "velocity": 0.519
+      },
+      {
+       "t": 0.15668,
+       "note": 36,
+       "on": true,
+       "velocity": 0.516
+      },
+      {
+       "t": 0.251654,
+       "note": 36,
+       "on": true,
+       "velocity": 0.611
+      },
+      {
+       "t": 0.406512,
+       "note": 36,
+       "on": true,
+       "velocity": 0.658
+      },
+      {
+       "t": 0.501841,
+       "note": 36,
+       "on": true,
+       "velocity": 0.631
+      },
+      {
+       "t": 0.656277,
+       "note": 36,
+       "on": true,
+       "velocity": 0.593
+      },
+      {
+       "t": 0.75165,
+       "note": 36,
+       "on": true,
+       "velocity": 0.558
+      },
+      {
+       "t": 0.906354,
+       "note": 36,
+       "on": true,
+       "velocity": 0.6
+      },
+      {
+       "t": 0.063214,
+       "note": 39,
+       "on": true,
+       "velocity": 0.286
+      },
+      {
+       "t": 0.18932,
+       "note": 39,
+       "on": true,
+       "velocity": 0.294
+      },
+      {
+       "t": 0.313799,
+       "note": 39,
+       "on": true,
+       "velocity": 0.244
+      },
+      {
+       "t": 0.437848,
+       "note": 39,
+       "on": true,
+       "velocity": 0.264
+      },
+      {
+       "t": 0.562507,
+       "note": 39,
+       "on": true,
+       "velocity": 0.273
+      },
+      {
+       "t": 0.688117,
+       "note": 39,
+       "on": true,
+       "velocity": 0.329
+      },
+      {
+       "t": 0.813107,
+       "note": 39,
+       "on": true,
+       "velocity": 0.243
+      },
+      {
+       "t": 0.939154,
+       "note": 39,
+       "on": true,
+       "velocity": 0.26
+      },
+      {
+       "t": 0.039093,
+       "note": 41,
+       "on": true,
+       "velocity": 0.117
+      },
+      {
+       "t": 0.101407,
+       "note": 41,
+       "on": true,
+       "velocity": 0.115
+      },
+      {
+       "t": 0.16498,
+       "note": 41,
+       "on": true,
+       "velocity": 0.114
+      },
+      {
+       "t": 0.227705,
+       "note": 41,
+       "on": true,
+       "velocity": 0.108
+      },
+      {
+       "t": 0.290282,
+       "note": 41,
+       "on": true,
+       "velocity": 0.11
+      },
+      {
+       "t": 0.35235,
+       "note": 41,
+       "on": true,
+       "velocity": 0.119
+      },
+      {
+       "t": 0.414312,
+       "note": 41,
+       "on": true,
+       "velocity": 0.129
+      },
+      {
+       "t": 0.476408,
+       "note": 41,
+       "on": true,
+       "velocity": 0.141
+      },
+      {
+       "t": 0.54035,
+       "note": 41,
+       "on": true,
+       "velocity": 0.11
+      },
+      {
+       "t": 0.602924,
+       "note": 41,
+       "on": true,
+       "velocity": 0.135
+      },
+      {
+       "t": 0.664869,
+       "note": 41,
+       "on": true,
+       "velocity": 0.134
+      },
+      {
+       "t": 0.727601,
+       "note": 41,
+       "on": true,
+       "velocity": 0.123
+      },
+      {
+       "t": 0.789283,
+       "note": 41,
+       "on": true,
+       "velocity": 0.128
+      },
+      {
+       "t": 0.851521,
+       "note": 41,
+       "on": true,
+       "velocity": 0.136
+      },
+      {
+       "t": 0.915091,
+       "note": 41,
+       "on": true,
+       "velocity": 0.124
+      },
+      {
+       "t": 0.977055,
+       "note": 41,
+       "on": true,
+       "velocity": 0.131
+      }
+     ],
+     [
+      {
+       "t": 0.000632,
+       "note": 41,
+       "on": true,
+       "velocity": 0.796
+      },
+      {
+       "t": 0.138132,
+       "note": 41,
+       "on": false,
+       "velocity": 0.796
+      },
+      {
+       "t": 0.157191,
+       "note": 41,
+       "on": true,
+       "velocity": 0.745
+      },
+      {
+       "t": 0.207191,
+       "note": 41,
+       "on": false,
+       "velocity": 0.745
+      },
+      {
+       "t": 0.219766,
+       "note": 40,
+       "on": true,
+       "velocity": 0.662
+      },
+      {
+       "t": 0.247891,
+       "note": 40,
+       "on": false,
+       "velocity": 0.662
+      },
+      {
+       "t": 0.250858,
+       "note": 38,
+       "on": true,
+       "velocity": 0.78
+      },
+      {
+       "t": 0.388358,
+       "note": 38,
+       "on": false,
+       "velocity": 0.78
+      },
+      {
+       "t": 0.407139,
+       "note": 45,
+       "on": true,
+       "velocity": 0.803
+      },
+      {
+       "t": 0.457139,
+       "note": 45,
+       "on": false,
+       "velocity": 0.803
+      },
+      {
+       "t": 0.469554,
+       "note": 36,
+       "on": true,
+       "velocity": 0.673
+      },
+      {
+       "t": 0.497679,
+       "note": 36,
+       "on": false,
+       "velocity": 0.673
+      },
+      {
+       "t": 0.500052,
+       "note": 34,
+       "on": true,
+       "velocity": 0.756
+      },
+      {
+       "t": 0.637552,
+       "note": 34,
+       "on": false,
+       "velocity": 0.756
+      },
+      {
+       "t": 0.657449,
+       "note": 41,
+       "on": true,
+       "velocity": 0.716
+      },
+      {
+       "t": 0.707449,
+       "note": 41,
+       "on": false,
+       "velocity": 0.716
+      },
+      {
+       "t": 0.719314,
+       "note": 34,
+       "on": true,
+       "velocity": 0.668
+      },
+      {
+       "t": 0.747439,
+       "note": 34,
+       "on": false,
+       "velocity": 0.668
+      },
+      {
+       "t": 0.750024,
+       "note": 36,
+       "on": true,
+       "velocity": 0.74
+      },
+      {
+       "t": 0.887524,
+       "note": 36,
+       "on": false,
+       "velocity": 0.74
+      },
+      {
+       "t": 0.906556,
+       "note": 43,
+       "on": true,
+       "velocity": 0.7
+      },
+      {
+       "t": 0.956556,
+       "note": 43,
+       "on": false,
+       "velocity": 0.7
+      },
+      {
+       "t": 0.969321,
+       "note": 39,
+       "on": true,
+       "velocity": 0.671
+      },
+      {
+       "t": 0.997446,
+       "note": 39,
+       "on": false,
+       "velocity": 0.671
+      }
+     ],
+     [
+      {
+       "t": 0.064831,
+       "note": 72,
+       "on": true,
+       "velocity": 0.816
+      },
+      {
+       "t": 0.124206,
+       "note": 72,
+       "on": false,
+       "velocity": 0.816
+      },
+      {
+       "t": 0.12523,
+       "note": 74,
+       "on": true,
+       "velocity": 0.759
+      },
+      {
+       "t": 0.184605,
+       "note": 74,
+       "on": false,
+       "velocity": 0.759
+      },
+      {
+       "t": 0.189364,
+       "note": 69,
+       "on": true,
+       "velocity": 0.75
+      },
+      {
+       "t": 0.351864,
+       "note": 69,
+       "on": false,
+       "velocity": 0.75
+      },
+      {
+       "t": 0.352023,
+       "note": 72,
+       "on": true,
+       "velocity": 0.808
+      },
+      {
+       "t": 0.377023,
+       "note": 72,
+       "on": false,
+       "velocity": 0.808
+      },
+      {
+       "t": 0.375587,
+       "note": 74,
+       "on": true,
+       "velocity": 0.794
+      },
+      {
+       "t": 0.434962,
+       "note": 74,
+       "on": false,
+       "velocity": 0.794
+      },
+      {
+       "t": 0.438077,
+       "note": 77,
+       "on": true,
+       "velocity": 0.777
+      },
+      {
+       "t": 0.544327,
+       "note": 77,
+       "on": false,
+       "velocity": 0.777
+      },
+      {
+       "t": 0.563651,
+       "note": 74,
+       "on": true,
+       "velocity": 0.808
+      },
+      {
+       "t": 0.623026,
+       "note": 74,
+       "on": false,
+       "velocity": 0.808
+      },
+      {
+       "t": 0.625192,
+       "note": 72,
+       "on": true,
+       "velocity": 0.818
+      },
+      {
+       "t": 0.684567,
+       "note": 72,
+       "on": false,
+       "velocity": 0.818
+      },
+      {
+       "t": 0.688218,
+       "note": 69,
+       "on": true,
+       "velocity": 0.685
+      },
+      {
+       "t": 0.794468,
+       "note": 69,
+       "on": false,
+       "velocity": 0.685
+      },
+      {
+       "t": 0.814082,
+       "note": 70,
+       "on": true,
+       "velocity": 0.708
+      },
+      {
+       "t": 0.873457,
+       "note": 70,
+       "on": false,
+       "velocity": 0.708
+      },
+      {
+       "t": 0.876499,
+       "note": 72,
+       "on": true,
+       "velocity": 0.728
+      },
+      {
+       "t": 0.935874,
+       "note": 72,
+       "on": false,
+       "velocity": 0.728
+      },
+      {
+       "t": 0.939129,
+       "note": 67,
+       "on": true,
+       "velocity": 0.784
+      },
+      {
+       "t": 0.995379,
+       "note": 67,
+       "on": false,
+       "velocity": 0.784
+      }
+     ],
+     [
+      {
+       "t": 0.001553,
+       "note": 57,
+       "on": true,
+       "velocity": 0.544
+      },
+      {
+       "t": 0.145303,
+       "note": 57,
+       "on": false,
+       "velocity": 0.544
+      },
+      {
+       "t": 0.002928,
+       "note": 60,
+       "on": true,
+       "velocity": 0.586
+      },
+      {
+       "t": 0.146678,
+       "note": 60,
+       "on": false,
+       "velocity": 0.586
+      },
+      {
+       "t": 0.004303,
+       "note": 64,
+       "on": true,
+       "velocity": 0.586
+      },
+      {
+       "t": 0.148053,
+       "note": 64,
+       "on": false,
+       "velocity": 0.586
+      },
+      {
+       "t": 0.005678,
+       "note": 67,
+       "on": true,
+       "velocity": 0.645
+      },
+      {
+       "t": 0.149428,
+       "note": 67,
+       "on": false,
+       "velocity": 0.645
+      },
+      {
+       "t": 0.156499,
+       "note": 60,
+       "on": true,
+       "velocity": 0.554
+      },
+      {
+       "t": 0.237749,
+       "note": 60,
+       "on": false,
+       "velocity": 0.554
+      },
+      {
+       "t": 0.157874,
+       "note": 64,
+       "on": true,
+       "velocity": 0.587
+      },
+      {
+       "t": 0.239124,
+       "note": 64,
+       "on": false,
+       "velocity": 0.587
+      },
+      {
+       "t": 0.159249,
+       "note": 67,
+       "on": true,
+       "velocity": 0.613
+      },
+      {
+       "t": 0.240499,
+       "note": 67,
+       "on": false,
+       "velocity": 0.613
+      },
+      {
+       "t": 0.250714,
+       "note": 57,
+       "on": true,
+       "velocity": 0.584
+      },
+      {
+       "t": 0.394464,
+       "note": 57,
+       "on": false,
+       "velocity": 0.584
+      },
+      {
+       "t": 0.252089,
+       "note": 60,
+       "on": true,
+       "velocity": 0.62
+      },
+      {
+       "t": 0.395839,
+       "note": 60,
+       "on": false,
+       "velocity": 0.62
+      },
+      {
+       "t": 0.253464,
+       "note": 64,
+       "on": true,
+       "velocity": 0.647
+      },
+      {
+       "t": 0.397214,
+       "note": 64,
+       "on": false,
+       "velocity": 0.647
+      },
+      {
+       "t": 0.254839,
+       "note": 65,
+       "on": true,
+       "velocity": 0.594
+      },
+      {
+       "t": 0.398589,
+       "note": 65,
+       "on": false,
+       "velocity": 0.594
+      },
+      {
+       "t": 0.407029,
+       "note": 60,
+       "on": true,
+       "velocity": 0.538
+      },
+      {
+       "t": 0.488279,
+       "note": 60,
+       "on": false,
+       "velocity": 0.538
+      },
+      {
+       "t": 0.408404,
+       "note": 64,
+       "on": true,
+       "velocity": 0.585
+      },
+      {
+       "t": 0.489654,
+       "note": 64,
+       "on": false,
+       "velocity": 0.585
+      },
+      {
+       "t": 0.409779,
+       "note": 65,
+       "on": true,
+       "velocity": 0.563
+      },
+      {
+       "t": 0.491029,
+       "note": 65,
+       "on": false,
+       "velocity": 0.563
+      },
+      {
+       "t": 0.500191,
+       "note": 57,
+       "on": true,
+       "velocity": 0.589
+      },
+      {
+       "t": 0.643941,
+       "note": 57,
+       "on": false,
+       "velocity": 0.589
+      },
+      {
+       "t": 0.501566,
+       "note": 60,
+       "on": true,
+       "velocity": 0.647
+      },
+      {
+       "t": 0.645316,
+       "note": 60,
+       "on": false,
+       "velocity": 0.647
+      },
+      {
+       "t": 0.502941,
+       "note": 62,
+       "on": true,
+       "velocity": 0.647
+      },
+      {
+       "t": 0.646691,
+       "note": 62,
+       "on": false,
+       "velocity": 0.647
+      },
+      {
+       "t": 0.504316,
+       "note": 65,
+       "on": true,
+       "velocity": 0.574
+      },
+      {
+       "t": 0.648066,
+       "note": 65,
+       "on": false,
+       "velocity": 0.574
+      },
+      {
+       "t": 0.658541,
+       "note": 60,
+       "on": true,
+       "velocity": 0.64
+      },
+      {
+       "t": 0.739791,
+       "note": 60,
+       "on": false,
+       "velocity": 0.64
+      },
+      {
+       "t": 0.659916,
+       "note": 62,
+       "on": true,
+       "velocity": 0.537
+      },
+      {
+       "t": 0.741166,
+       "note": 62,
+       "on": false,
+       "velocity": 0.537
+      },
+      {
+       "t": 0.661291,
+       "note": 65,
+       "on": true,
+       "velocity": 0.539
+      },
+      {
+       "t": 0.742541,
+       "note": 65,
+       "on": false,
+       "velocity": 0.539
+      },
+      {
+       "t": 0.751869,
+       "note": 58,
+       "on": true,
+       "velocity": 0.559
+      },
+      {
+       "t": 0.895619,
+       "note": 58,
+       "on": false,
+       "velocity": 0.559
+      },
+      {
+       "t": 0.753244,
+       "note": 62,
+       "on": true,
+       "velocity": 0.571
+      },
+      {
+       "t": 0.896994,
+       "note": 62,
+       "on": false,
+       "velocity": 0.571
+      },
+      {
+       "t": 0.754619,
+       "note": 65,
+       "on": true,
+       "velocity": 0.6
+      },
+      {
+       "t": 0.898369,
+       "note": 65,
+       "on": false,
+       "velocity": 0.6
+      },
+      {
+       "t": 0.755994,
+       "note": 67,
+       "on": true,
+       "velocity": 0.604
+      },
+      {
+       "t": 0.899744,
+       "note": 67,
+       "on": false,
+       "velocity": 0.604
+      },
+      {
+       "t": 0.906949,
+       "note": 62,
+       "on": true,
+       "velocity": 0.542
+      },
+      {
+       "t": 0.988199,
+       "note": 62,
+       "on": false,
+       "velocity": 0.542
+      },
+      {
+       "t": 0.908324,
+       "note": 65,
+       "on": true,
+       "velocity": 0.572
+      },
+      {
+       "t": 0.989574,
+       "note": 65,
+       "on": false,
+       "velocity": 0.572
+      },
+      {
+       "t": 0.909699,
+       "note": 67,
+       "on": true,
+       "velocity": 0.588
+      },
+      {
+       "t": 0.990949,
+       "note": 67,
+       "on": false,
+       "velocity": 0.588
+      }
+     ],
+     [
+      {
+       "t": 0.0,
+       "note": 79,
+       "on": true,
+       "velocity": 0.575
+      },
+      {
+       "t": 0.24375,
+       "note": 79,
+       "on": false,
+       "velocity": 0.575
+      },
+      {
+       "t": 0.25,
+       "note": 77,
+       "on": true,
+       "velocity": 0.642
+      },
+      {
+       "t": 0.49375,
+       "note": 77,
+       "on": false,
+       "velocity": 0.642
+      },
+      {
+       "t": 0.5,
+       "note": 77,
+       "on": true,
+       "velocity": 0.577
+      },
+      {
+       "t": 0.74375,
+       "note": 77,
+       "on": false,
+       "velocity": 0.577
+      },
+      {
+       "t": 0.75,
+       "note": 79,
+       "on": true,
+       "velocity": 0.578
+      },
+      {
+       "t": 0.99375,
+       "note": 79,
+       "on": false,
+       "velocity": 0.578
+      }
+     ],
+     [
+      {
+       "t": 0.28969,
+       "note": 81,
+       "on": true,
+       "velocity": 0.452
+      },
+      {
+       "t": 0.32094,
+       "note": 81,
+       "on": false,
+       "velocity": 0.452
+      },
+      {
+       "t": 0.539578,
+       "note": 84,
+       "on": true,
+       "velocity": 0.472
+      },
+      {
+       "t": 0.570828,
+       "note": 84,
+       "on": false,
+       "velocity": 0.472
+      },
+      {
+       "t": 0.789596,
+       "note": 82,
+       "on": true,
+       "velocity": 0.48
+      },
+      {
+       "t": 0.820846,
+       "note": 82,
+       "on": false,
+       "velocity": 0.48
+      }
+     ],
+     [],
+     [
+      {
+       "t": 0.0,
+       "note": 53,
+       "on": true,
+       "velocity": 0.735
+      },
+      {
+       "t": 0.246875,
+       "note": 53,
+       "on": false,
+       "velocity": 0.735
+      },
+      {
+       "t": 0.25,
+       "note": 62,
+       "on": true,
+       "velocity": 0.822
+      },
+      {
+       "t": 0.496875,
+       "note": 62,
+       "on": false,
+       "velocity": 0.822
+      },
+      {
+       "t": 0.5,
+       "note": 58,
+       "on": true,
+       "velocity": 0.714
+      },
+      {
+       "t": 0.746875,
+       "note": 58,
+       "on": false,
+       "velocity": 0.714
+      },
+      {
+       "t": 0.75,
+       "note": 60,
+       "on": true,
+       "velocity": 0.843
+      },
+      {
+       "t": 0.996875,
+       "note": 60,
+       "on": false,
+       "velocity": 0.843
+      }
+     ]
+    ]
+   },
+   "sounds": [
+    {
+     "tone": "Drums",
+     "octave": 2,
+     "hold": false,
+     "decay": 0.42,
+     "cutoff": 0.42,
+     "resonance": 0,
+     "level": 0.62,
+     "pan": 0.5,
+     "echo": 0,
+     "reverb": 0.15
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0,
+     "pan": 0.5,
+     "muted": false,
+     "tone": "Round",
+     "octave": 2,
+     "hold": false,
+     "attack": 0.12,
+     "decay": 0.7,
+     "sustain": 0.55,
+     "release": 0.4,
+     "cutoff": 0.24,
+     "lfoPitch": 0,
+     "level": 0.86,
+     "echo": 0,
+     "reverb": 0.05
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0,
+     "pan": 0.46,
+     "muted": false,
+     "rate": 0.45,
+     "lfoPitch": 0.38,
+     "tone": "Piano",
+     "octave": 4,
+     "hold": false,
+     "attack": 0,
+     "decay": 0.92,
+     "sustain": 0,
+     "release": 0.62,
+     "cutoff": 0.55,
+     "level": 1.0,
+     "echo": 0.3,
+     "reverb": 0.5
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0.12,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0.25,
+     "pan": 0.54,
+     "muted": false,
+     "tone": "Glass",
+     "octave": 3,
+     "hold": false,
+     "attack": 0.12,
+     "decay": 0.82,
+     "sustain": 0.3,
+     "release": 0.55,
+     "cutoff": 0.4,
+     "rate": 0.45,
+     "lfoPitch": 0.42,
+     "level": 0.58,
+     "echo": 0.1,
+     "reverb": 0.4
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0.15,
+     "lfoFilter": 0.25,
+     "lfoPan": 0.3,
+     "pan": 0.5,
+     "muted": false,
+     "tone": "Reed",
+     "octave": 4,
+     "hold": false,
+     "attack": 0.75,
+     "decay": 0.6,
+     "sustain": 0.8,
+     "release": 0.72,
+     "cutoff": 0.34,
+     "rate": 0.3,
+     "lfoPitch": 0.3,
+     "level": 0.46,
+     "echo": 0.2,
+     "reverb": 0.8
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0,
+     "pan": 0.64,
+     "muted": false,
+     "rate": 0.45,
+     "lfoPitch": 0.38,
+     "tone": "Glass",
+     "octave": 5,
+     "hold": false,
+     "attack": 0.02,
+     "decay": 0.68,
+     "sustain": 0,
+     "release": 0.55,
+     "cutoff": 0.62,
+     "level": 0.78,
+     "echo": 0.55,
+     "reverb": 0.7
+    },
+    {
+     "tone": "Pipe",
+     "hold": false
+    },
+    {
+     "tone": "Fifth",
+     "octave": 3,
+     "hold": true,
+     "attack": 0.85,
+     "release": 0.85,
+     "cutoff": 0.45,
+     "bend": 0.56,
+     "noise": 0.7,
+     "rate": 0.52,
+     "lfoFilter": 1,
+     "lfoPitch": 0.41,
+     "lfoPan": 0.3,
+     "level": 0.43,
+     "echo": 0.6,
+     "reverb": 0.9
+    }
+   ]
+  },
+  {
+   "loop": {
+    "seconds": 13.3333,
+    "tracks": [
+     [
+      {
+       "t": 0.076248,
+       "note": 87,
+       "on": true,
+       "velocity": 0.106
+      },
+      {
+       "t": 0.852547,
+       "note": 87,
+       "on": true,
+       "velocity": 0.04
+      },
+      {
+       "t": 0.833007,
+       "note": 87,
+       "on": true,
+       "velocity": 0.093
+      },
+      {
+       "t": 0.148617,
+       "note": 87,
+       "on": true,
+       "velocity": 0.074
+      },
+      {
+       "t": 0.31497,
+       "note": 87,
+       "on": true,
+       "velocity": 0.109
+      },
+      {
+       "t": 0.426892,
+       "note": 75,
+       "on": true,
+       "velocity": 0.111
+      },
+      {
+       "t": 0.629634,
+       "note": 75,
+       "on": true,
+       "velocity": 0.102
+      },
+      {
+       "t": 0.049377,
+       "note": 87,
+       "on": true,
+       "velocity": 0.075
+      },
+      {
+       "t": 0.751163,
+       "note": 87,
+       "on": true,
+       "velocity": 0.079
+      },
+      {
+       "t": 0.910081,
+       "note": 75,
+       "on": true,
+       "velocity": 0.047
+      },
+      {
+       "t": 0.414037,
+       "note": 87,
+       "on": true,
+       "velocity": 0.06
+      },
+      {
+       "t": 0.737554,
+       "note": 87,
+       "on": true,
+       "velocity": 0.071
+      },
+      {
+       "t": 0.238188,
+       "note": 87,
+       "on": true,
+       "velocity": 0.086
+      },
+      {
+       "t": 0.393579,
+       "note": 75,
+       "on": true,
+       "velocity": 0.094
+      },
+      {
+       "t": 0.07502,
+       "note": 87,
+       "on": true,
+       "velocity": 0.085
+      },
+      {
+       "t": 0.45208,
+       "note": 87,
+       "on": true,
+       "velocity": 0.13
+      },
+      {
+       "t": 0.449061,
+       "note": 75,
+       "on": true,
+       "velocity": 0.085
+      },
+      {
+       "t": 0.243597,
+       "note": 75,
+       "on": true,
+       "velocity": 0.064
+      },
+      {
+       "t": 0.090912,
+       "note": 75,
+       "on": true,
+       "velocity": 0.067
+      },
+      {
+       "t": 0.80774,
+       "note": 75,
+       "on": true,
+       "velocity": 0.119
+      },
+      {
+       "t": 0.748158,
+       "note": 87,
+       "on": true,
+       "velocity": 0.068
+      },
+      {
+       "t": 0.744349,
+       "note": 75,
+       "on": true,
+       "velocity": 0.068
+      },
+      {
+       "t": 0.337527,
+       "note": 75,
+       "on": true,
+       "velocity": 0.08
+      },
+      {
+       "t": 0.573132,
+       "note": 87,
+       "on": true,
+       "velocity": 0.043
+      },
+      {
+       "t": 0.502389,
+       "note": 75,
+       "on": true,
+       "velocity": 0.039
+      },
+      {
+       "t": 0.894997,
+       "note": 87,
+       "on": true,
+       "velocity": 0.07
+      }
+     ],
+     [
+      {
+       "t": 0.000557,
+       "note": 34,
+       "on": true,
+       "velocity": 0.803
+      },
+      {
+       "t": 0.138057,
+       "note": 34,
+       "on": false,
+       "velocity": 0.803
+      },
+      {
+       "t": 0.251061,
+       "note": 33,
+       "on": true,
+       "velocity": 0.791
+      },
+      {
+       "t": 0.388561,
+       "note": 33,
+       "on": false,
+       "velocity": 0.791
+      },
+      {
+       "t": 0.500027,
+       "note": 43,
+       "on": true,
+       "velocity": 0.665
+      },
+      {
+       "t": 0.637527,
+       "note": 43,
+       "on": false,
+       "velocity": 0.665
+      },
+      {
+       "t": 0.750887,
+       "note": 45,
+       "on": true,
+       "velocity": 0.794
+      },
+      {
+       "t": 0.888387,
+       "note": 45,
+       "on": false,
+       "velocity": 0.794
+      }
+     ],
+     [
+      {
+       "t": 0.063683,
+       "note": 69,
+       "on": true,
+       "velocity": 0.699
+      },
+      {
+       "t": 0.123058,
+       "note": 69,
+       "on": false,
+       "velocity": 0.699
+      },
+      {
+       "t": 0.125,
+       "note": 67,
+       "on": true,
+       "velocity": 0.671
+      },
+      {
+       "t": 0.184375,
+       "note": 67,
+       "on": false,
+       "velocity": 0.671
+      },
+      {
+       "t": 0.189817,
+       "note": 72,
+       "on": true,
+       "velocity": 0.732
+      },
+      {
+       "t": 0.302317,
+       "note": 72,
+       "on": false,
+       "velocity": 0.732
+      },
+      {
+       "t": 0.314639,
+       "note": 67,
+       "on": true,
+       "velocity": 0.752
+      },
+      {
+       "t": 0.374014,
+       "note": 67,
+       "on": false,
+       "velocity": 0.752
+      },
+      {
+       "t": 0.375621,
+       "note": 64,
+       "on": true,
+       "velocity": 0.631
+      },
+      {
+       "t": 0.434996,
+       "note": 64,
+       "on": false,
+       "velocity": 0.631
+      },
+      {
+       "t": 0.437886,
+       "note": 71,
+       "on": true,
+       "velocity": 0.689
+      },
+      {
+       "t": 0.550386,
+       "note": 71,
+       "on": false,
+       "velocity": 0.689
+      },
+      {
+       "t": 0.564205,
+       "note": 70,
+       "on": true,
+       "velocity": 0.748
+      },
+      {
+       "t": 0.62358,
+       "note": 70,
+       "on": false,
+       "velocity": 0.748
+      },
+      {
+       "t": 0.626804,
+       "note": 69,
+       "on": true,
+       "velocity": 0.707
+      },
+      {
+       "t": 0.686179,
+       "note": 69,
+       "on": false,
+       "velocity": 0.707
+      },
+      {
+       "t": 0.689412,
+       "note": 74,
+       "on": true,
+       "velocity": 0.68
+      },
+      {
+       "t": 0.801912,
+       "note": 74,
+       "on": false,
+       "velocity": 0.68
+      },
+      {
+       "t": 0.813879,
+       "note": 73,
+       "on": true,
+       "velocity": 0.622
+      },
+      {
+       "t": 0.873254,
+       "note": 73,
+       "on": false,
+       "velocity": 0.622
+      },
+      {
+       "t": 0.876956,
+       "note": 70,
+       "on": true,
+       "velocity": 0.648
+      },
+      {
+       "t": 0.936331,
+       "note": 70,
+       "on": false,
+       "velocity": 0.648
+      },
+      {
+       "t": 0.9398,
+       "note": 76,
+       "on": true,
+       "velocity": 0.707
+      },
+      {
+       "t": 0.999175,
+       "note": 76,
+       "on": false,
+       "velocity": 0.707
+      }
+     ],
+     [
+      {
+       "t": 0.000759,
+       "note": 57,
+       "on": true,
+       "velocity": 0.543
+      },
+      {
+       "t": 0.232009,
+       "note": 57,
+       "on": false,
+       "velocity": 0.543
+      },
+      {
+       "t": 0.002134,
+       "note": 62,
+       "on": true,
+       "velocity": 0.558
+      },
+      {
+       "t": 0.233384,
+       "note": 62,
+       "on": false,
+       "velocity": 0.558
+      },
+      {
+       "t": 0.003509,
+       "note": 65,
+       "on": true,
+       "velocity": 0.604
+      },
+      {
+       "t": 0.234759,
+       "note": 65,
+       "on": false,
+       "velocity": 0.604
+      },
+      {
+       "t": 0.004884,
+       "note": 69,
+       "on": true,
+       "velocity": 0.612
+      },
+      {
+       "t": 0.236134,
+       "note": 69,
+       "on": false,
+       "velocity": 0.612
+      },
+      {
+       "t": 0.25028,
+       "note": 55,
+       "on": true,
+       "velocity": 0.536
+      },
+      {
+       "t": 0.48153,
+       "note": 55,
+       "on": false,
+       "velocity": 0.536
+      },
+      {
+       "t": 0.251655,
+       "note": 60,
+       "on": true,
+       "velocity": 0.591
+      },
+      {
+       "t": 0.482905,
+       "note": 60,
+       "on": false,
+       "velocity": 0.591
+      },
+      {
+       "t": 0.25303,
+       "note": 64,
+       "on": true,
+       "velocity": 0.598
+      },
+      {
+       "t": 0.48428,
+       "note": 64,
+       "on": false,
+       "velocity": 0.598
+      },
+      {
+       "t": 0.254405,
+       "note": 67,
+       "on": true,
+       "velocity": 0.575
+      },
+      {
+       "t": 0.485655,
+       "note": 67,
+       "on": false,
+       "velocity": 0.575
+      },
+      {
+       "t": 0.500559,
+       "note": 58,
+       "on": true,
+       "velocity": 0.6
+      },
+      {
+       "t": 0.731809,
+       "note": 58,
+       "on": false,
+       "velocity": 0.6
+      },
+      {
+       "t": 0.501934,
+       "note": 62,
+       "on": true,
+       "velocity": 0.529
+      },
+      {
+       "t": 0.733184,
+       "note": 62,
+       "on": false,
+       "velocity": 0.529
+      },
+      {
+       "t": 0.503309,
+       "note": 65,
+       "on": true,
+       "velocity": 0.564
+      },
+      {
+       "t": 0.734559,
+       "note": 65,
+       "on": false,
+       "velocity": 0.564
+      },
+      {
+       "t": 0.504684,
+       "note": 69,
+       "on": true,
+       "velocity": 0.583
+      },
+      {
+       "t": 0.735934,
+       "note": 69,
+       "on": false,
+       "velocity": 0.583
+      },
+      {
+       "t": 0.752397,
+       "note": 58,
+       "on": true,
+       "velocity": 0.605
+      },
+      {
+       "t": 0.983647,
+       "note": 58,
+       "on": false,
+       "velocity": 0.605
+      },
+      {
+       "t": 0.753772,
+       "note": 61,
+       "on": true,
+       "velocity": 0.634
+      },
+      {
+       "t": 0.985022,
+       "note": 61,
+       "on": false,
+       "velocity": 0.634
+      },
+      {
+       "t": 0.755147,
+       "note": 64,
+       "on": true,
+       "velocity": 0.585
+      },
+      {
+       "t": 0.986397,
+       "note": 64,
+       "on": false,
+       "velocity": 0.585
+      },
+      {
+       "t": 0.756522,
+       "note": 67,
+       "on": true,
+       "velocity": 0.556
+      },
+      {
+       "t": 0.987772,
+       "note": 67,
+       "on": false,
+       "velocity": 0.556
+      }
+     ],
+     [
+      {
+       "t": 0.0,
+       "note": 81,
+       "on": true,
+       "velocity": 0.643
+      },
+      {
+       "t": 0.24375,
+       "note": 81,
+       "on": false,
+       "velocity": 0.643
+      },
+      {
+       "t": 0.25,
+       "note": 79,
+       "on": true,
+       "velocity": 0.565
+      },
+      {
+       "t": 0.49375,
+       "note": 79,
+       "on": false,
+       "velocity": 0.565
+      },
+      {
+       "t": 0.5,
+       "note": 81,
+       "on": true,
+       "velocity": 0.588
+      },
+      {
+       "t": 0.74375,
+       "note": 81,
+       "on": false,
+       "velocity": 0.588
+      },
+      {
+       "t": 0.75,
+       "note": 79,
+       "on": true,
+       "velocity": 0.578
+      },
+      {
+       "t": 0.99375,
+       "note": 79,
+       "on": false,
+       "velocity": 0.578
+      }
+     ],
+     [],
+     [],
+     [
+      {
+       "t": 0.0,
+       "note": 58,
+       "on": true,
+       "velocity": 0.811
+      },
+      {
+       "t": 0.246875,
+       "note": 58,
+       "on": false,
+       "velocity": 0.811
+      },
+      {
+       "t": 0.25,
+       "note": 57,
+       "on": true,
+       "velocity": 0.74
+      },
+      {
+       "t": 0.496875,
+       "note": 57,
+       "on": false,
+       "velocity": 0.74
+      },
+      {
+       "t": 0.5,
+       "note": 55,
+       "on": true,
+       "velocity": 0.758
+      },
+      {
+       "t": 0.746875,
+       "note": 55,
+       "on": false,
+       "velocity": 0.758
+      },
+      {
+       "t": 0.75,
+       "note": 57,
+       "on": true,
+       "velocity": 0.813
+      },
+      {
+       "t": 0.996875,
+       "note": 57,
+       "on": false,
+       "velocity": 0.813
+      }
+     ]
+    ]
+   },
+   "sounds": [
+    {
+     "tone": "Drums",
+     "octave": 2,
+     "hold": false,
+     "decay": 0.42,
+     "cutoff": 0.42,
+     "resonance": 0,
+     "level": 0.62,
+     "pan": 0.5,
+     "echo": 0,
+     "reverb": 0.15
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0,
+     "pan": 0.5,
+     "muted": false,
+     "tone": "Round",
+     "octave": 2,
+     "hold": false,
+     "attack": 0.12,
+     "decay": 0.7,
+     "sustain": 0.55,
+     "release": 0.4,
+     "cutoff": 0.24,
+     "lfoPitch": 0,
+     "level": 0.86,
+     "echo": 0,
+     "reverb": 0.05
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0,
+     "pan": 0.46,
+     "muted": false,
+     "rate": 0.45,
+     "lfoPitch": 0.38,
+     "tone": "Piano",
+     "octave": 4,
+     "hold": false,
+     "attack": 0,
+     "decay": 0.92,
+     "sustain": 0,
+     "release": 0.62,
+     "cutoff": 0.55,
+     "level": 1.0,
+     "echo": 0.3,
+     "reverb": 0.5
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0.12,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0.25,
+     "pan": 0.54,
+     "muted": false,
+     "tone": "Glass",
+     "octave": 3,
+     "hold": false,
+     "attack": 0.12,
+     "decay": 0.82,
+     "sustain": 0.3,
+     "release": 0.55,
+     "cutoff": 0.4,
+     "rate": 0.45,
+     "lfoPitch": 0.42,
+     "level": 0.58,
+     "echo": 0.1,
+     "reverb": 0.4
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0.15,
+     "lfoFilter": 0.25,
+     "lfoPan": 0.3,
+     "pan": 0.5,
+     "muted": false,
+     "tone": "Reed",
+     "octave": 4,
+     "hold": false,
+     "attack": 0.75,
+     "decay": 0.6,
+     "sustain": 0.8,
+     "release": 0.72,
+     "cutoff": 0.34,
+     "rate": 0.3,
+     "lfoPitch": 0.3,
+     "level": 0.46,
+     "echo": 0.2,
+     "reverb": 0.8
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0,
+     "pan": 0.64,
+     "muted": false,
+     "rate": 0.45,
+     "lfoPitch": 0.38,
+     "tone": "Glass",
+     "octave": 5,
+     "hold": false,
+     "attack": 0.02,
+     "decay": 0.68,
+     "sustain": 0,
+     "release": 0.55,
+     "cutoff": 0.62,
+     "level": 0.78,
+     "echo": 0.55,
+     "reverb": 0.7
+    },
+    {
+     "tone": "Pipe",
+     "hold": false
+    },
+    {
+     "tone": "Fifth",
+     "octave": 3,
+     "hold": true,
+     "attack": 0.85,
+     "release": 0.85,
+     "cutoff": 0.45,
+     "bend": 0.56,
+     "noise": 0.7,
+     "rate": 0.52,
+     "lfoFilter": 1,
+     "lfoPitch": 0.41,
+     "lfoPan": 0.3,
+     "level": 0.43,
+     "echo": 0.6,
+     "reverb": 0.9
+    }
+   ]
+  },
+  {
+   "loop": {
+    "seconds": 13.3333,
+    "tracks": [
+     [
+      {
+       "t": 0.197683,
+       "note": 87,
+       "on": true,
+       "velocity": 0.104
+      },
+      {
+       "t": 0.503869,
+       "note": 75,
+       "on": true,
+       "velocity": 0.08
+      },
+      {
+       "t": 0.200013,
+       "note": 75,
+       "on": true,
+       "velocity": 0.053
+      },
+      {
+       "t": 0.221,
+       "note": 87,
+       "on": true,
+       "velocity": 0.041
+      },
+      {
+       "t": 0.62235,
+       "note": 75,
+       "on": true,
+       "velocity": 0.12
+      },
+      {
+       "t": 0.484083,
+       "note": 75,
+       "on": true,
+       "velocity": 0.125
+      },
+      {
+       "t": 0.14609,
+       "note": 87,
+       "on": true,
+       "velocity": 0.035
+      },
+      {
+       "t": 0.023581,
+       "note": 75,
+       "on": true,
+       "velocity": 0.072
+      },
+      {
+       "t": 0.708439,
+       "note": 75,
+       "on": true,
+       "velocity": 0.069
+      },
+      {
+       "t": 0.896371,
+       "note": 87,
+       "on": true,
+       "velocity": 0.103
+      },
+      {
+       "t": 0.995535,
+       "note": 75,
+       "on": true,
+       "velocity": 0.063
+      },
+      {
+       "t": 0.185141,
+       "note": 87,
+       "on": true,
+       "velocity": 0.033
+      },
+      {
+       "t": 0.663101,
+       "note": 87,
+       "on": true,
+       "velocity": 0.114
+      },
+      {
+       "t": 0.983013,
+       "note": 87,
+       "on": true,
+       "velocity": 0.047
+      },
+      {
+       "t": 0.002865,
+       "note": 87,
+       "on": true,
+       "velocity": 0.038
+      },
+      {
+       "t": 0.419343,
+       "note": 75,
+       "on": true,
+       "velocity": 0.086
+      },
+      {
+       "t": 0.757287,
+       "note": 87,
+       "on": true,
+       "velocity": 0.066
+      },
+      {
+       "t": 0.81993,
+       "note": 87,
+       "on": true,
+       "velocity": 0.039
+      },
+      {
+       "t": 0.703846,
+       "note": 75,
+       "on": true,
+       "velocity": 0.067
+      },
+      {
+       "t": 0.917667,
+       "note": 75,
+       "on": true,
+       "velocity": 0.062
+      },
+      {
+       "t": 0.735845,
+       "note": 87,
+       "on": true,
+       "velocity": 0.033
+      },
+      {
+       "t": 0.40998,
+       "note": 87,
+       "on": true,
+       "velocity": 0.034
+      },
+      {
+       "t": 0.034785,
+       "note": 75,
+       "on": true,
+       "velocity": 0.11
+      },
+      {
+       "t": 0.06188,
+       "note": 75,
+       "on": true,
+       "velocity": 0.105
+      },
+      {
+       "t": 0.896755,
+       "note": 87,
+       "on": true,
+       "velocity": 0.066
+      },
+      {
+       "t": 0.334301,
+       "note": 75,
+       "on": true,
+       "velocity": 0.056
+      },
+      {
+       "t": 0.001344,
+       "note": 36,
+       "on": true,
+       "velocity": 0.537
+      },
+      {
+       "t": 0.156767,
+       "note": 36,
+       "on": true,
+       "velocity": 0.481
+      },
+      {
+       "t": 0.251417,
+       "note": 36,
+       "on": true,
+       "velocity": 0.645
+      },
+      {
+       "t": 0.407439,
+       "note": 36,
+       "on": true,
+       "velocity": 0.65
+      },
+      {
+       "t": 0.500045,
+       "note": 36,
+       "on": true,
+       "velocity": 0.522
+      },
+      {
+       "t": 0.657141,
+       "note": 36,
+       "on": true,
+       "velocity": 0.652
+      },
+      {
+       "t": 0.751789,
+       "note": 36,
+       "on": true,
+       "velocity": 0.55
+      },
+      {
+       "t": 0.906721,
+       "note": 36,
+       "on": true,
+       "velocity": 0.557
+      },
+      {
+       "t": 0.063425,
+       "note": 39,
+       "on": true,
+       "velocity": 0.324
+      },
+      {
+       "t": 0.187843,
+       "note": 39,
+       "on": true,
+       "velocity": 0.312
+      },
+      {
+       "t": 0.313885,
+       "note": 39,
+       "on": true,
+       "velocity": 0.314
+      },
+      {
+       "t": 0.438949,
+       "note": 39,
+       "on": true,
+       "velocity": 0.295
+      },
+      {
+       "t": 0.563115,
+       "note": 39,
+       "on": true,
+       "velocity": 0.269
+      },
+      {
+       "t": 0.688178,
+       "note": 39,
+       "on": true,
+       "velocity": 0.31
+      },
+      {
+       "t": 0.812648,
+       "note": 39,
+       "on": true,
+       "velocity": 0.258
+      },
+      {
+       "t": 0.938912,
+       "note": 39,
+       "on": true,
+       "velocity": 0.262
+      },
+      {
+       "t": 0.038871,
+       "note": 41,
+       "on": true,
+       "velocity": 0.105
+      },
+      {
+       "t": 0.102286,
+       "note": 41,
+       "on": true,
+       "velocity": 0.117
+      },
+      {
+       "t": 0.165588,
+       "note": 41,
+       "on": true,
+       "velocity": 0.138
+      },
+      {
+       "t": 0.228102,
+       "note": 41,
+       "on": true,
+       "velocity": 0.114
+      },
+      {
+       "t": 0.288908,
+       "note": 41,
+       "on": true,
+       "velocity": 0.108
+      },
+      {
+       "t": 0.352185,
+       "note": 41,
+       "on": true,
+       "velocity": 0.132
+      },
+      {
+       "t": 0.414588,
+       "note": 41,
+       "on": true,
+       "velocity": 0.113
+      },
+      {
+       "t": 0.477032,
+       "note": 41,
+       "on": true,
+       "velocity": 0.128
+      },
+      {
+       "t": 0.540014,
+       "note": 41,
+       "on": true,
+       "velocity": 0.133
+      },
+      {
+       "t": 0.602838,
+       "note": 41,
+       "on": true,
+       "velocity": 0.13
+      },
+      {
+       "t": 0.663977,
+       "note": 41,
+       "on": true,
+       "velocity": 0.137
+      },
+      {
+       "t": 0.726801,
+       "note": 41,
+       "on": true,
+       "velocity": 0.126
+      },
+      {
+       "t": 0.789449,
+       "note": 41,
+       "on": true,
+       "velocity": 0.133
+      },
+      {
+       "t": 0.851623,
+       "note": 41,
+       "on": true,
+       "velocity": 0.114
+      },
+      {
+       "t": 0.91421,
+       "note": 41,
+       "on": true,
+       "velocity": 0.11
+      },
+      {
+       "t": 0.977908,
+       "note": 41,
+       "on": true,
+       "velocity": 0.127
+      }
+     ],
+     [
+      {
+       "t": 0.000408,
+       "note": 38,
+       "on": true,
+       "velocity": 0.719
+      },
+      {
+       "t": 0.137908,
+       "note": 38,
+       "on": false,
+       "velocity": 0.719
+      },
+      {
+       "t": 0.157491,
+       "note": 45,
+       "on": true,
+       "velocity": 0.736
+      },
+      {
+       "t": 0.207491,
+       "note": 45,
+       "on": false,
+       "velocity": 0.736
+      },
+      {
+       "t": 0.219039,
+       "note": 36,
+       "on": true,
+       "velocity": 0.781
+      },
+      {
+       "t": 0.247164,
+       "note": 36,
+       "on": false,
+       "velocity": 0.781
+      },
+      {
+       "t": 0.250817,
+       "note": 34,
+       "on": true,
+       "velocity": 0.809
+      },
+      {
+       "t": 0.388317,
+       "note": 34,
+       "on": false,
+       "velocity": 0.809
+      },
+      {
+       "t": 0.406378,
+       "note": 41,
+       "on": true,
+       "velocity": 0.731
+      },
+      {
+       "t": 0.456378,
+       "note": 41,
+       "on": false,
+       "velocity": 0.731
+      },
+      {
+       "t": 0.469774,
+       "note": 41,
+       "on": true,
+       "velocity": 0.786
+      },
+      {
+       "t": 0.497899,
+       "note": 41,
+       "on": false,
+       "velocity": 0.786
+      },
+      {
+       "t": 0.501143,
+       "note": 43,
+       "on": true,
+       "velocity": 0.666
+      },
+      {
+       "t": 0.638643,
+       "note": 43,
+       "on": false,
+       "velocity": 0.666
+      },
+      {
+       "t": 0.656617,
+       "note": 43,
+       "on": true,
+       "velocity": 0.678
+      },
+      {
+       "t": 0.706617,
+       "note": 43,
+       "on": false,
+       "velocity": 0.678
+      },
+      {
+       "t": 0.718987,
+       "note": 38,
+       "on": true,
+       "velocity": 0.806
+      },
+      {
+       "t": 0.747112,
+       "note": 38,
+       "on": false,
+       "velocity": 0.806
+      },
+      {
+       "t": 0.750729,
+       "note": 36,
+       "on": true,
+       "velocity": 0.8
+      },
+      {
+       "t": 0.888229,
+       "note": 36,
+       "on": false,
+       "velocity": 0.8
+      },
+      {
+       "t": 0.906715,
+       "note": 43,
+       "on": true,
+       "velocity": 0.79
+      },
+      {
+       "t": 0.956715,
+       "note": 43,
+       "on": false,
+       "velocity": 0.79
+      },
+      {
+       "t": 0.969311,
+       "note": 36,
+       "on": true,
+       "velocity": 0.699
+      },
+      {
+       "t": 0.997436,
+       "note": 36,
+       "on": false,
+       "velocity": 0.699
+      }
+     ],
+     [
+      {
+       "t": 0.001944,
+       "note": 77,
+       "on": true,
+       "velocity": 0.897
+      },
+      {
+       "t": 0.145694,
+       "note": 77,
+       "on": false,
+       "velocity": 0.897
+      },
+      {
+       "t": 0.156514,
+       "note": 76,
+       "on": true,
+       "velocity": 0.84
+      },
+      {
+       "t": 0.184639,
+       "note": 76,
+       "on": false,
+       "velocity": 0.84
+      },
+      {
+       "t": 0.18905,
+       "note": 74,
+       "on": true,
+       "velocity": 0.776
+      },
+      {
+       "t": 0.2953,
+       "note": 74,
+       "on": false,
+       "velocity": 0.776
+      },
+      {
+       "t": 0.313422,
+       "note": 72,
+       "on": true,
+       "velocity": 0.763
+      },
+      {
+       "t": 0.372797,
+       "note": 72,
+       "on": false,
+       "velocity": 0.763
+      },
+      {
+       "t": 0.37551,
+       "note": 74,
+       "on": true,
+       "velocity": 0.783
+      },
+      {
+       "t": 0.434885,
+       "note": 74,
+       "on": false,
+       "velocity": 0.783
+      },
+      {
+       "t": 0.438999,
+       "note": 69,
+       "on": true,
+       "velocity": 0.848
+      },
+      {
+       "t": 0.520249,
+       "note": 69,
+       "on": false,
+       "velocity": 0.848
+      },
+      {
+       "t": 0.531759,
+       "note": 70,
+       "on": true,
+       "velocity": 0.741
+      },
+      {
+       "t": 0.591134,
+       "note": 70,
+       "on": false,
+       "velocity": 0.741
+      },
+      {
+       "t": 0.594568,
+       "note": 74,
+       "on": true,
+       "velocity": 0.853
+      },
+      {
+       "t": 0.653943,
+       "note": 74,
+       "on": false,
+       "velocity": 0.853
+      },
+      {
+       "t": 0.656713,
+       "note": 77,
+       "on": true,
+       "velocity": 0.791
+      },
+      {
+       "t": 0.744213,
+       "note": 77,
+       "on": false,
+       "velocity": 0.791
+      },
+      {
+       "t": 0.750509,
+       "note": 76,
+       "on": true,
+       "velocity": 0.872
+      },
+      {
+       "t": 0.869259,
+       "note": 76,
+       "on": false,
+       "velocity": 0.872
+      },
+      {
+       "t": 0.87637,
+       "note": 74,
+       "on": true,
+       "velocity": 0.75
+      },
+      {
+       "t": 0.935745,
+       "note": 74,
+       "on": false,
+       "velocity": 0.75
+      },
+      {
+       "t": 0.937753,
+       "note": 72,
+       "on": true,
+       "velocity": 0.805
+      },
+      {
+       "t": 0.997128,
+       "note": 72,
+       "on": false,
+       "velocity": 0.805
+      }
+     ],
+     [
+      {
+       "t": 0.001375,
+       "note": 57,
+       "on": true,
+       "velocity": 0.605
+      },
+      {
+       "t": 0.145125,
+       "note": 57,
+       "on": false,
+       "velocity": 0.605
+      },
+      {
+       "t": 0.00275,
+       "note": 60,
+       "on": true,
+       "velocity": 0.539
+      },
+      {
+       "t": 0.1465,
+       "note": 60,
+       "on": false,
+       "velocity": 0.539
+      },
+      {
+       "t": 0.004125,
+       "note": 64,
+       "on": true,
+       "velocity": 0.548
+      },
+      {
+       "t": 0.147875,
+       "note": 64,
+       "on": false,
+       "velocity": 0.548
+      },
+      {
+       "t": 0.0055,
+       "note": 65,
+       "on": true,
+       "velocity": 0.611
+      },
+      {
+       "t": 0.14925,
+       "note": 65,
+       "on": false,
+       "velocity": 0.611
+      },
+      {
+       "t": 0.157274,
+       "note": 60,
+       "on": true,
+       "velocity": 0.562
+      },
+      {
+       "t": 0.238524,
+       "note": 60,
+       "on": false,
+       "velocity": 0.562
+      },
+      {
+       "t": 0.158649,
+       "note": 64,
+       "on": true,
+       "velocity": 0.565
+      },
+      {
+       "t": 0.239899,
+       "note": 64,
+       "on": false,
+       "velocity": 0.565
+      },
+      {
+       "t": 0.160024,
+       "note": 65,
+       "on": true,
+       "velocity": 0.642
+      },
+      {
+       "t": 0.241274,
+       "note": 65,
+       "on": false,
+       "velocity": 0.642
+      },
+      {
+       "t": 0.250781,
+       "note": 57,
+       "on": true,
+       "velocity": 0.596
+      },
+      {
+       "t": 0.394531,
+       "note": 57,
+       "on": false,
+       "velocity": 0.596
+      },
+      {
+       "t": 0.252156,
+       "note": 60,
+       "on": true,
+       "velocity": 0.571
+      },
+      {
+       "t": 0.395906,
+       "note": 60,
+       "on": false,
+       "velocity": 0.571
+      },
+      {
+       "t": 0.253531,
+       "note": 62,
+       "on": true,
+       "velocity": 0.578
+      },
+      {
+       "t": 0.397281,
+       "note": 62,
+       "on": false,
+       "velocity": 0.578
+      },
+      {
+       "t": 0.254906,
+       "note": 65,
+       "on": true,
+       "velocity": 0.632
+      },
+      {
+       "t": 0.398656,
+       "note": 65,
+       "on": false,
+       "velocity": 0.632
+      },
+      {
+       "t": 0.408742,
+       "note": 60,
+       "on": true,
+       "velocity": 0.572
+      },
+      {
+       "t": 0.489992,
+       "note": 60,
+       "on": false,
+       "velocity": 0.572
+      },
+      {
+       "t": 0.410117,
+       "note": 62,
+       "on": true,
+       "velocity": 0.552
+      },
+      {
+       "t": 0.491367,
+       "note": 62,
+       "on": false,
+       "velocity": 0.552
+      },
+      {
+       "t": 0.411492,
+       "note": 65,
+       "on": true,
+       "velocity": 0.615
+      },
+      {
+       "t": 0.492742,
+       "note": 65,
+       "on": false,
+       "velocity": 0.615
+      },
+      {
+       "t": 0.500509,
+       "note": 58,
+       "on": true,
+       "velocity": 0.529
+      },
+      {
+       "t": 0.644259,
+       "note": 58,
+       "on": false,
+       "velocity": 0.529
+      },
+      {
+       "t": 0.501884,
+       "note": 62,
+       "on": true,
+       "velocity": 0.636
+      },
+      {
+       "t": 0.645634,
+       "note": 62,
+       "on": false,
+       "velocity": 0.636
+      },
+      {
+       "t": 0.503259,
+       "note": 65,
+       "on": true,
+       "velocity": 0.579
+      },
+      {
+       "t": 0.647009,
+       "note": 65,
+       "on": false,
+       "velocity": 0.579
+      },
+      {
+       "t": 0.504634,
+       "note": 69,
+       "on": true,
+       "velocity": 0.626
+      },
+      {
+       "t": 0.648384,
+       "note": 69,
+       "on": false,
+       "velocity": 0.626
+      },
+      {
+       "t": 0.657266,
+       "note": 62,
+       "on": true,
+       "velocity": 0.634
+      },
+      {
+       "t": 0.738516,
+       "note": 62,
+       "on": false,
+       "velocity": 0.634
+      },
+      {
+       "t": 0.658641,
+       "note": 65,
+       "on": true,
+       "velocity": 0.583
+      },
+      {
+       "t": 0.739891,
+       "note": 65,
+       "on": false,
+       "velocity": 0.583
+      },
+      {
+       "t": 0.660016,
+       "note": 69,
+       "on": true,
+       "velocity": 0.548
+      },
+      {
+       "t": 0.741266,
+       "note": 69,
+       "on": false,
+       "velocity": 0.548
+      },
+      {
+       "t": 0.750037,
+       "note": 58,
+       "on": true,
+       "velocity": 0.594
+      },
+      {
+       "t": 0.893787,
+       "note": 58,
+       "on": false,
+       "velocity": 0.594
+      },
+      {
+       "t": 0.751412,
+       "note": 62,
+       "on": true,
+       "velocity": 0.605
+      },
+      {
+       "t": 0.895162,
+       "note": 62,
+       "on": false,
+       "velocity": 0.605
+      },
+      {
+       "t": 0.752787,
+       "note": 64,
+       "on": true,
+       "velocity": 0.637
+      },
+      {
+       "t": 0.896537,
+       "note": 64,
+       "on": false,
+       "velocity": 0.637
+      },
+      {
+       "t": 0.754162,
+       "note": 69,
+       "on": true,
+       "velocity": 0.539
+      },
+      {
+       "t": 0.897912,
+       "note": 69,
+       "on": false,
+       "velocity": 0.539
+      },
+      {
+       "t": 0.907805,
+       "note": 62,
+       "on": true,
+       "velocity": 0.573
+      },
+      {
+       "t": 0.989055,
+       "note": 62,
+       "on": false,
+       "velocity": 0.573
+      },
+      {
+       "t": 0.90918,
+       "note": 64,
+       "on": true,
+       "velocity": 0.589
+      },
+      {
+       "t": 0.99043,
+       "note": 64,
+       "on": false,
+       "velocity": 0.589
+      },
+      {
+       "t": 0.910555,
+       "note": 69,
+       "on": true,
+       "velocity": 0.546
+      },
+      {
+       "t": 0.991805,
+       "note": 69,
+       "on": false,
+       "velocity": 0.546
+      }
+     ],
+     [
+      {
+       "t": 0.0,
+       "note": 77,
+       "on": true,
+       "velocity": 0.591
+      },
+      {
+       "t": 0.24375,
+       "note": 77,
+       "on": false,
+       "velocity": 0.591
+      },
+      {
+       "t": 0.25,
+       "note": 77,
+       "on": true,
+       "velocity": 0.541
+      },
+      {
+       "t": 0.49375,
+       "note": 77,
+       "on": false,
+       "velocity": 0.541
+      },
+      {
+       "t": 0.5,
+       "note": 81,
+       "on": true,
+       "velocity": 0.625
+      },
+      {
+       "t": 0.74375,
+       "note": 81,
+       "on": false,
+       "velocity": 0.625
+      },
+      {
+       "t": 0.75,
+       "note": 81,
+       "on": true,
+       "velocity": 0.552
+      },
+      {
+       "t": 0.99375,
+       "note": 81,
+       "on": false,
+       "velocity": 0.552
+      }
+     ],
+     [
+      {
+       "t": 0.289067,
+       "note": 81,
+       "on": true,
+       "velocity": 0.534
+      },
+      {
+       "t": 0.320317,
+       "note": 81,
+       "on": false,
+       "velocity": 0.534
+      },
+      {
+       "t": 0.502439,
+       "note": 86,
+       "on": true,
+       "velocity": 0.488
+      },
+      {
+       "t": 0.533689,
+       "note": 86,
+       "on": false,
+       "velocity": 0.488
+      },
+      {
+       "t": 0.726383,
+       "note": 82,
+       "on": true,
+       "velocity": 0.533
+      },
+      {
+       "t": 0.757633,
+       "note": 82,
+       "on": false,
+       "velocity": 0.533
+      },
+      {
+       "t": 0.85222,
+       "note": 81,
+       "on": true,
+       "velocity": 0.53
+      },
+      {
+       "t": 0.88347,
+       "note": 81,
+       "on": false,
+       "velocity": 0.53
+      }
+     ],
+     [],
+     [
+      {
+       "t": 0.0,
+       "note": 62,
+       "on": true,
+       "velocity": 0.836
+      },
+      {
+       "t": 0.246875,
+       "note": 62,
+       "on": false,
+       "velocity": 0.836
+      },
+      {
+       "t": 0.25,
+       "note": 58,
+       "on": true,
+       "velocity": 0.83
+      },
+      {
+       "t": 0.496875,
+       "note": 58,
+       "on": false,
+       "velocity": 0.83
+      },
+      {
+       "t": 0.5,
+       "note": 55,
+       "on": true,
+       "velocity": 0.769
+      },
+      {
+       "t": 0.746875,
+       "note": 55,
+       "on": false,
+       "velocity": 0.769
+      },
+      {
+       "t": 0.75,
+       "note": 60,
+       "on": true,
+       "velocity": 0.837
+      },
+      {
+       "t": 0.996875,
+       "note": 60,
+       "on": false,
+       "velocity": 0.837
+      }
+     ]
+    ]
+   },
+   "sounds": [
+    {
+     "tone": "Drums",
+     "octave": 2,
+     "hold": false,
+     "decay": 0.42,
+     "cutoff": 0.42,
+     "resonance": 0,
+     "level": 0.62,
+     "pan": 0.5,
+     "echo": 0,
+     "reverb": 0.15
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0,
+     "pan": 0.5,
+     "muted": false,
+     "tone": "Round",
+     "octave": 2,
+     "hold": false,
+     "attack": 0.12,
+     "decay": 0.7,
+     "sustain": 0.55,
+     "release": 0.4,
+     "cutoff": 0.24,
+     "lfoPitch": 0,
+     "level": 0.86,
+     "echo": 0,
+     "reverb": 0.05
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0,
+     "pan": 0.46,
+     "muted": false,
+     "rate": 0.45,
+     "lfoPitch": 0.38,
+     "tone": "Piano",
+     "octave": 4,
+     "hold": false,
+     "attack": 0,
+     "decay": 0.92,
+     "sustain": 0,
+     "release": 0.62,
+     "cutoff": 0.55,
+     "level": 1.0,
+     "echo": 0.3,
+     "reverb": 0.5
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0.12,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0.25,
+     "pan": 0.54,
+     "muted": false,
+     "tone": "Glass",
+     "octave": 3,
+     "hold": false,
+     "attack": 0.12,
+     "decay": 0.82,
+     "sustain": 0.3,
+     "release": 0.55,
+     "cutoff": 0.4,
+     "rate": 0.45,
+     "lfoPitch": 0.42,
+     "level": 0.58,
+     "echo": 0.1,
+     "reverb": 0.4
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0.15,
+     "lfoFilter": 0.25,
+     "lfoPan": 0.3,
+     "pan": 0.5,
+     "muted": false,
+     "tone": "Reed",
+     "octave": 4,
+     "hold": false,
+     "attack": 0.75,
+     "decay": 0.6,
+     "sustain": 0.8,
+     "release": 0.72,
+     "cutoff": 0.34,
+     "rate": 0.3,
+     "lfoPitch": 0.3,
+     "level": 0.46,
+     "echo": 0.2,
+     "reverb": 0.8
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0,
+     "pan": 0.64,
+     "muted": false,
+     "rate": 0.45,
+     "lfoPitch": 0.38,
+     "tone": "Glass",
+     "octave": 5,
+     "hold": false,
+     "attack": 0.02,
+     "decay": 0.68,
+     "sustain": 0,
+     "release": 0.55,
+     "cutoff": 0.62,
+     "level": 0.78,
+     "echo": 0.55,
+     "reverb": 0.7
+    },
+    {
+     "tone": "Pipe",
+     "hold": false
+    },
+    {
+     "tone": "Fifth",
+     "octave": 3,
+     "hold": true,
+     "attack": 0.85,
+     "release": 0.85,
+     "cutoff": 0.45,
+     "bend": 0.56,
+     "noise": 0.7,
+     "rate": 0.52,
+     "lfoFilter": 1,
+     "lfoPitch": 0.41,
+     "lfoPan": 0.3,
+     "level": 0.43,
+     "echo": 0.6,
+     "reverb": 0.9
+    }
+   ]
+  },
+  {
+   "loop": {
+    "seconds": 13.3333,
+    "tracks": [
+     [
+      {
+       "t": 0.1826,
+       "note": 75,
+       "on": true,
+       "velocity": 0.034
+      },
+      {
+       "t": 0.936672,
+       "note": 75,
+       "on": true,
+       "velocity": 0.068
+      },
+      {
+       "t": 0.122811,
+       "note": 75,
+       "on": true,
+       "velocity": 0.127
+      },
+      {
+       "t": 0.814018,
+       "note": 75,
+       "on": true,
+       "velocity": 0.034
+      },
+      {
+       "t": 0.561219,
+       "note": 75,
+       "on": true,
+       "velocity": 0.097
+      },
+      {
+       "t": 0.323554,
+       "note": 87,
+       "on": true,
+       "velocity": 0.09
+      },
+      {
+       "t": 0.548952,
+       "note": 87,
+       "on": true,
+       "velocity": 0.095
+      },
+      {
+       "t": 0.307595,
+       "note": 75,
+       "on": true,
+       "velocity": 0.073
+      },
+      {
+       "t": 0.657525,
+       "note": 87,
+       "on": true,
+       "velocity": 0.08
+      },
+      {
+       "t": 0.178406,
+       "note": 75,
+       "on": true,
+       "velocity": 0.092
+      },
+      {
+       "t": 0.488523,
+       "note": 75,
+       "on": true,
+       "velocity": 0.075
+      },
+      {
+       "t": 0.617338,
+       "note": 87,
+       "on": true,
+       "velocity": 0.114
+      },
+      {
+       "t": 0.808908,
+       "note": 87,
+       "on": true,
+       "velocity": 0.041
+      },
+      {
+       "t": 0.128199,
+       "note": 87,
+       "on": true,
+       "velocity": 0.067
+      },
+      {
+       "t": 0.800677,
+       "note": 75,
+       "on": true,
+       "velocity": 0.034
+      },
+      {
+       "t": 0.13001,
+       "note": 87,
+       "on": true,
+       "velocity": 0.108
+      },
+      {
+       "t": 0.510459,
+       "note": 75,
+       "on": true,
+       "velocity": 0.105
+      },
+      {
+       "t": 0.893078,
+       "note": 75,
+       "on": true,
+       "velocity": 0.033
+      },
+      {
+       "t": 0.066248,
+       "note": 75,
+       "on": true,
+       "velocity": 0.049
+      },
+      {
+       "t": 0.979765,
+       "note": 87,
+       "on": true,
+       "velocity": 0.059
+      },
+      {
+       "t": 0.809373,
+       "note": 75,
+       "on": true,
+       "velocity": 0.099
+      },
+      {
+       "t": 0.719637,
+       "note": 75,
+       "on": true,
+       "velocity": 0.037
+      },
+      {
+       "t": 0.350196,
+       "note": 87,
+       "on": true,
+       "velocity": 0.046
+      },
+      {
+       "t": 0.894744,
+       "note": 87,
+       "on": true,
+       "velocity": 0.121
+      },
+      {
+       "t": 0.45549,
+       "note": 87,
+       "on": true,
+       "velocity": 0.08
+      },
+      {
+       "t": 0.918068,
+       "note": 75,
+       "on": true,
+       "velocity": 0.089
+      }
+     ],
+     [
+      {
+       "t": 0.00154,
+       "note": 34,
+       "on": true,
+       "velocity": 0.649
+      },
+      {
+       "t": 0.24529,
+       "note": 34,
+       "on": false,
+       "velocity": 0.649
+      },
+      {
+       "t": 0.250931,
+       "note": 34,
+       "on": true,
+       "velocity": 0.644
+      },
+      {
+       "t": 0.494681,
+       "note": 34,
+       "on": false,
+       "velocity": 0.644
+      },
+      {
+       "t": 0.501009,
+       "note": 41,
+       "on": true,
+       "velocity": 0.705
+      },
+      {
+       "t": 0.963509,
+       "note": 41,
+       "on": false,
+       "velocity": 0.705
+      }
+     ],
+     [
+      {
+       "t": 0.063195,
+       "note": 72,
+       "on": true,
+       "velocity": 0.596
+      },
+      {
+       "t": 0.12257,
+       "note": 72,
+       "on": false,
+       "velocity": 0.596
+      },
+      {
+       "t": 0.125942,
+       "note": 74,
+       "on": true,
+       "velocity": 0.654
+      },
+      {
+       "t": 0.185317,
+       "note": 74,
+       "on": false,
+       "velocity": 0.654
+      },
+      {
+       "t": 0.188161,
+       "note": 69,
+       "on": true,
+       "velocity": 0.651
+      },
+      {
+       "t": 0.300661,
+       "note": 69,
+       "on": false,
+       "velocity": 0.651
+      },
+      {
+       "t": 0.312621,
+       "note": 70,
+       "on": true,
+       "velocity": 0.662
+      },
+      {
+       "t": 0.371996,
+       "note": 70,
+       "on": false,
+       "velocity": 0.662
+      },
+      {
+       "t": 0.377415,
+       "note": 73,
+       "on": true,
+       "velocity": 0.612
+      },
+      {
+       "t": 0.43679,
+       "note": 73,
+       "on": false,
+       "velocity": 0.612
+      },
+      {
+       "t": 0.438804,
+       "note": 67,
+       "on": true,
+       "velocity": 0.641
+      },
+      {
+       "t": 0.551304,
+       "note": 67,
+       "on": false,
+       "velocity": 0.641
+      },
+      {
+       "t": 0.56474,
+       "note": 72,
+       "on": true,
+       "velocity": 0.587
+      },
+      {
+       "t": 0.624115,
+       "note": 72,
+       "on": false,
+       "velocity": 0.587
+      },
+      {
+       "t": 0.626339,
+       "note": 74,
+       "on": true,
+       "velocity": 0.662
+      },
+      {
+       "t": 0.685714,
+       "note": 74,
+       "on": false,
+       "velocity": 0.662
+      },
+      {
+       "t": 0.708095,
+       "note": 76,
+       "on": true,
+       "velocity": 0.601
+      },
+      {
+       "t": 0.970595,
+       "note": 76,
+       "on": false,
+       "velocity": 0.601
+      }
+     ],
+     [
+      {
+       "t": 0.000939,
+       "note": 57,
+       "on": true,
+       "velocity": 0.525
+      },
+      {
+       "t": 0.232189,
+       "note": 57,
+       "on": false,
+       "velocity": 0.525
+      },
+      {
+       "t": 0.002314,
+       "note": 60,
+       "on": true,
+       "velocity": 0.5
+      },
+      {
+       "t": 0.233564,
+       "note": 60,
+       "on": false,
+       "velocity": 0.5
+      },
+      {
+       "t": 0.003689,
+       "note": 62,
+       "on": true,
+       "velocity": 0.52
+      },
+      {
+       "t": 0.234939,
+       "note": 62,
+       "on": false,
+       "velocity": 0.52
+      },
+      {
+       "t": 0.005064,
+       "note": 65,
+       "on": true,
+       "velocity": 0.493
+      },
+      {
+       "t": 0.236314,
+       "note": 65,
+       "on": false,
+       "velocity": 0.493
+      },
+      {
+       "t": 0.250575,
+       "note": 55,
+       "on": true,
+       "velocity": 0.552
+      },
+      {
+       "t": 0.481825,
+       "note": 55,
+       "on": false,
+       "velocity": 0.552
+      },
+      {
+       "t": 0.25195,
+       "note": 58,
+       "on": true,
+       "velocity": 0.589
+      },
+      {
+       "t": 0.4832,
+       "note": 58,
+       "on": false,
+       "velocity": 0.589
+      },
+      {
+       "t": 0.253325,
+       "note": 61,
+       "on": true,
+       "velocity": 0.517
+      },
+      {
+       "t": 0.484575,
+       "note": 61,
+       "on": false,
+       "velocity": 0.517
+      },
+      {
+       "t": 0.2547,
+       "note": 65,
+       "on": true,
+       "velocity": 0.541
+      },
+      {
+       "t": 0.48595,
+       "note": 65,
+       "on": false,
+       "velocity": 0.541
+      },
+      {
+       "t": 0.500775,
+       "note": 57,
+       "on": true,
+       "velocity": 0.59
+      },
+      {
+       "t": 0.957025,
+       "note": 57,
+       "on": false,
+       "velocity": 0.59
+      },
+      {
+       "t": 0.50215,
+       "note": 60,
+       "on": true,
+       "velocity": 0.58
+      },
+      {
+       "t": 0.9584,
+       "note": 60,
+       "on": false,
+       "velocity": 0.58
+      },
+      {
+       "t": 0.503525,
+       "note": 64,
+       "on": true,
+       "velocity": 0.586
+      },
+      {
+       "t": 0.959775,
+       "note": 64,
+       "on": false,
+       "velocity": 0.586
+      },
+      {
+       "t": 0.5049,
+       "note": 67,
+       "on": true,
+       "velocity": 0.583
+      },
+      {
+       "t": 0.96115,
+       "note": 67,
+       "on": false,
+       "velocity": 0.583
+      }
+     ],
+     [
+      {
+       "t": 0.0,
+       "note": 77,
+       "on": true,
+       "velocity": 0.618
+      },
+      {
+       "t": 0.24375,
+       "note": 77,
+       "on": false,
+       "velocity": 0.618
+      },
+      {
+       "t": 0.25,
+       "note": 77,
+       "on": true,
+       "velocity": 0.563
+      },
+      {
+       "t": 0.49375,
+       "note": 77,
+       "on": false,
+       "velocity": 0.563
+      },
+      {
+       "t": 0.5,
+       "note": 79,
+       "on": true,
+       "velocity": 0.578
+      },
+      {
+       "t": 0.74375,
+       "note": 79,
+       "on": false,
+       "velocity": 0.578
+      },
+      {
+       "t": 0.75,
+       "note": 79,
+       "on": true,
+       "velocity": 0.534
+      },
+      {
+       "t": 0.99375,
+       "note": 79,
+       "on": false,
+       "velocity": 0.534
+      }
+     ],
+     [],
+     [],
+     [
+      {
+       "t": 0.0,
+       "note": 58,
+       "on": true,
+       "velocity": 0.802
+      },
+      {
+       "t": 0.246875,
+       "note": 58,
+       "on": false,
+       "velocity": 0.802
+      },
+      {
+       "t": 0.25,
+       "note": 58,
+       "on": true,
+       "velocity": 0.713
+      },
+      {
+       "t": 0.496875,
+       "note": 58,
+       "on": false,
+       "velocity": 0.713
+      },
+      {
+       "t": 0.5,
+       "note": 53,
+       "on": true,
+       "velocity": 0.753
+      },
+      {
+       "t": 0.746875,
+       "note": 53,
+       "on": false,
+       "velocity": 0.753
+      },
+      {
+       "t": 0.75,
+       "note": 53,
+       "on": true,
+       "velocity": 0.789
+      },
+      {
+       "t": 0.996875,
+       "note": 53,
+       "on": false,
+       "velocity": 0.789
+      }
+     ]
+    ]
+   },
+   "sounds": [
+    {
+     "tone": "Drums",
+     "octave": 2,
+     "hold": false,
+     "decay": 0.42,
+     "cutoff": 0.42,
+     "resonance": 0,
+     "level": 0.62,
+     "pan": 0.5,
+     "echo": 0,
+     "reverb": 0.15
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0,
+     "pan": 0.5,
+     "muted": false,
+     "tone": "Round",
+     "octave": 2,
+     "hold": false,
+     "attack": 0.12,
+     "decay": 0.7,
+     "sustain": 0.55,
+     "release": 0.4,
+     "cutoff": 0.24,
+     "lfoPitch": 0,
+     "level": 0.86,
+     "echo": 0,
+     "reverb": 0.05
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0,
+     "pan": 0.46,
+     "muted": false,
+     "rate": 0.45,
+     "lfoPitch": 0.38,
+     "tone": "Piano",
+     "octave": 4,
+     "hold": false,
+     "attack": 0,
+     "decay": 0.92,
+     "sustain": 0,
+     "release": 0.62,
+     "cutoff": 0.55,
+     "level": 1.0,
+     "echo": 0.3,
+     "reverb": 0.5
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0.12,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0.25,
+     "pan": 0.54,
+     "muted": false,
+     "tone": "Glass",
+     "octave": 3,
+     "hold": false,
+     "attack": 0.12,
+     "decay": 0.82,
+     "sustain": 0.3,
+     "release": 0.55,
+     "cutoff": 0.4,
+     "rate": 0.45,
+     "lfoPitch": 0.42,
+     "level": 0.58,
+     "echo": 0.1,
+     "reverb": 0.4
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0.15,
+     "lfoFilter": 0.25,
+     "lfoPan": 0.3,
+     "pan": 0.5,
+     "muted": false,
+     "tone": "Reed",
+     "octave": 4,
+     "hold": false,
+     "attack": 0.75,
+     "decay": 0.6,
+     "sustain": 0.8,
+     "release": 0.72,
+     "cutoff": 0.34,
+     "rate": 0.3,
+     "lfoPitch": 0.3,
+     "level": 0.46,
+     "echo": 0.2,
+     "reverb": 0.8
+    },
+    {
+     "resonance": 0.05,
+     "bend": 0,
+     "noise": 0,
+     "lfoFilter": 0,
+     "lfoPan": 0,
+     "pan": 0.64,
+     "muted": false,
+     "rate": 0.45,
+     "lfoPitch": 0.38,
+     "tone": "Glass",
+     "octave": 5,
+     "hold": false,
+     "attack": 0.02,
+     "decay": 0.68,
+     "sustain": 0,
+     "release": 0.55,
+     "cutoff": 0.62,
+     "level": 0.78,
+     "echo": 0.55,
+     "reverb": 0.7
+    },
+    {
+     "tone": "Pipe",
+     "hold": false
+    },
+    {
+     "tone": "Fifth",
+     "octave": 3,
+     "hold": true,
+     "attack": 0.85,
+     "release": 0.85,
+     "cutoff": 0.45,
+     "bend": 0.56,
+     "noise": 0.7,
+     "rate": 0.52,
+     "lfoFilter": 1,
+     "lfoPitch": 0.41,
+     "lfoPan": 0.3,
+     "level": 0.43,
+     "echo": 0.6,
+     "reverb": 0.9
+    }
+   ]
+  }
+ ],
+ "song": [
+  0,
+  0,
+  1,
+  1,
+  2,
+  2,
+  3,
+  4,
+  4,
+  2,
+  3,
+  4,
+  4,
+  2,
+  1,
+  5
+ ],
+ "letter": 0
+}
