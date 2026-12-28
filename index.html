@@ -22,6 +22,8 @@ main>.panel{grid-column:1;grid-row:1}main>.keys{grid-column:1;grid-row:2}main>.s
 .lanes{height:196px}
 canvas{position:absolute;inset:0;width:100%;height:100%}
 #status{position:absolute;left:18px;bottom:14px;margin:0;color:var(--ink)}
+#beat{position:absolute;left:calc(50% + 50px);top:36px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ink)} /* the metronome, level with the middle of the tempo knob */
+#beat.on{background:var(--c4)}
 .corner{position:absolute;top:10px;right:10px;padding:6px 12px;border:1.5px solid var(--ink);border-radius:3px;background:transparent;font-size:13px}
 .corner[aria-pressed=true]{border-color:var(--c4);background:#f0501e73;color:#000;box-shadow:0 0 8px #f0501e88}
 .knobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -66,7 +68,7 @@ button:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
 .keys .sharp span{font-size:12px;letter-spacing:-.6px}
 .keys span{display:none}.drums .keys span{display:block}
 
-/* the master: tools, the stored sequences A to P, and 64 places in four lines of 16 */
+/* the master: tools, the loops A to P, and 64 places in four lines of 16 */
 .master{display:grid;gap:8px}
 .master div{display:grid;gap:4px}
 #masterTools{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -79,7 +81,7 @@ button:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
 .master button[aria-pressed=true],.master .live{border-color:var(--c4);background:#f0501e73;color:#000;box-shadow:0 0 8px #f0501e88}
 .master button:disabled{opacity:.45;cursor:default}
 
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.screens{order:-2;grid-template-rows:320px auto}main>.knobs{order:-1;grid-template-columns:repeat(4,minmax(0,1fr));grid-column:auto;grid-row:auto}main>.keys,main>.panel,main>.screens{grid-column:auto;grid-row:auto}}
+@media(max-width:1250px){.knob.tempo{grid-column:1/-1}main{grid-template-columns:minmax(0,1fr)}.screens{order:-2;grid-template-rows:320px auto}main>.knobs{order:-1;grid-template-columns:repeat(4,minmax(0,1fr));grid-column:auto;grid-row:auto}main>.keys,main>.panel,main>.screens{grid-column:auto;grid-row:auto}}
 @media(max-width:600px){
   body{padding:8px}main{padding:14px}
   .row{grid-template-columns:repeat(4,minmax(0,1fr))}.group{grid-column:1/-1}
@@ -116,6 +118,11 @@ button:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
         <button id="mute"><kbd data-code="KeyM">m</kbd>Mute</button>
         <button id="solo">Solo</button>
         <button id="clear">Clear</button></div>
+      <div class="group" id="quants" style="--n:5"><h2>Quantize while recording</h2></div>
+      <div class="group" style="--n:3"><h2>Recorded notes of this track</h2>
+        <button id="snap">Snap</button>
+        <button id="notesDown">Notes lower</button>
+        <button id="notesUp">Notes higher</button></div>
       <div class="group" id="parts" style="--n:3"><h2>Part of the loop</h2>
         <button id="partSize">4 steps</button>
         <button id="partLoop"><kbd data-code="KeyN">n</kbd>Loop</button>
@@ -132,11 +139,11 @@ button:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
     <div class="screen lanes"><canvas id="view" aria-hidden="true"></canvas></div>
     <div class="master">
       <div id="masterTools" role="group" aria-label="Master">
-        <button id="seqStore">Store loop</button>
-        <button id="seqOpen">Open</button>
+        <button id="seqNew">New loop</button>
+        <button id="seqCopy">Copy loop</button>
         <button id="songPlay">Play master</button>
         <button id="songClear">Clear master</button></div>
-      <div id="bank" role="group" aria-label="Stored sequences"></div>
+      <div id="bank" role="group" aria-label="Loops"></div>
       <div id="song" role="group" aria-label="Master line, 64 places"></div>
     </div>
   </div>
@@ -183,14 +190,14 @@ function strings(freq, velocity) {
 const DRUM = 0; // the first track is always the drum kit
 // [name, sound, octave, notes hold until pressed again, what differs from the starting values in PAGES]
 const TRACKS = [
-  ['Drums', 'Drums', 2, false, { decay: .5, cutoff: .7, resonance: 0, echo: .1, reverb: .2, level: .75 }],
-  ['Bass', 'Round', 1, false, { attack: .1, decay: .6, sustain: .6, release: .45, cutoff: .28, resonance: .2, bend: .3, lfoFilter: 0, lfoPitch: 0, lfoPan: 0, noise: 0, echo: 0, reverb: .1, level: .8 }],
-  ['Lead', 'Pulse', 3, false, { attack: .15, decay: .6, sustain: .6, release: .55, cutoff: .5, resonance: .25, bend: .2, rate: .9, lfoFilter: .05, lfoPitch: .35, lfoPan: 0, noise: 0, echo: .5, reverb: .35, pan: .58 }],
-  ['Chords', 'Bell', 3, false, { attack: .05, decay: .8, sustain: .2, release: .7, cutoff: .6, lfoFilter: .1, lfoPitch: .1, noise: 0, echo: .3, reverb: .5, pan: .42 }],
+  ['Drums', 'Drums', 2, false, { decay: .5, cutoff: .7, resonance: 0, echo: .1, reverb: 0, level: .45 }],
+  ['Bass', 'Round', 2, false, { attack: .1, sustain: .6, release: .45, cutoff: .28, resonance: .2, bend: .3, lfoFilter: 0, lfoPitch: 0, lfoPan: 0, noise: 0, echo: 0, reverb: .1 }],
+  ['Lead', 'Pulse', 3, false, { attack: .15, sustain: .6, release: .55, cutoff: .5, resonance: .25, bend: .2, rate: .9, lfoFilter: .05, lfoPitch: .35, lfoPan: 0, noise: 0, echo: .5, reverb: .35, pan: .58 }],
+  ['Chords', 'Pipe', 3, false, { attack: .05, decay: .8, sustain: .2, release: .7, cutoff: .23, resonance: .08, bend: .86, noise: .71, rate: .98, lfoFilter: .83, lfoPitch: .55, reverb: .5, pan: .42 }],
   ['Pad', 'Glass', 3, true, { attack: .8, release: .8 }],
-  ['Drone', 'Reed', 2, true, {}],
-  ['Grim', 'Crypt', 2, true, { lfoFilter: .6, reverb: .7 }],
-  ['Air', 'Wraith', 3, true, { attack: .85, release: .85, noise: .7, lfoPan: .8, echo: .6, reverb: .9, level: .6 }],
+  ['Drone', 'Glass', 3, false, { attack: 0, decay: .92, sustain: 0, release: .45, cutoff: .46, resonance: .62, bend: 1, noise: 0, rate: .27, lfoFilter: 0, lfoPitch: .49, level: 1 }],
+  ['Grim', 'Pipe', 4, false, { cutoff: .6, resonance: .64, noise: .48, lfoFilter: .6, echo: 1, reverb: 0, level: .3 }],
+  ['Air', 'Fifth', 3, true, { attack: .85, release: .85, bend: .56, noise: .7, rate: .52, lfoFilter: 1, lfoPitch: .41, lfoPan: .3, echo: .6, reverb: .9, level: .43 }],
 ];
 
 // one octave of drums from C: [name, pitch from, pitch to, length, level, noise filter, noise pitch, length, level]
@@ -208,7 +215,7 @@ const DRUMS = [
   ['Cymbal', 0, 0, 0, 0, 'highpass', 4800, 1.8, .35],
   ['High tom', 250, 140, .35, .8, 'lowpass', 1200, .04, .3],
 ];
-const MAX_VOICES = 32;
+const MAX_VOICES = 32, MAX_FADES = 12; // notes held, and notes still fading out
 // the four encoders on each page: [setting, name, starting value]; Master is shared, the others belong to a track
 const PAGES = {
   Env: [['attack', 'Attack', .72], ['decay', 'Decay', .6], ['sustain', 'Sustain', .8], ['release', 'Release', .72]],
@@ -230,9 +237,14 @@ const rateHz = x => .03 * 300 ** x;       // one turn in 33 s, up to 9 Hz
 const echoSeconds = x => .08 + x * .9;
 
 function createEngine(ctx, master, sounds) {
+  // what only the envelope and LFO move is worked out once per block, about 340 times a second, instead of for every sample:
+  // the same to the ear, and the difference between keeping up and falling behind with many notes
+  const slow = (...params) => params.forEach(p => { try { p.automationRate = 'k-rate'; } catch {} });
   const node = (type, props = {}) => {
     const n = ctx['create' + type]();
     for (const k in props) n[k] instanceof AudioParam ? n[k].value = props[k] : n[k] = props[k];
+    if (type === 'BiquadFilter') slow(n.frequency, n.detune, n.Q, n.gain);
+    if (type === 'Oscillator') slow(n.detune);
     return n;
   };
   const chain = (...nodes) => nodes.reduce((a, b) => (a.connect(b), b));
@@ -241,14 +253,17 @@ function createEngine(ctx, master, sounds) {
   const noise = ctx.createBuffer(1, rate * 4, rate);
   noise.getChannelData(0).forEach((_, i, d) => d[i] = Math.random() * 2 - 1);
 
-  // 7 s hall: noise that decays and gets darker with time
-  const hall = ctx.createBuffer(2, rate * 7, rate);
+  const hiss = node('BufferSource', { buffer: noise, loop: true }); hiss.start(); // one for the noise of all notes
+
+  // a hall: noise that decays and gets darker with time. It would take 7 s to die away; the last two, all but silent, are
+  // left out, because the reverb is the most expensive part of the sound
+  const hall = ctx.createBuffer(2, rate * 5, rate);
   for (let c = 0; c < 2; c++) {
     const d = hall.getChannelData(c);
     for (let i = 0, low = 0; i < d.length; i++) {
-      const t = i / d.length;
+      const t = i / (rate * 7);
       low += (Math.random() * 2 - 1 - low) * (.5 * (1 - t) ** 2 + .02);
-      d[i] = low * Math.min(1, t * 60) * (1 - t) ** 3;
+      d[i] = low * Math.min(1, t * 60, (d.length - i) / rate * 2) * (1 - t) ** 3;
     }
   }
 
@@ -288,6 +303,16 @@ function createEngine(ctx, master, sounds) {
     glide(v.filter.Q, p.resonance * 24);
     glide(v.bend.gain, p.bend * 5400);
     v.lfos.forEach((lfo, i) => glide(lfo.frequency, rateHz(p.rate) * v.pace[i]));
+    // a part is joined up the first time it is turned up; until then it costs nothing
+    const join = (name, wanted, connect) => { if (wanted > 0 && !v.joined.has(name)) { v.joined.add(name); connect(); } };
+    const [lfoA, lfoB] = v.lfos;
+    join('sweep', p.lfoFilter, () => chain(lfoA, v.sweep, v.filter.detune));
+    join('growl', p.lfoFilter * v.bites.length, () => { lfoA.connect(v.growl); v.bites.forEach(b => v.growl.connect(b.gain)); }); // the LFO makes the harshness come and go
+    join('drift', p.lfoPitch, () => { lfoB.connect(v.drift); v.pitched.forEach(o => v.drift.connect(o.detune)); });
+    join('wander', p.lfoPan, () => chain(lfoB, v.wander, v.pan.pan));
+    join('bend', p.bend, () => chain(v.shape, v.bend, v.filter.detune));
+    join('air', p.noise, () => { v.wind = node('BiquadFilter', { type: 'bandpass', frequency: v.freq * 4, Q: 12 }); chain(hiss, v.wind, v.air, v.amp); });
+    try { v.pan.pan.automationRate = p.rate > .6 ? 'a-rate' : 'k-rate'; } catch {} // only a fast LFO needs every sample
     glide(v.sweep.gain, p.lfoFilter * 1800);
     glide(v.growl.gain, p.lfoFilter * .8);
     glide(v.drift.gain, p.lfoPitch ** 2 * 60);
@@ -327,21 +352,17 @@ function createEngine(ctx, master, sounds) {
       sweep: node('Gain', { gain: 0 }), wander: node('Gain', { gain: 0 }),
       drift: node('Gain', { gain: 0 }), growl: node('Gain', { gain: 0 }), air: node('Gain', { gain: 0 }),
       shape: node('Gain', { gain: 0 }), bend: node('Gain', { gain: 0 }),
+      joined: new Set(), bites: [], pitched: [], // what tune() joins up when it is needed
     };
     // every note has its own LFO speed, so chords never repeat
     v.pace = [0, 0].map(() => .6 + Math.random());
     v.lfos = v.pace.map(x => node('Oscillator', { frequency: rateHz(p.rate) * x }));
-    const [lfoA, lfoB] = v.lfos;
-    chain(lfoA, v.sweep, v.filter.detune);
-    chain(lfoB, v.wander, v.pan.pan);
-    lfoB.connect(v.drift);
-    lfoA.connect(v.growl);
     const modulators = [];
     const struck = STRUCK.has(p.tone);
     const parts = struck ? strings(freq, velocity) : TONES[p.tone].map(([type, ratio, gain, modRatio, depth]) => ({ type, ratio, gain, modRatio, depth }));
     const oscs = parts.map(({ type, ratio, gain, modRatio, depth, detune, ring }) => {
       const o = node('Oscillator', { type, frequency: freq * ratio, detune: detune ?? Math.random() * 8 - 4 });
-      v.drift.connect(o.detune);
+      v.pitched.push(o);
       const level = node('Gain', { gain });
       if (ring) { // a quick first fall, then the long ring
         level.gain.setValueAtTime(gain, now);
@@ -351,10 +372,10 @@ function createEngine(ctx, master, sounds) {
       chain(o, level, v.filter);
       if (modRatio) {
         const m = node('Oscillator', { frequency: freq * modRatio }), bite = node('Gain');
-        v.growl.connect(bite.gain); // the LFO makes the harshness come and go
+        v.bites.push(bite);
         chain(m, bite, node('Gain', { gain: depth * freq * modRatio }), o.frequency);
         modulators.push(m);
-      }
+      } else slow(o.frequency);
       return o;
     });
     if (struck) { // the felt of the hammer knocking on the strings
@@ -364,20 +385,17 @@ function createEngine(ctx, master, sounds) {
       chain(knock, node('BiquadFilter', { type: 'bandpass', frequency: Math.min(5000, freq * 4), Q: .8 }), felt, v.amp);
       oscs.push(knock);
     }
-    const wind = node('BufferSource', { buffer: noise, loop: true });
-    chain(wind, node('BiquadFilter', { type: 'bandpass', frequency: freq * 4, Q: 12 }), v.air, v.amp);
     chain(v.filter, v.amp, v.pan, strips[n].input);
 
     // one ADSR curve opens the volume and, if wanted, the filter
     const steady = node('ConstantSource'), attack = time(p.attack);
     chain(steady, v.shape, node('Gain', { gain: .3 * velocity }), v.amp.gain);
-    chain(v.shape, v.bend, v.filter.detune);
     v.shape.gain.setTargetAtTime(1, now, attack / 3);
     v.shape.gain.setTargetAtTime(p.sustain, now + attack, time(p.decay) / 3);
 
-    v.sources = [steady, lfoA, lfoB, wind, ...oscs, ...modulators];
+    v.sources = [steady, ...v.lfos, ...oscs, ...modulators];
     v.sources.forEach(s => s.start(now));
-    wind.onended = () => { v.pan.disconnect(); live.delete(v); };
+    steady.onended = () => { v.pan.disconnect(); if (v.wind) hiss.disconnect(v.wind); live.delete(v); };
     voices.set(key, v); live.add(v); tune(v);
   }
   function off(key) {
@@ -387,7 +405,16 @@ function createEngine(ctx, master, sounds) {
     voices.delete(key);
     v.shape.gain.cancelScheduledValues(now);
     v.shape.gain.setTargetAtTime(0, now, fade / 4);
-    v.sources.forEach(s => s.stop(now + fade * 2));
+    v.shape.gain.setTargetAtTime(0, now + fade, fade / 20); // hardly audible by now: gone a little sooner, to leave room for other notes
+    v.sources.forEach(s => s.stop(now + fade * 1.25));
+    v.fading = true;
+    const fades = [...live].filter(x => x.fading && !x.cut); // oldest first
+    fades.slice(0, Math.max(0, fades.length - MAX_FADES)).forEach(x => {
+      x.cut = true;
+      x.shape.gain.cancelScheduledValues(now);
+      x.shape.gain.setTargetAtTime(0, now, .03);
+      x.sources.forEach(s => s.stop(now + .25));
+    });
   }
   function hit(note, velocity, when = ctx.currentTime) {
     const [name, from, to, length, level, type, hiss, hissLength, hissLevel] = DRUMS[note % 12];
@@ -459,6 +486,7 @@ function cueDrums() {
   if (ahead(cue, next) > .5) return; // a longer loop moved the target back; wait for it
   const [a, b] = bounds(DRUM), L = b - a, now = local(DRUM, pos);
   if (!silent(DRUM)) for (const e of stretch(DRUM, loop.tracks[DRUM], cue, next)) {
+    if (heard.delete(e)) continue;
     const wait = ((e.t - now) % L + L * 1.5) % L - .5 * L; // below zero if the timer was late
     engine.hit(e.note, e.velocity, engine.ctx.currentTime + Math.max(0, wait) * loop.seconds);
   }
@@ -478,15 +506,32 @@ function tick() {
 function fireNotes(from, to) {
   let changed = false;
   loop.tracks.forEach((events, n) => {
-    if (n !== DRUM && !silent(n)) for (const e of stretch(n, events, from, to)) { fire(n, e); changed = true; }
+    if (n !== DRUM && !silent(n)) for (const e of stretch(n, events, from, to)) if (!heard.delete(e)) { fire(n, e); changed = true; }
   });
   return changed;
 }
 const fire = (n, e) => e.on ? engine.on(`${n}:${e.note}`, e.note, n, e.velocity) : engine.off(`${n}:${e.note}`);
 setInterval(tick, 25);
 
+// Quantizing: a recorded note is moved to the nearest place on the grid and keeps its length. The grid is counted in steps, 0 is off.
+const QUANTS = { 'Quant off': 0, '1/4 step': 1 / 4, '1/3 step': 1 / 3, '1/2 step': 1 / 2, '1 step': 1 };
+let quant = 0;
+try { quant = Object.values(QUANTS).find(q => q === +localStorage.haldeQuant) ?? 0; } catch {}
+const onGrid = t => Math.round(t * STEPS / quant) * quant / STEPS;
+const moved = new Map(); // how far the start of a note was moved, for its end to follow
+const heard = new Set(); // notes moved a little ahead: you have just played them, so they are not played again this time round
 function write(note, on, velocity) {
-  loop.tracks[track].push({ t: local(track, pos), note, on, velocity });
+  const t = local(track, pos), [a, b] = bounds(track), L = b - a, wrap = x => (((x - a) % L) + L) % L, key = `${track}:${note}`;
+  const e = { t, note, on, velocity }, events = loop.tracks[track];
+  if (on) moved.delete(key);
+  if (on && quant) {
+    const to = onGrid(t);
+    moved.set(key, to - t);
+    e.t = a + wrap(to);
+    if (track === DRUM && events.some(x => x.note === note && Math.abs(x.t - e.t) < 1e-6)) return; // the same hit is already there
+    if (to >= t && wrap(e.t - local(track, track === DRUM ? cue : pos) + a) <= quant / STEPS / 2 + 1e-9) heard.add(e);
+  } else if (!on && moved.has(key)) e.t = a + wrap(t + moved.get(key));
+  events.push(e);
   save(); drawKeys();
 }
 function fade(prefix = '') { // voices are named "track:note", with L for live playing and S for a step being heard
@@ -494,7 +539,7 @@ function fade(prefix = '') { // voices are named "track:note", with L for live p
 }
 function play() {
   start();
-  pos = cue = 0; clock = engine.ctx.currentTime; playing = true;
+  pos = cue = 0; clock = engine.ctx.currentTime; playing = true; heard.clear();
   cueDrums();
   drawKeys();
 }
@@ -510,14 +555,20 @@ function stop() {
 // A sequence is { loop, sounds }: the notes, the tempo and how every track sounded.
 const SEQS = 16, PLACES = 64, letter = i => String.fromCharCode(65 + i);
 let bank = Array(SEQS).fill(null), song = Array(PLACES).fill(null); // each place holds the number of a sequence, or null
-let picked = null, storing = false; // the sequence a press on the line puts there; storing: the next one pressed takes the loop
-let opened = null, songCleared = null; // for undo
+let picked = 0; // the letter you are working on; a press on the line puts it there
+let songCleared = null; // for undo
 let draft = null, songAt = null, playingSeq = null, nextCue = 0; // draft: your own loop, put aside while the master plays
 const current = () => ({ loop, sounds: [...sounds] });
 function bring(seq) { // new sound objects, so notes still fading out keep the sound they had
   loop = seq.loop; seq.sounds.forEach((s, n) => sounds[n] = s);
   cleared.length = 0;
   engine?.update();
+}
+const hasNotes = seq => !!seq && seq.loop.tracks.some(t => t.length);
+function keep() { // your loop is kept under its letter by itself; one without notes only while the master line uses it
+  if (picked === null) return;
+  const mine = draft ?? current();
+  bank[picked] = hasNotes(mine) || song.includes(picked) ? structuredClone(mine) : null;
 }
 const following = (line, at) => { // the next filled place, round the end; empty places are skipped
   for (let k = 1; k <= line.length; k++) { const i = (at + k) % line.length; if (line[i] !== null) return i; }
@@ -571,7 +622,8 @@ function turnSong(now) { // over the end of a sequence into the next one
 }
 function playSong() {
   const first = following(song, PLACES - 1);
-  if (first === null) return say('Store a loop, then press places on the master line');
+  if (first === null) return say('Press places on the master line to put your loop there');
+  keep();
   start(); stop(); fade('S');
   stepping = false; chord.clear();
   draft = current(); nextCue = 0;
@@ -581,33 +633,39 @@ function playSong() {
   refresh(); drawKeys();
 }
 const busy = () => draft && (say('Stop the master first'), true); // what the master plays is a copy; edits belong in your own loop
-function pressSeq(i) {
-  if (storing || !bank[i]) { // an empty one always stores
-    if (busy()) return;
-    if (!loop.tracks.some(t => t.length)) return say('Record something first, then store it');
-    bank[i] = structuredClone(current());
-    storing = false; opened = null;
-    say(`Loop stored as ${letter(i)}. Press places on the master line to put it there`);
-  } else say(`Sequence ${letter(i)} chosen. Press places on the master line, or Open to edit it`);
-  if (picked !== i) opened = null;
+function openSeq(i, seq) { // go on working under letter i
+  const going = playing && !draft;
+  keep();
+  if (draft) draft = seq; // the master plays on; the loop is there when it stops
+  else { stop(); fade('S'); stepping = false; chord.clear(); bring(seq); stepAt = home(); }
   picked = i;
-  save(); drawKeys();
+  if (going && hasNotes(seq)) play();
+  save(); refresh(); drawKeys(); drawKnobs();
 }
-function pressPlace(i) { // puts the chosen sequence there; pressing it again empties the place
-  if (picked === null && song[i] === null) return say('Choose a stored sequence first');
-  song[i] = picked === null || song[i] === picked ? null : picked;
+const blank = () => { const { loop: l, sounds: s } = structuredClone(draft ?? current()); // no notes, but the same sounds and tempo to go on with
+  return { loop: { ...l, tracks: TRACKS.map(() => []), parts: newParts() }, sounds: s.map(x => ({ ...x, muted: false })) }; };
+function pressSeq(i) {
+  if (i === picked) return say(`You are working on loop ${letter(i)}`);
+  const old = bank[i];
+  openSeq(i, old ? structuredClone(old) : blank());
+  say(old ? `Loop ${letter(i)} opened` : `Loop ${letter(i)} is blank. Record something`);
+}
+function nextSeq(copy) { // the next free letter, with a blank loop or a copy of this one
+  if (!hasNotes(draft ?? current())) return say(`Loop ${letter(picked ?? 0)} is still blank`);
+  keep();
+  const i = following(bank.map(x => x ? null : 0), picked ?? SEQS - 1), from = letter(picked ?? 0);
+  if (i === null) return say(`All ${SEQS} letters are used`);
+  openSeq(i, copy ? structuredClone(draft ?? current()) : blank());
+  say(copy ? `Loop ${letter(i)} is a copy of ${from}` : `Loop ${from} is kept. ${letter(i)} is blank`);
+}
+function pressPlace(i) { // puts the loop you are working on there; pressing it again empties the place
+  const empty = picked === null || !hasNotes(draft ?? current());
+  if (empty && song[i] === null) return say('This loop is still blank. Record something or choose another letter');
+  song[i] = empty || song[i] === picked ? null : picked;
   songCleared = null;
+  keep();
   say(song[i] === null ? `Place ${i + 1} empty` : `${letter(song[i])} in place ${i + 1}`);
   save(); drawKeys();
-}
-function openSeq() { // the chosen sequence back on the tracks; press again to go back to the loop from before
-  if (busy() || picked === null) return;
-  const before = current(), next = opened ?? structuredClone(bank[picked]), undo = !!opened;
-  stop(); fade(); stepping = false; chord.clear();
-  bring(next);
-  opened = before; stepAt = home();
-  say(undo ? 'Back to the other loop' : `Sequence ${letter(picked)} opened. Store it again when you have changed it`);
-  save(); refresh(); drawKeys(); drawKnobs();
 }
 function clearSong() {
   if (song.some(x => x !== null)) { songCleared = song; song = Array(PLACES).fill(null); say('Master cleared'); }
@@ -617,9 +675,10 @@ function clearSong() {
 function drawMaster() {
   const filled = song.some(x => x !== null);
   seqEls.forEach((el, i) => {
-    el.classList.toggle('empty', !bank[i]);
+    const full = i === picked ? hasNotes(draft ?? current()) : !!bank[i];
+    el.classList.toggle('empty', !full);
     el.setAttribute('aria-pressed', i === picked);
-    el.setAttribute('aria-label', !bank[i] ? `Store the loop as ${letter(i)}` : `${storing ? 'Store over' : 'Choose'} sequence ${letter(i)}`);
+    el.setAttribute('aria-label', `Loop ${letter(i)}${full ? '' : ', blank'}`);
   });
   placeEls.forEach((el, i) => {
     const x = song[i];
@@ -628,11 +687,8 @@ function drawMaster() {
     el.classList.toggle('live', i === songAt);
     el.setAttribute('aria-label', `Place ${i + 1}: ${x === null ? 'empty' : letter(x)}`);
   });
-  $('seqStore').setAttribute('aria-pressed', storing);
   $('songPlay').setAttribute('aria-pressed', !!draft);
   label('songPlay', draft ? 'Stop master' : 'Play master');
-  label('seqOpen', opened ? 'Undo open' : 'Open');
-  $('seqOpen').disabled = picked === null;
   label('songClear', !filled && songCleared ? 'Undo clear' : 'Clear master');
   $('songClear').disabled = !filled && !songCleared;
 }
@@ -653,11 +709,15 @@ function choose(n) { // while recording, the recording moves to the new track
   if (on) record(true); else say(TRACKS[n][0]);
   save(); refresh(); drawKeys(); drawKnobs();
 }
+function resume(n) { // notes that are already under way come in where they are
+  const events = loop.tracks[n];
+  if (playing && n !== DRUM && !silent(n)) events.filter(e => e.on && ahead(e.t, local(n, pos)) < span(events, e)).forEach(e => fire(n, e));
+}
 function mute(n) {
-  const s = sounds[n], events = loop.tracks[n];
+  const s = sounds[n];
   s.muted = !s.muted;
   if (s.muted) { if (recording) record(false); fade(n + ':'); }
-  else if (playing && n !== DRUM && !silent(n)) { tick(); events.filter(e => e.on && ahead(e.t, local(n, pos)) < span(events, e)).forEach(e => fire(n, e)); }
+  else { tick(); resume(n); }
   save(); refresh(); drawKeys();
 }
 function clear(n) { // press again to bring the take back
@@ -716,7 +776,7 @@ const voiceKey = note => `${stepping ? 'S' : recording ? '' : 'L'}${track}:${not
 const say = text => $('status').textContent = text;
 
 function start() { // browsers only allow sound after a click or key press
-  if (!engine) { engine = createEngine(new AudioContext(), master, sounds); watch(engine); }
+  if (!engine) { engine = createEngine(new AudioContext({ latencyHint: .03 }), master, sounds); watch(engine); }
   if (engine.ctx.state !== 'running') engine.ctx.resume();
 }
 function press(id, note, velocity = .8) {
@@ -790,7 +850,7 @@ function useSlot(i) {
   }
   save(); drawKnobs(); refresh(); drawKeys();
 }
-const snapshot = () => ({ app: 'halde', version: 2, track, master, ...(draft ?? current()), library, bank, song });
+const snapshot = () => { keep(); return { app: 'halde', version: 2, track, master, ...(draft ?? current()), library, bank, song, letter: picked }; };
 let saving;
 const store = () => { clearTimeout(saving); try { localStorage.haldeSettings = JSON.stringify(snapshot()); } catch {} }; // storage may be blocked
 const save = () => { clearTimeout(saving); saving = setTimeout(store, 300); };
@@ -848,7 +908,7 @@ function readSettings(d) { // a file can hold anything: take only what fits
       const from = Number.isInteger(x.from) && TRACKS[x.from] ? x.from : 5, { muted, ...sound } = readSound(x.sound, from);
       return { name: typeof x.name === 'string' && x.name ? x.name.slice(0, 10) : 'Sound', from, sound };
     }) : null,
-    loop: readLoop(d.loop), bank, // files from before the master keep the stored sequences as they are
+    loop: readLoop(d.loop), letter: Number.isInteger(d.letter) && d.letter >= 0 && d.letter < SEQS ? d.letter : null, bank,
     song: bank && Array.from({ length: PLACES }, (_, i) => Number.isInteger(d.song?.[i]) && bank[d.song[i]] ? d.song[i] : null),
   };
 }
@@ -858,8 +918,13 @@ function apply(d) {
   sounds.forEach((s, n) => Object.assign(s, d.sounds[n]));
   loop = d.loop; track = d.track;
   if (d.library) library = d.library;
-  if (d.bank) { bank = d.bank; song = d.song; picked = null; }
-  storing = false; opened = songCleared = null;
+  bank = d.bank ?? Array(SEQS).fill(null); song = d.song ?? Array(PLACES).fill(null); // a file from before the master clears it too
+  picked = d.bank ? d.letter : 0;
+  if (picked === null) { // from before loops had letters of their own: the letter that holds this loop, else a free one
+    const mine = JSON.stringify(current()), i = bank.findIndex(x => x && JSON.stringify(x) === mine), free = bank.indexOf(null);
+    picked = i >= 0 ? i : free >= 0 ? free : null;
+  }
+  songCleared = null;
   stepAt = 0; stepping = false; cleared.length = 0;
   engine?.update(); drawKnobs(); refresh(); drawKeys();
 }
@@ -910,13 +975,8 @@ $('keep').onclick = () => {
 };
 const seqEls = addKeys($('bank'), Array.from({ length: SEQS }, (_, i) => letter(i)), pressSeq);
 const placeEls = addKeys($('song'), Array(PLACES).fill(''), pressPlace);
-$('seqStore').onclick = () => {
-  if (busy()) return;
-  storing = !storing;
-  say(storing ? 'Choose a letter for this loop' : 'Store off');
-  drawKeys();
-};
-$('seqOpen').onclick = openSeq;
+$('seqNew').onclick = () => nextSeq(false);
+$('seqCopy').onclick = () => nextSeq(true);
 $('songPlay').onclick = () => { if (draft) { stop(); say('Master stopped'); } else playSong(); };
 $('songClear').onclick = clearSong;
 const label = (id, text) => $(id).lastChild.textContent = text;
@@ -950,6 +1010,9 @@ function drawKeys() {
   const u = undoRepeat;
   label('repeat', u && u.n === track && loop.tracks[track] === u.after && u.after.length === u.count ? 'Undo' : 'Repeat');
   $('repeat').disabled = !full;
+  quantEls.forEach(el => press(el, QUANTS[el.textContent] === quant));
+  label('snap', quant && snapped()?.quant === quant ? 'Undo snap' : 'Snap');
+  for (const id of ['snap', 'notesDown', 'notesUp']) $(id).disabled = !full;
   drawTempo(); drawMaster();
   document.body.classList.toggle('drums', track === DRUM);
 }
@@ -990,10 +1053,7 @@ function setSolo(n) { // only track n is heard; null brings back all of them
   solo = n;
   TRACKS.forEach((_, i) => {
     if (silent(i) && !was[i]) fade(i + ':');
-    else if (!silent(i) && was[i] && playing && i !== DRUM) { // notes that are already under way come in where they are
-      const events = loop.tracks[i];
-      events.filter(e => e.on && ahead(e.t, local(i, pos)) < span(events, e)).forEach(e => fire(i, e));
-    }
+    else if (!silent(i) && was[i]) resume(i);
   });
   say(n === null ? 'All tracks' : `${TRACKS[n][0]} solo`);
   refresh(); drawKeys();
@@ -1052,6 +1112,51 @@ function repeatPart(n) {
   say(`${TRACKS[n][0]}: ${part.size} ${part.size === 1 ? 'step' : 'steps'} repeated ${STEPS / part.size} times. Press again to undo`);
   save(); drawKeys();
 }
+// everything recorded on this track onto the grid; press again to undo, or choose another grid and snap again
+let undoSnap = null; // { n, quant, before, after, count }
+const snapped = () => { const u = undoSnap; return u && u.n === track && loop.tracks[track] === u.after && u.after.length === u.count ? u : null; };
+function snapTrack() {
+  if (!quant) return say('Choose a quantize grid first');
+  const u = snapped(), events = u ? u.before : loop.tracks[track], back = u?.quant === quant;
+  tick(); [...held.keys()].forEach(release);
+  if (back) { loop.tracks[track] = u.before; undoSnap = null; }
+  else {
+    const starts = [];
+    for (const e of events) if (e.on) {
+      const t = onGrid(e.t) % 1, ends = events.filter(x => !x.on && x.note === e.note).map(x => ahead(e.t, x.t)).filter(d => d > 1e-6);
+      if (!starts.some(x => x.e.note === e.note && Math.abs(x.t - t) < 1e-6)) starts.push({ e, t, long: ends.length ? Math.min(...ends) : null });
+    }
+    const after = starts.flatMap(({ e, t, long }) => {
+      const on = { ...e, t };
+      if (long === null) return [on];
+      const gaps = starts.filter(x => x.e !== e && x.e.note === e.note).map(x => ahead(t, x.t)); // a note ends before the same one starts again
+      return [on, { t: (t + Math.min(long, ...gaps.map(d => d - .04 / STEPS))) % 1, note: e.note, on: false, velocity: e.velocity }];
+    });
+    loop.tracks[track] = after;
+    undoSnap = { n: track, quant, before: events, after, count: after.length };
+  }
+  fade(track + ':'); resume(track);
+  say(back ? 'Snap undone' : `${TRACKS[track][0]} snapped to ${Object.keys(QUANTS).find(k => QUANTS[k] === quant)}. Press again to undo`);
+  save(); refresh(); drawKeys();
+}
+function moveNotes(d) { // the recorded notes of this track by whole octaves; the keyboard stays where it is
+  tick(); [...held.keys()].forEach(release);
+  const events = loop.tracks[track];
+  if (events.some(e => e.note + d * 12 < 12 || e.note + d * 12 > 119)) return say(`These notes cannot go ${d < 0 ? 'lower' : 'higher'}`);
+  loop.tracks[track] = events.map(e => ({ ...e, note: e.note + d * 12 }));
+  heard.clear(); fade(track + ':'); resume(track);
+  say(`${TRACKS[track][0]}: recorded notes an octave ${d < 0 ? 'lower' : 'higher'}`);
+  save(); refresh(); drawKeys();
+}
+const quantEls = addKeys($('quants'), Object.keys(QUANTS), (_, name) => {
+  quant = QUANTS[name];
+  try { localStorage.haldeQuant = quant; } catch {} // storage may be blocked
+  say(quant ? `New notes land on every ${name}` : 'Notes stay where you play them');
+  drawKeys();
+});
+$('snap').onclick = () => busy() || snapTrack();
+$('notesDown').onclick = () => busy() || moveNotes(-1);
+$('notesUp').onclick = () => busy() || moveNotes(1);
 $('repeat').onclick = () => busy() || repeatPart(track);
 $('clear').onclick = () => busy() || clear(track);
 $('length').onclick = () => {
@@ -1092,7 +1197,7 @@ $('save').onclick = async () => {
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 10000);
     }
-    say('Settings saved');
+    say('Saved, with all loops and the master line');
   } catch { say('Not saved'); }
 };
 $('load').onclick = () => $('file').click();
@@ -1100,7 +1205,7 @@ $('file').onchange = async () => {
   const file = $('file').files[0];
   $('file').value = '';
   if (!file) return;
-  try { apply(readSettings(JSON.parse(await file.text()))); store(); say('Settings loaded'); }
+  try { apply(readSettings(JSON.parse(await file.text()))); store(); say(song.some(x => x !== null) ? 'Loaded, with its master line' : 'Loaded. Its master line is empty'); }
   catch { say('This is not a settings file for this synth'); }
 };
 $('midi').onclick = async () => {
@@ -1167,7 +1272,7 @@ const BPM = [30, 240], bpmOf = () => Math.round(STEPS * 60 / loop.seconds);
 const tempoEl = (() => {
   const el = document.createElement('label');
   el.className = 'knob tempo';
-  el.innerHTML = `<input type="range" min="${BPM[0]}" max="${BPM[1]}" step="1"><i></i><span>Tempo</span><output></output>`;
+  el.innerHTML = `<input type="range" min="${BPM[0]}" max="${BPM[1]}" step="1"><i></i><span>Tempo</span><output></output><b id="beat" aria-hidden="true"></b>`;
   const input = el.firstChild;
   const set = bpm => {
     bpm = Math.round(Math.min(BPM[1], Math.max(BPM[0], bpm)));
@@ -1530,7 +1635,7 @@ function drawDesk(w, h, now) {
   const since = n => { const k = last(n); return k ? T - k.at : 99; };
   const pulse = n => { const k = last(n); return k ? Math.exp(-(T - k.at) / .18) * (k.v ?? .8) : 0; };
   const ink = n => n === track ? LINE : GREY, dim = n => silent(n) ? .35 : 1;
-  const { ring, line, cyl, hull, dashed, box, shadow } = drawingTools(P);
+  const { ring, line, cyl, hull, dashed, shadow, tube } = drawingTools(P);
 
   // the room: a carpet on the floor, the table standing on it; what the table top hides is dashed
   const FLOOR = -.62, rug = (x, z, s = 1) => { const t = .52, co = Math.cos(t), si = Math.sin(t); return [(x * co - z * si) * s + .35, FLOOR, (x * si + z * co) * s + .2]; }; // laid down crooked, off to one side
@@ -1549,15 +1654,18 @@ function drawDesk(w, h, now) {
     if (!hidden) line([[x - s, FLOOR, z + s], [x + s, FLOOR, z + s], [x + s, FLOOR, z - s]], LINE, .55, 1.1);
     g.setLineDash([]);
   };
-  { // a second stool, knocked over behind the table, lying on its side
-    const O = [-2.05, FLOOR, -.55], f = .55, A = [Math.cos(f), 0, Math.sin(f)], S = [-Math.sin(f), 0, Math.cos(f)];
-    const W = (lx, ly, lz) => [O[0] + A[0] * ly + S[0] * lx, O[1] + lz + .26, O[2] + A[2] * ly + S[2] * lx]; // its own up runs along the floor
-    const disc = (ly, r) => around(28, t => W(Math.cos(t) * r, ly, Math.sin(t) * r));
-    for (let i = 0; i < 4; i++) { const t = i * Math.PI / 2 + .4; line([W(Math.cos(t) * .17, .36, Math.sin(t) * .17), W(Math.cos(t) * .27, 0, Math.sin(t) * .27)], LINE, .5, 1.4); }
-    path3(P, disc(.16, .245), true); shine(LINE, .35, 1);
-    hull([...disc(.36, .26), ...disc(.42, .26)]); shine(LINE, .5, 1.2);
-    path3(P, disc(.42, .26), true); shine(LINE, .5, 1.2);
-  }
+  const stool = (x, z) => { // a round stool on the carpet
+    const top = -.2, seat = .26, legs = [0, 1, 2, 3].map(i => i * Math.PI / 2 + Math.PI / 4);
+    for (const t of legs) { // the back leg as a hidden line
+      const pts = [[x + Math.cos(t) * .17, top - .06, z + Math.sin(t) * .17], [x + Math.cos(t) * .27, FLOOR, z + Math.sin(t) * .27]];
+      (Math.cos(t - Math.PI / 4) < -.5 ? dashed : line)(pts, LINE, .6, 1.4);
+    }
+    ring(x, FLOOR + .16, z, .245, -Math.PI / 4, Math.PI * 3 / 4); shine(LINE, .45, 1); // the foot ring, its near half
+    hull([...around(24, t => [x + Math.cos(t) * seat, top, z + Math.sin(t) * seat]), ...around(24, t => [x + Math.cos(t) * seat, top - .06, z + Math.sin(t) * seat])]);
+    cyl(x, z, seat, top - .06, top, LINE, .6);
+  };
+  // two stools, each in the middle of its side of the table and equally far from it: this one at the end, behind the table top
+  stool(-1.86, 0);
   leg(1.38, -.84, false); leg(-1.38, .84, false); leg(1.38, .84, false);
   line([[1.38, -.2, -.84], [1.38, -.2, .84], [-1.38, -.2, .84]], LINE, .25, 1); // the rail under the top
 
@@ -1591,14 +1699,21 @@ function drawDesk(w, h, now) {
     if (glow > .05) { g.fillStyle = HOT; g.globalAlpha = (.25 + glow * .6) * a; g.shadowColor = HOT; g.shadowBlur = 6 + glow * 14; g.fill(); g.shadowBlur = 0; }
     shine(glow > .05 ? HOT : c, a, 1.2);
   }
-  { // 3 Chords: a stack of books, the more notes in the chord the more books lift
-    const n = 3, c = ink(n), a = dim(n), p = pulse(n), held = sounding[n];
-    let y = 0;
-    [[.56, .38, .08, .1], [.5, .34, .07, -.18], [.44, .3, .06, .3]].forEach(([bw, bd, bh, ang], j) => {
-      const lift = j ? p * .09 * j + (held > j ? .02 * j : 0) : 0;
-      box(-.98, y + lift, -.5, bw, bh, bd, ang, held > j || p > .3 ? HOT : c, a);
-      y += bh + lift;
-    });
+  { // 3 Chords: a cigarette in an ashtray. It always smokes a little; every chord makes it glow, and each note adds a wisp
+    const n = 3, c = ink(n), a = dim(n), p = pulse(n), held = sounding[n], x = -.98, z = -.42, r = .25, lit = Math.min(1, p + (held ? .5 : 0));
+    hull([...around(24, t => [x + Math.cos(t) * r * .86, 0, z + Math.sin(t) * r * .86]), ...around(24, t => [x + Math.cos(t) * r, .1, z + Math.sin(t) * r])]); shine(c, a, 1.3);
+    ring(x, .1, z, r); shine(c, a, 1.3);
+    ring(x, .1, z, r * .8); g.fillStyle = LINE; g.globalAlpha = .07 * a; g.fill(); shine(c, a * .8, 1.1);
+    for (const [dx, dz] of [[-.06, .04], [-.1, -.03], [-.02, .09]]) { const [px, py, f] = P(x + dx, .05, z + dz); g.beginPath(); g.ellipse(px, py, f * .022, f * .012, .4, 0, 7); g.fillStyle = c; g.globalAlpha = .35 * a; g.fill(); } // ash
+    const at = t => [x - .03 + t * .4, .1 + t * .055, z - .02 + t * .06], [ex, ey, f] = P(...at(0)); // lying over the rim, the glowing end inside
+    tube([at(.04), at(1)], .024, c, a);
+    line([at(.72), at(1)], c, a * .55, .036 * f); // the filter
+    g.beginPath(); g.arc(ex, ey, f * (.026 + lit * .008), 0, 7); g.fillStyle = HOT; g.globalAlpha = (.55 + lit * .45) * a; g.shadowColor = HOT; g.shadowBlur = 4 + lit * 14; g.fill(); g.shadowBlur = 0;
+    const from = at(0), S = Math.SQRT1_2, t0 = still ? 0 : now;
+    for (let i = 0; i < 2 + Math.min(4, held); i++) { // the smoke: straight at first, then curling, wider and fainter as it rises
+      const tall = .75 + lit * .2 - i * .06, wisp = u => { const d = (Math.sin(u * 7 - t0 * 1.5 + i * 1.9) * .06 + Math.sin(u * 13 - t0 * 2.3 + i) * .025) * u * (1 + lit * .5) + (i - 1) * .035 * u; return [from[0] + d * S, from[1] + .02 + u * tall, from[2] - d * S]; };
+      for (let k = 0; k < 12; k++) line(along(3, t => wisp((k + t) / 12)), held ? HOT : c, a * (.3 + lit * .4) * (1 - k / 12), 1.2);
+    }
   }
   { // 1 Bass: a mug, rings running across the coffee with every note
     const n = 1, c = ink(n), a = dim(n), x = 1.08, z = .42, r = .14, s = since(n), k = last(n);
@@ -1691,16 +1806,7 @@ function drawDesk(w, h, now) {
     line([nose, l, keel, r, nose], held || p > .1 ? HOT : c, a, 1.3);
     line([nose, keel], c, a, 1);
   }
-  { // a round stool beside the table, standing on the carpet
-    const x = -.25, z = 1.32, top = -.2, seat = .26, legs = [0, 1, 2, 3].map(i => i * Math.PI / 2 + Math.PI / 4);
-    for (const t of legs) { // the back leg as a hidden line
-      const pts = [[x + Math.cos(t) * .17, top - .06, z + Math.sin(t) * .17], [x + Math.cos(t) * .27, FLOOR, z + Math.sin(t) * .27]];
-      (Math.cos(t - Math.PI / 4) < -.5 ? dashed : line)(pts, LINE, .6, 1.4);
-    }
-    ring(x, FLOOR + .16, z, .245, -Math.PI / 4, Math.PI * 3 / 4); shine(LINE, .45, 1); // the foot ring, its near half
-    hull([...around(24, t => [x + Math.cos(t) * seat, top, z + Math.sin(t) * seat]), ...around(24, t => [x + Math.cos(t) * seat, top - .06, z + Math.sin(t) * seat])]);
-    cyl(x, z, seat, top - .06, top, LINE, .6);
-  }
+  stool(0, 1.31); // and this one at the long side, in front
 }
 
 // eight lanes close together, the loop running left to right: the chosen track white, the others grey
@@ -1730,7 +1836,8 @@ function drawTracks(w, h) {
       const y = middle + (n === DRUM ? 0 : (.5 - (e.note % 12) / 11) * lane * .34); // keeps the notes of a chord apart
       const r = lane * (n === DRUM ? .28 : .26 - .1 * Math.max(0, Math.min(1, (e.note - 24) / 72))); // low notes are big, high notes small
       let part = n === DRUM ? 0 : span(events, e);
-      if (part === 1 && recording && n === track) part = Math.max(.002, since); // still being played
+      if (heard.has(e)) part = Math.min(part, .002);
+      else if (part === 1 && recording && n === track) part = Math.max(.002, since); // still being played
       const sounding = playing && !silent(n) && (n === DRUM ? since * loop.seconds < .2 : since <= part), end = e.t + part;
       g.fillStyle = g.strokeStyle = sounding ? HOT : ink;
       if (part) for (const [a, b] of end > 1 ? [[e.t, 1], [0, end - 1]] : [[e.t, end]]) g.fillRect(X(a), y - 1, X(b) - X(a), 2); // how long it lasts
@@ -1749,7 +1856,17 @@ function fit(cv) { // the canvas as sharp as the screen
   g.clearRect(0, 0, w, h);
   return [w, h, dpr];
 }
+// the metronome: orange or empty, on for half of every beat, longer on the first of four; it goes on at the tempo while nothing plays
+const metro = { at: 0, last: 0 };
+function drawBeat(now) {
+  const beats = STEPS / loop.seconds; // a second
+  metro.at = playing ? pos * STEPS : (metro.at + Math.min(.1, Math.max(0, now - metro.last)) * beats) % STEPS;
+  metro.last = now;
+  const beat = Math.floor(metro.at + 1e-6);
+  $('beat').classList.toggle('on', metro.at - beat < (beat % 4 ? .5 : .75));
+}
 function draw(now) {
+  drawBeat(now / 1000);
   engine?.analyser.getByteTimeDomainData(wave);
   if (frame++ % 2 === 0) { const next = history.pop(); for (let i = 0; i < 48; i++) next[i] = (wave[i * 21] - 128) / 128; history.unshift(next); }
   let [w, h, dpr] = fit($('stage'));
@@ -1804,13 +1921,106 @@ async function test() {
   say(`${loopOk && songOk && fileOk && drumsOk && envelopeOk && soundOk ? 'PASS' : 'FAIL'} loop ${loopOk}, master ${songOk}, file ${fileOk}, drums ${drumsOk}, envelope ${[early, top, rest].map(x => x.toFixed(3))}, peak ${loud.toFixed(3)}, tail ${tail.toFixed(5)}`);
 }
 
+// ---------- the song it opens with when nothing is saved: a slow lofi piece, 72 BPM ----------
+// The piano asks a question of three notes; the loops turn it over, answer it and in the end leave it open.
+const DEFAULT = (() => {
+  // every track is one row of numbers, four for each note: where (in 100000ths of the loop), which, how hard (of 1000), how long (0 for drums)
+  const LOOPS = [
+    [ // A: the question, almost alone
+      [32318,75,69,0,4819,75,67,0,5788,75,34,0,43278,75,54,0,54994,75,113,0,12355,75,93,0,58183,75,88,0,39589,75,35,0,85675,87,72,0,53960,87,86,0,68064,75,88,0,63764,87,40,0,71069,75,92,0,49542,87,108,0,46467,87,66,0,24793,75,100,0,24361,87,83,0,87339,87,59,0,97821,75,81,0,16463,87,45,0,48798,75,126,0,7747,87,64,0,34948,87,88,0,45529,75,124,0,47315,75,36,0,70009,87,58,0], // Drums
+      [], // Bass
+      [6346,72,710,5938,12506,74,680,5938,18792,69,633,16250,56265,72,724,5937,62532,74,651,5938,68848,77,738,21875], // Lead
+      [20,57,582,23125,158,60,594,23125,295,64,634,23125,433,67,626,23125,25216,57,561,23125,25354,60,578,23125,25491,64,571,23125,25628,65,634,23125,50239,57,546,23125,50377,60,549,23125,50514,62,556,23125,50652,65,556,23125,75121,58,599,23125,75259,62,560,23125,75396,65,528,23125,75534,67,578,23125], // Chords
+      [0,79,596,24375,25000,77,611,24375,50000,77,602,24375,75000,79,534,24375], // Pad
+      [], // Drone
+      [], // Grim
+      [0,53,829,24688,25000,62,832,24688,50000,58,768,24687,75000,60,805,24687], // Air
+    ],
+    [ // B: beat and bass come in, bells reply
+      [6212,75,128,0,43975,75,64,0,5247,75,87,0,53555,87,91,0,7018,75,91,0,14825,87,126,0,60108,87,42,0,84724,87,78,0,31123,75,40,0,34195,87,78,0,69067,75,51,0,95012,87,45,0,54209,75,106,0,29749,75,100,0,26059,87,121,0,35498,75,83,0,77750,87,94,0,61200,75,111,0,81670,75,50,0,49180,75,129,0,78853,87,56,0,69114,87,75,0,93515,87,126,0,36391,75,40,0,46914,87,50,0,62282,75,78,0,122,36,624,0,15641,36,599,0,25171,36,621,0,40766,36,566,0,50034,36,622,0,65687,36,624,0,75182,36,551,0,90700,36,650,0,6386,39,255,0,18774,39,254,0,31420,39,313,0,43777,39,314,0,56434,39,299,0,68816,39,289,0,81275,39,241,0,93932,39,298,0], // Drums
+      [66,41,800,13750,15679,41,791,5000,21978,40,692,2812,25032,38,704,13750,40655,45,748,5000,46907,36,723,2813,50016,34,797,13750,65669,41,729,5000,71948,34,796,2813,75053,36,798,13750,90688,43,740,5000,96940,39,663,2812], // Bass
+      [81360,70,641,5937,87501,72,728,5938,93793,67,682,5625], // Lead
+      [181,57,595,14375,319,60,567,14375,456,64,590,14375,594,67,595,14375,15821,60,541,8125,15959,64,595,8125,16096,67,558,8125,25069,57,621,14375,25207,60,589,14375,25344,64,595,14375,25482,65,619,14375,40853,60,581,8125,40991,64,602,8125,41128,65,589,8125,50128,57,611,14375,50265,60,582,14375,50403,62,592,14375,50540,65,585,14375,65860,60,612,8125,65998,62,633,8125,66135,65,641,8125,75065,58,595,14375,75202,62,641,14375,75340,65,629,14375,75477,67,544,14375,90655,62,581,8125,90793,65,537,8125,90930,67,557,8125], // Chords
+      [], // Pad
+      [12518,84,507,3125,16571,81,530,3125,37539,84,512,3125,41540,77,454,3125,62721,81,537,3125,66430,77,535,3125,91475,79,489,3125], // Drone
+      [], // Grim
+      [0,53,837,24688,25000,62,773,24688,50000,58,758,24687,75000,60,755,24687], // Air
+    ],
+    [ // C: the question grows into a melody
+      [72071,75,64,0,45775,75,68,0,51640,87,81,0,6416,75,127,0,10457,87,57,0,90409,75,57,0,12930,87,115,0,67462,87,71,0,53553,87,100,0,8928,75,110,0,18298,75,57,0,1680,75,110,0,8358,75,37,0,86105,87,31,0,99232,87,123,0,26732,75,34,0,70812,75,127,0,26137,75,50,0,31137,87,83,0,20546,87,80,0,17754,87,110,0,99251,75,32,0,73161,75,81,0,24519,87,41,0,81728,87,96,0,54481,87,127,0,58,36,519,0,15668,36,516,0,25165,36,611,0,40651,36,658,0,50184,36,631,0,65628,36,593,0,75165,36,558,0,90635,36,600,0,6321,39,286,0,18932,39,294,0,31380,39,244,0,43785,39,264,0,56251,39,273,0,68812,39,329,0,81311,39,243,0,93915,39,260,0,3909,41,117,0,10141,41,115,0,16498,41,114,0,22770,41,108,0,29028,41,110,0,35235,41,119,0,41431,41,129,0,47641,41,141,0,54035,41,110,0,60292,41,135,0,66487,41,134,0,72760,41,123,0,78928,41,128,0,85152,41,136,0,91509,41,124,0,97706,41,131,0], // Drums
+      [63,41,796,13750,15719,41,745,5000,21977,40,662,2813,25086,38,780,13750,40714,45,803,5000,46955,36,673,2812,50005,34,756,13750,65745,41,716,5000,71931,34,668,2812,75002,36,740,13750,90656,43,700,5000,96932,39,671,2813], // Bass
+      [6483,72,816,5938,12523,74,759,5937,18936,69,750,16250,35202,72,808,2500,37559,74,794,5938,43808,77,777,10625,56365,74,808,5937,62519,72,818,5938,68822,69,685,10625,81408,70,708,5938,87650,72,728,5937,93913,67,784,5625], // Lead
+      [155,57,544,14375,293,60,586,14375,430,64,586,14375,568,67,645,14375,15650,60,554,8125,15787,64,587,8125,15925,67,613,8125,25071,57,584,14375,25209,60,620,14375,25346,64,647,14375,25484,65,594,14375,40703,60,538,8125,40840,64,585,8125,40978,65,563,8125,50019,57,589,14375,50157,60,647,14375,50294,62,647,14375,50432,65,574,14375,65854,60,640,8125,65992,62,537,8125,66129,65,539,8125,75187,58,559,14375,75324,62,571,14375,75462,65,600,14375,75599,67,604,14375,90695,62,542,8125,90832,65,572,8125,90970,67,588,8125], // Chords
+      [0,79,575,24375,25000,77,642,24375,50000,77,577,24375,75000,79,578,24375], // Pad
+      [28969,81,452,3125,53958,84,472,3125,78960,82,480,3125], // Drone
+      [], // Grim
+      [0,53,735,24688,25000,62,822,24688,50000,58,714,24687,75000,60,843,24687], // Air
+    ],
+    [ // D: no beat, the question upside down
+      [7625,87,106,0,85255,87,40,0,83301,87,93,0,14862,87,74,0,31497,87,109,0,42689,75,111,0,62963,75,102,0,4938,87,75,0,75116,87,79,0,91008,75,47,0,41404,87,60,0,73755,87,71,0,23819,87,86,0,39358,75,94,0,7502,87,85,0,45208,87,130,0,44906,75,85,0,24360,75,64,0,9091,75,67,0,80774,75,119,0,74816,87,68,0,74435,75,68,0,33753,75,80,0,57313,87,43,0,50239,75,39,0,89500,87,70,0], // Drums
+      [56,34,803,13750,25106,33,791,13750,50003,43,665,13750,75089,45,794,13750], // Bass
+      [6368,69,699,5938,12500,67,671,5938,18982,72,732,11250,31464,67,752,5938,37562,64,631,5938,43789,71,689,11250,56420,70,748,5938,62680,69,707,5937,68941,74,680,11250,81388,73,622,5937,87696,70,648,5938,93980,76,707,5938], // Lead
+      [76,57,543,23125,213,62,558,23125,351,65,604,23125,488,69,612,23125,25028,55,536,23125,25166,60,591,23125,25303,64,598,23125,25440,67,575,23125,50056,58,600,23125,50193,62,529,23125,50331,65,564,23125,50468,69,583,23125,75240,58,605,23125,75377,61,634,23125,75515,64,585,23125,75652,67,556,23125], // Chords
+      [0,81,643,24375,25000,79,565,24375,50000,81,588,24375,75000,79,578,24375], // Pad
+      [], // Drone
+      [], // Grim
+      [0,58,811,24688,25000,57,740,24688,50000,55,758,24687,75000,57,813,24687], // Air
+    ],
+    [ // E: the answer
+      [19768,87,104,0,50387,75,80,0,20001,75,53,0,22100,87,41,0,62235,75,120,0,48408,75,125,0,14609,87,35,0,2358,75,72,0,70844,75,69,0,89637,87,103,0,99554,75,63,0,18514,87,33,0,66310,87,114,0,98301,87,47,0,286,87,38,0,41934,75,86,0,75729,87,66,0,81993,87,39,0,70385,75,67,0,91767,75,62,0,73584,87,33,0,40998,87,34,0,3479,75,110,0,6188,75,105,0,89676,87,66,0,33430,75,56,0,134,36,537,0,15677,36,481,0,25142,36,645,0,40744,36,650,0,50004,36,522,0,65714,36,652,0,75179,36,550,0,90672,36,557,0,6342,39,324,0,18784,39,312,0,31389,39,314,0,43895,39,295,0,56312,39,269,0,68818,39,310,0,81265,39,258,0,93891,39,262,0,3887,41,105,0,10229,41,117,0,16559,41,138,0,22810,41,114,0,28891,41,108,0,35218,41,132,0,41459,41,113,0,47703,41,128,0,54001,41,133,0,60284,41,130,0,66398,41,137,0,72680,41,126,0,78945,41,133,0,85162,41,114,0,91421,41,110,0,97791,41,127,0], // Drums
+      [41,38,719,13750,15749,45,736,5000,21904,36,781,2812,25082,34,809,13750,40638,41,731,5000,46977,41,786,2812,50114,43,666,13750,65662,43,678,5000,71899,38,806,2812,75073,36,800,13750,90672,43,790,5000,96931,36,699,2812], // Bass
+      [194,77,897,14375,15651,76,840,2813,18905,74,776,10625,31342,72,763,5938,37551,74,783,5938,43900,69,848,8125,53176,70,741,5938,59457,74,853,5938,65671,77,791,8750,75051,76,872,11875,87637,74,750,5938,93775,72,805,5938], // Lead
+      [138,57,605,14375,275,60,539,14375,412,64,548,14375,550,65,611,14375,15727,60,562,8125,15865,64,565,8125,16002,65,642,8125,25078,57,596,14375,25216,60,571,14375,25353,62,578,14375,25491,65,632,14375,40874,60,572,8125,41012,62,552,8125,41149,65,615,8125,50051,58,529,14375,50188,62,636,14375,50326,65,579,14375,50463,69,626,14375,65727,62,634,8125,65864,65,583,8125,66002,69,548,8125,75004,58,594,14375,75141,62,605,14375,75279,64,637,14375,75416,69,539,14375,90780,62,573,8125,90918,64,589,8125,91056,69,546,8125], // Chords
+      [0,77,591,24375,25000,77,541,24375,50000,81,625,24375,75000,81,552,24375], // Pad
+      [28907,81,534,3125,50244,86,488,3125,72638,82,533,3125,85222,81,530,3125], // Drone
+      [], // Grim
+      [0,62,836,24688,25000,58,830,24688,50000,55,769,24687,75000,60,837,24687], // Air
+    ],
+    [ // F: an ending left open
+      [18260,75,34,0,93667,75,68,0,12281,75,127,0,81402,75,34,0,56122,75,97,0,32355,87,90,0,54895,87,95,0,30760,75,73,0,65752,87,80,0,17841,75,92,0,48852,75,75,0,61734,87,114,0,80891,87,41,0,12820,87,67,0,80068,75,34,0,13001,87,108,0,51046,75,105,0,89308,75,33,0,6625,75,49,0,97976,87,59,0,80937,75,99,0,71964,75,37,0,35020,87,46,0,89474,87,121,0,45549,87,80,0,91807,75,89,0], // Drums
+      [154,34,649,24375,25093,34,644,24375,50101,41,705,46250], // Bass
+      [6320,72,596,5938,12594,74,654,5938,18816,69,651,11250,31262,70,662,5938,37742,73,612,5938,43880,67,641,11250,56474,72,587,5937,62634,74,662,5938,70810,76,601,26250], // Lead
+      [94,57,525,23125,231,60,500,23125,369,62,520,23125,506,65,493,23125,25058,55,552,23125,25195,58,589,23125,25333,61,517,23125,25470,65,541,23125,50078,57,590,45625,50215,60,580,45625,50352,64,586,45625,50490,67,583,45625], // Chords
+      [0,77,618,24375,25000,77,563,24375,50000,79,578,24375,75000,79,534,24375], // Pad
+      [], // Drone
+      [], // Grim
+      [0,58,802,24688,25000,58,713,24688,50000,53,753,24687,75000,53,789,24687], // Air
+    ],
+  ];
+  const sounds = [
+    { tone: 'Drums', octave: 2, hold: false, decay: 0.42, cutoff: 0.42, resonance: 0, level: 0.62, pan: 0.5, echo: 0, reverb: 0.15 },
+    { resonance: 0.05, bend: 0, noise: 0, lfoFilter: 0, lfoPan: 0, pan: 0.5, tone: 'Round', octave: 2, hold: false, attack: 0.12, decay: 0.7, sustain: 0.55, release: 0.4, cutoff: 0.24, lfoPitch: 0, level: 0.86, echo: 0, reverb: 0.05 },
+    { resonance: 0.05, bend: 0, noise: 0, lfoFilter: 0, lfoPan: 0, pan: 0.46, rate: 0.45, lfoPitch: 0.38, tone: 'Piano', octave: 4, hold: false, attack: 0, decay: 0.92, sustain: 0, release: 0.62, cutoff: 0.55, level: 1.0, echo: 0.3, reverb: 0.5 },
+    { resonance: 0.05, bend: 0.12, noise: 0, lfoFilter: 0, lfoPan: 0.25, pan: 0.54, tone: 'Glass', octave: 3, hold: false, attack: 0.12, decay: 0.82, sustain: 0.3, release: 0.55, cutoff: 0.4, rate: 0.45, lfoPitch: 0.42, level: 0.58, echo: 0.1, reverb: 0.4 },
+    { resonance: 0.05, bend: 0, noise: 0.15, lfoFilter: 0.25, lfoPan: 0.3, pan: 0.5, tone: 'Reed', octave: 4, hold: false, attack: 0.75, decay: 0.6, sustain: 0.8, release: 0.72, cutoff: 0.34, rate: 0.3, lfoPitch: 0.3, level: 0.46, echo: 0.2, reverb: 0.8 },
+    { resonance: 0.05, bend: 0, noise: 0, lfoFilter: 0, lfoPan: 0, pan: 0.64, rate: 0.45, lfoPitch: 0.38, tone: 'Glass', octave: 5, hold: false, attack: 0.02, decay: 0.68, sustain: 0, release: 0.55, cutoff: 0.62, level: 0.78, echo: 0.55, reverb: 0.7 },
+    { tone: 'Pipe', hold: false },
+    { tone: 'Fifth', octave: 3, hold: true, attack: 0.85, release: 0.85, cutoff: 0.45, bend: 0.56, noise: 0.7, rate: 0.52, lfoFilter: 1, lfoPitch: 0.41, lfoPan: 0.3, level: 0.43, echo: 0.6, reverb: 0.9 },
+  ];
+  const unpack = row => {
+    const events = [];
+    for (let i = 0; i < row.length; i += 4) {
+      const [at, note, hard, long] = row.slice(i, i + 4), velocity = hard / 1000;
+      events.push({ t: at / 1e5 % 1, note, on: true, velocity });
+      if (long) events.push({ t: (at + long) / 1e5 % 1, note, on: false, velocity });
+    }
+    return events;
+  };
+  const bank = LOOPS.map(tracks => ({ loop: { seconds: 13.3333, tracks: tracks.map(unpack) }, sounds }));
+  return { app: 'halde', version: 2, track: 2, master: { drive: 0.1, echoTime: 0.6056, repeats: 0.45, volume: 0.7 },
+    ...bank[0], bank, song: [...'AABBCCDEECDEECBF'].map(x => x.charCodeAt(0) - 65), letter: 0 };
+})();
+
 say('Press A');
 try {
   // haldeLoop is where earlier versions kept the loop
   const saved = localStorage.haldeSettings ? JSON.parse(localStorage.haldeSettings) : { app: 'halde', loop: JSON.parse(localStorage.haldeLoop) };
   apply(readSettings(saved));
   if (loop.tracks.some(t => t.length)) say('Loop loaded. Press Play');
-} catch {} // nothing saved, or storage blocked
+} catch { // nothing saved, or storage blocked
+  apply(readSettings(DEFAULT));
+  say('Press Play for the loop, Play master for the song');
+}
 presets(); // a saved library may have its first slot still empty
 drawKnobs(); refresh(); drawKeys();
 requestAnimationFrame(draw);
