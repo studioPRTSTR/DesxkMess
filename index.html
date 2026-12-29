@@ -25,6 +25,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 #beat{position:absolute;left:calc(50% + 50px);top:36px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ink)} /* the metronome, level with the middle of the tempo knob */
 #beat.on{background:var(--c4)}
 .corner{position:absolute;top:10px;right:10px;padding:6px 12px;border:1.5px solid var(--ink);border-radius:3px;background:transparent;font-size:13px}
+#newFile{right:76px}
 .corner[aria-pressed=true]{border-color:var(--c4);background:#f0501e73;color:#000;box-shadow:0 0 8px #f0501e88}
 .knobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .knob.off{opacity:.3;pointer-events:none}
@@ -135,7 +136,7 @@ button:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
     </div>
   </div>
   <div class="screens">
-    <div class="screen"><canvas id="stage" aria-hidden="true"></canvas><p id="status" role="status"></p><button id="desk" class="corner" aria-pressed="false">Desk</button></div>
+    <div class="screen"><canvas id="stage" aria-hidden="true"></canvas><p id="status" role="status"></p><button id="newFile" class="corner">New file</button><button id="desk" class="corner" aria-pressed="false">Desk</button></div>
     <div class="screen lanes"><canvas id="view" aria-hidden="true"></canvas></div>
     <div class="master">
       <div id="masterTools" role="group" aria-label="Master">
@@ -1013,6 +1014,8 @@ function drawKeys() {
   quantEls.forEach(el => press(el, QUANTS[el.textContent] === quant));
   label('snap', quant && snapped()?.quant === quant ? 'Undo snap' : 'Snap');
   for (const id of ['snap', 'notesDown', 'notesUp']) $(id).disabled = !full;
+  if (oldFile && (hasNotes(draft ?? current()) || bank.some(hasNotes))) oldFile = null; // the new file is in use
+  label('newFile', oldFile ? 'Undo new' : 'New file');
   drawTempo(); drawMaster();
   document.body.classList.toggle('drums', track === DRUM);
 }
@@ -1199,6 +1202,17 @@ $('save').onclick = async () => {
     }
     say('Saved, with all loops and the master line');
   } catch { say('Not saved'); }
+};
+// an empty file: no loops, an empty master line, every knob and the tempo at their starting values; My sounds stay.
+// Until something is recorded in it, the same button brings the old file back.
+let oldFile = null;
+$('newFile').onclick = () => {
+  const back = oldFile, was = JSON.stringify(snapshot());
+  setSolo(null);
+  apply(readSettings(back ? JSON.parse(back) : { app: 'halde', version: 2, loop: { tracks: [] }, bank: [], song: [], letter: 0 }));
+  oldFile = back ? null : was;
+  store(); drawKeys();
+  say(back ? 'Your file is back' : 'New file. Press Undo new to get the old one back');
 };
 $('load').onclick = () => $('file').click();
 $('file').onchange = async () => {
